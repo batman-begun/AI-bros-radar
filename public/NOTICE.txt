@@ -1,0 +1,11 @@
+Nếp Gấp — first interactive slice
+Scene, procedural textures and sculpture: original code in src/scene.ts.
+No external visual assets or fonts.
+
+Three.js 0.181.2 — MIT; see licenses/three-MIT.txt.
+Binary Living Matrix — MPL-2.0.
+Upstream https://github.com/batman-begun/binary-living-matrix
+Revision 2a43fbecd51692c49567f725d55ee2cf06b6c373
+Copied unmodified: src/matrix/glyphField.ts, src/matrix/motion.ts.
+Corresponding source is distributed in source/; full license in licenses/MPL-2.0.txt.
+Hallmark direction document was consulted only. No source or media copied.

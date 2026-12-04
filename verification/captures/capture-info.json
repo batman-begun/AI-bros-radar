@@ -1,0 +1,163 @@
+{
+  "workingTree": "dirty (source digest below)",
+  "sourceDigest": "daecb300ed899bcbe22c95ab3d73547c57cdd8a9a8150ba2996da70ef26afd2c",
+  "baseRevision": "7b5cc5a1cdb8bf8c358d5d1fdb2afcc23100e428",
+  "browser": "159.0.8154.59",
+  "timings": [
+    {
+      "label": "mobile 390×844",
+      "timing": {
+        "meanMs": 16.522222222222222,
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000273
+      },
+      "diagnostics": {
+        "seed": 640,
+        "viewport": [
+          390,
+          490
+        ],
+        "pixelRatio": 1,
+        "frames": 110,
+        "meanMs": 18.484272727272728,
+        "timeline": 0.34,
+        "camera": [
+          0.48,
+          0.49,
+          1
+        ],
+        "state": {
+          "t": 0.34,
+          "fold": 0,
+          "plates": [
+            0,
+            0,
+            0
+          ],
+          "stool": 0,
+          "imp": 0,
+          "dent": 0.009
+        },
+        "weights": [
+          1,
+          0,
+          0
+        ],
+        "shapes": [
+          "woman",
+          "ocean",
+          "brain"
+        ],
+        "renderer": {
+          "frame": 111,
+          "calls": 199,
+          "triangles": 271170,
+          "points": 0,
+          "lines": 0
+        }
+      }
+    },
+    {
+      "label": "desktop 1440×1000",
+      "timing": {
+        "meanMs": 16.47555555552244,
+        "p50": 16.699999999999818,
+        "p95": 16.800000000000182
+      },
+      "diagnostics": {
+        "seed": 640,
+        "viewport": [
+          1440,
+          640
+        ],
+        "pixelRatio": 1,
+        "frames": 180,
+        "meanMs": 16.665555555555553,
+        "timeline": 0.34,
+        "camera": [
+          0.48,
+          0.49,
+          1
+        ],
+        "state": {
+          "t": 0.34,
+          "fold": 0,
+          "plates": [
+            0,
+            0,
+            0
+          ],
+          "stool": 0,
+          "imp": 0,
+          "dent": 0.009
+        },
+        "weights": [
+          1,
+          0,
+          0
+        ],
+        "shapes": [
+          "woman",
+          "ocean",
+          "brain"
+        ],
+        "renderer": {
+          "frame": 223,
+          "calls": 199,
+          "triangles": 271170,
+          "points": 0,
+          "lines": 0
+        }
+      }
+    }
+  ],
+  "viewport": [
+    390,
+    844
+  ],
+  "diagnostics": {
+    "seed": 640,
+    "viewport": [
+      1440,
+      640
+    ],
+    "pixelRatio": 1,
+    "frames": 180,
+    "meanMs": 16.665555555555553,
+    "timeline": 0.34,
+    "camera": [
+      0.48,
+      0.49,
+      0.72
+    ],
+    "state": {
+      "t": 0.34,
+      "fold": 0,
+      "plates": [
+        0,
+        0,
+        0
+      ],
+      "stool": 0,
+      "imp": 0,
+      "dent": 0.009
+    },
+    "weights": [
+      1,
+      0,
+      0
+    ],
+    "shapes": [
+      "woman",
+      "ocean",
+      "brain"
+    ],
+    "renderer": {
+      "frame": 251,
+      "calls": 193,
+      "triangles": 261234,
+      "points": 0,
+      "lines": 0
+    }
+  }
+}
