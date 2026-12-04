@@ -4,3 +4,6 @@
 2. Drag forward, reverse halfway through fold and release; camera and particle remain continuous. Orbit follows swipe, pinch never activates a link. Repeat with keyboard, reduced motion and cancelled pointer.
 3. Open a shared article directly with JS disabled or WebGL unavailable. Both entries, primary links and relationship explanation are readable. Back navigation restores the originating article.
 4. Record device, viewport, revision, frame timing and screenshots. Check built assets exclude private reference. Document untested paths.
+
+5. The scene is generated entirely from repository source at build/runtime. Confirm clean checkout/build requires no generation-model key, external media request or media asset. Confirm fixed-seed scene is repeatable.
+6. Compare the first static render with the private reference for material richness, soft key light, contact shadows, silhouette depth, miniature scale cues and detailed object forms. Owner decides parity. A functional wireframe or primitive-only scene fails visual acceptance.
