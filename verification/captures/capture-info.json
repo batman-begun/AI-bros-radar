@@ -1,15 +1,15 @@
 {
   "workingTree": "dirty (source digest below)",
-  "sourceDigest": "daecb300ed899bcbe22c95ab3d73547c57cdd8a9a8150ba2996da70ef26afd2c",
-  "baseRevision": "7b5cc5a1cdb8bf8c358d5d1fdb2afcc23100e428",
+  "sourceDigest": "f0e9d19dc6cd099750d4cefd05b8849190d4292e4e5f8d38ec3d2c3943f92c2a",
+  "baseRevision": "6ebe51f5a5d0e93fbcc9f1f0241dc3a2aca636a8",
   "browser": "159.0.8154.59",
   "timings": [
     {
       "label": "mobile 390×844",
       "timing": {
-        "meanMs": 16.522222222222222,
+        "meanMs": 16.555555555489327,
         "p50": 16.699999999999818,
-        "p95": 16.700000000000273
+        "p95": 16.799999999999727
       },
       "diagnostics": {
         "seed": 640,
@@ -18,12 +18,12 @@
           490
         ],
         "pixelRatio": 1,
-        "frames": 110,
-        "meanMs": 18.484272727272728,
+        "frames": 106,
+        "meanMs": 34.59056603773585,
         "timeline": 0.34,
         "camera": [
           0.48,
-          0.49,
+          0.39,
           1
         ],
         "state": {
@@ -48,10 +48,14 @@
           "ocean",
           "brain"
         ],
+        "geometryBudget": {
+          "meshes": 261,
+          "triangles": 320798
+        },
         "renderer": {
-          "frame": 111,
-          "calls": 199,
-          "triangles": 271170,
+          "frame": 2174,
+          "calls": 542,
+          "triangles": 641618,
           "points": 0,
           "lines": 0
         }
@@ -60,9 +64,9 @@
     {
       "label": "desktop 1440×1000",
       "timing": {
-        "meanMs": 16.47555555552244,
+        "meanMs": 16.539999999933773,
         "p50": 16.699999999999818,
-        "p95": 16.800000000000182
+        "p95": 16.700000000000728
       },
       "diagnostics": {
         "seed": 640,
@@ -72,11 +76,11 @@
         ],
         "pixelRatio": 1,
         "frames": 180,
-        "meanMs": 16.665555555555553,
+        "meanMs": 16.666666666666668,
         "timeline": 0.34,
         "camera": [
           0.48,
-          0.49,
+          0.39,
           1
         ],
         "state": {
@@ -101,10 +105,14 @@
           "ocean",
           "brain"
         ],
+        "geometryBudget": {
+          "meshes": 261,
+          "triangles": 320798
+        },
         "renderer": {
-          "frame": 223,
-          "calls": 199,
-          "triangles": 271170,
+          "frame": 4534,
+          "calls": 542,
+          "triangles": 641618,
           "points": 0,
           "lines": 0
         }
@@ -123,11 +131,11 @@
     ],
     "pixelRatio": 1,
     "frames": 180,
-    "meanMs": 16.665555555555553,
+    "meanMs": 16.851111111111113,
     "timeline": 0.34,
     "camera": [
       0.48,
-      0.49,
+      0.39,
       0.72
     ],
     "state": {
@@ -152,10 +160,14 @@
       "ocean",
       "brain"
     ],
+    "geometryBudget": {
+      "meshes": 261,
+      "triangles": 320798
+    },
     "renderer": {
-      "frame": 251,
-      "calls": 193,
-      "triangles": 261234,
+      "frame": 5194,
+      "calls": 532,
+      "triangles": 633794,
       "points": 0,
       "lines": 0
     }

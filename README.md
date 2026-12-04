@@ -2,6 +2,8 @@
 
 A Vietnamese AI research atlas explored through a miniature particle detector. Open a finding directly or rewind its trail to the evidence.
 
+The first toy-like render was rejected. The current revision targets semi-real materials, lighting and creature anatomy.
+
 First slice implemented on `feature/clay-detector-slice`; **owner visual acceptance is pending**. No production deployment. Start with [assignment](state/STATUS.md), [verification](verification/REPORT.md), and [architecture](harness/CONTROLS.md).
 
 ## Run from a clone

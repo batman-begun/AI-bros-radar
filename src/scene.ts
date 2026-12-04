@@ -1,4 +1,7 @@
 import * as T from "three";
+import { surface } from "./surfaces";
+import { buildImp } from "./creature";
+import { cinematic } from "./cinematic";
 import { physicalState, normalized } from "./timeline";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { createGlyphField } from "./matrix/glyphField";
@@ -8,46 +11,14 @@ const seed = 640;
 function rng(s: number) {
   return () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296;
 }
-const rand = rng(seed);
 const noise = (x: number, y: number, z: number) =>
   Math.sin(x * 16.7 + y * 9.3 + z * 5.1) *
   Math.sin(y * 21.3 - z * 14.1 + x * 7.1);
-function texture() {
-  const c = document.createElement("canvas");
-  c.width = c.height = 256;
-  const ctx = c.getContext("2d")!;
-  const pixels = ctx.createImageData(256, 256);
-  for (let i = 0; i < pixels.data.length; i += 4) {
-    const v = 125 + rand() * 70;
-    pixels.data.set([v, v, v, 255], i);
-  }
-  ctx.putImageData(pixels, 0, 0);
-  ctx.strokeStyle = "rgba(210,210,210,.3)";
-  ctx.lineWidth = 1;
-  for (let i = 0; i < 65; i++) {
-    const x = rand() * 256,
-      y = rand() * 256;
-    ctx.beginPath();
-    ctx.ellipse(
-      x,
-      y,
-      5 + rand() * 20,
-      2 + rand() * 5,
-      rand() * 6,
-      0,
-      Math.PI * 1.4,
-    );
-    ctx.stroke();
-  }
-  const t = new T.CanvasTexture(c);
-  t.wrapS = t.wrapT = T.RepeatWrapping;
-  t.repeat.set(2, 2);
-  return t;
-}
 export function mountScene(host: HTMLElement) {
+  const rand = rng(seed);
   const world = new T.Scene();
-  world.background = new T.Color("#cbd7d1");
-  world.fog = new T.Fog("#cbd7d1", 20, 45);
+  world.background = new T.Color("#111a20");
+  world.fog = new T.FogExp2("#111a20", 0.024);
   const renderer = new T.WebGLRenderer({
     antialias: true,
     alpha: false,
@@ -56,53 +27,29 @@ export function mountScene(host: HTMLElement) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
-  renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = T.AgXToneMapping;
+  renderer.toneMappingExposure = 1.12;
   host.prepend(renderer.domElement);
   renderer.domElement.setAttribute("aria-hidden", "true");
   const camera = new T.PerspectiveCamera(33, 1, 0.1, 70);
   const root = new T.Group();
   world.add(root);
-  const bump = texture();
-  const mat = (color: string, roughness = 0.88, metalness = 0) =>
-    new T.MeshStandardMaterial({
-      color,
-      roughness,
-      metalness,
-      bumpMap: bump,
-      bumpScale: 0.045,
-      vertexColors: true,
-    });
-  const ivory = mat("#efe3cb"),
-    terra = mat("#a9533c"),
-    rim = mat("#d68c6a"),
-    copper = mat("#a95b35", 0.58, 0.35),
-    copperLight = mat("#d79757", 0.61, 0.2),
-    green = mat("#687f70"),
-    dark = mat("#3c4941"),
-    pink = mat("#ba7186"),
-    pinkLight = mat("#d59ca8"),
-    horn = mat("#ebcfa5"),
-    yellow = mat("#f6cb43", 0.65),
-    brown = mat("#835940"),
-    eye = mat("#293830", 0.58),
-    white = mat("#fff0d7");
-  const materials = [
-    ivory,
-    terra,
-    rim,
-    copper,
-    copperLight,
-    green,
-    dark,
-    pink,
-    pinkLight,
-    horn,
-    yellow,
-    brown,
-    eye,
-    white,
-  ];
+  const ivory = surface("#bab6a4", "ceramic"),
+    terra = surface("#514337", "stone"),
+    rim = surface("#594d3c", "steel"),
+    copper = surface("#a56843", "copper"),
+    copperLight = surface("#bfa078", "copper"),
+    green = surface("#434e4d", "steel"),
+    dark = surface("#202b2d", "steel"),
+    horn = surface("#968e74", "horn"),
+    brown = surface("#514036", "wood"),
+    deck = surface("#535651", "stone");
+  const yellow = new T.MeshPhysicalMaterial({
+    color: "#f6cf76",
+    emissive: "#ffc04b",
+    emissiveIntensity: 3.2,
+    roughness: 0.23,
+  });
   function clay(
     g: T.BufferGeometry,
     material: T.Material,
@@ -144,7 +91,7 @@ export function mountScene(host: HTMLElement) {
     z: number,
     parent: T.Object3D = root,
   ) {
-    const o = clay(new RoundedBoxGeometry(w, h, d, 4, r), m, parent);
+    const o = clay(new RoundedBoxGeometry(w, h, d, 4, r), m, parent, 0.003);
     o.position.set(x, y, z);
     return o;
   }
@@ -195,61 +142,68 @@ export function mountScene(host: HTMLElement) {
       p,
     );
   }
-  function shadow(
+  function bolt(
     x: number,
+    y: number,
     z: number,
-    sx: number,
-    sz: number,
-    opacity = 0.27,
     parent: T.Object3D = root,
+    axis: "x" | "z" = "z",
+    size = 0.042,
   ) {
-    const c = document.createElement("canvas");
-    c.width = c.height = 128;
-    const ctx = c.getContext("2d")!;
-    const gr = ctx.createRadialGradient(64, 64, 2, 64, 64, 62);
-    gr.addColorStop(0, `rgba(42,33,23,${opacity})`);
-    gr.addColorStop(0.5, `rgba(42,33,23,${opacity * 0.5})`);
-    gr.addColorStop(1, "rgba(42,33,23,0)");
-    ctx.fillStyle = gr;
-    ctx.fillRect(0, 0, 128, 128);
-    const m = new T.Mesh(
-      new T.PlaneGeometry(sx, sz),
-      new T.MeshBasicMaterial({
-        map: new T.CanvasTexture(c),
-        transparent: true,
-        depthWrite: false,
-      }),
+    const head = clay(
+      new T.CylinderGeometry(size, size, 0.026, 6),
+      copperLight,
+      parent,
+      0,
     );
-    m.rotation.x = -Math.PI / 2;
-    m.position.set(x, 0.694, z);
-    parent.add(m);
-    return m;
-  }
-  // The plinth is thick fired clay, with hand-pressed inset chips and a soft rolled lip.
-  box(7.05, 0.62, 4.7, 0.23, terra, 0, 0.32, 0);
-  box(7.14, 0.18, 4.78, 0.17, rim, 0, 0.58, 0);
-  box(6.98, 0.17, 4.6, 0.16, ivory, 0, 0.67, 0);
-  for (let i = 0; i < 18; i++) {
-    const x = -3.1 + i * 0.36;
-    const o = ball(
-      x,
-      0.31,
-      2.343,
-      0.09 + rand() * 0.06,
-      0.1 + rand() * 0.035,
-      0.018,
-      horn,
+    head.position.set(x, y, z);
+    head.rotation[axis === "x" ? "z" : "x"] = Math.PI / 2;
+    const slot = box(
+      axis === "x" ? 0.006 : size * 1.1,
+      size * 0.16,
+      axis === "x" ? size * 1.1 : 0.006,
+      0.002,
+      dark,
+      x + (axis === "x" ? 0.016 : 0),
+      y,
+      z + (axis === "z" ? 0.016 : 0),
+      parent,
     );
-    o.rotation.z = rand();
+    return head;
   }
-  for (let i = 0; i < 9; i++)
-    ball(3.51, 0.33, -1.95 + i * 0.44, 0.016, 0.09, 0.08 + rand() * 0.07, horn);
+  // Fired mineral slab on a machined chassis: square mass, fine bevels, replaceable deck panels.
+  box(7.05, 0.48, 4.7, 0.045, terra, 0, 0.32, 0);
+  box(7.12, 0.075, 4.74, 0.018, dark, 0, 0.59, 0);
+  box(6.98, 0.21, 4.6, 0.035, deck, 0, 0.67, 0);
+  for (const z of [-2.16, 2.16])
+    box(6.7, 0.025, 0.035, 0.007, copperLight, 0, 0.784, z);
+  for (const x of [-3.26, 3.26])
+    box(0.035, 0.025, 4.32, 0.007, copperLight, x, 0.784, 0);
+  for (let i = 0; i < 14; i++) {
+    const x = -2.9 + i * 0.445;
+    box(0.16, 0.12, 0.012, 0.004, dark, x, 0.33, 2.358);
+    if (i % 3 === 0) bolt(x, 0.49, 2.36);
+  }
+  for (const x of [-3.25, 3.25])
+    for (const z of [-2.05, 2.05]) {
+      const b = clay(
+        new T.CylinderGeometry(0.057, 0.057, 0.018, 8),
+        copperLight,
+      );
+      b.position.set(x, 0.793, z);
+    }
+  for (let i = 0; i < 5; i++)
+    box(1.25, 0.005, 0.013, 0.002, dark, -1.85 + i * 0.9, 0.78, 1.88);
   const floor = new T.Mesh(
     new T.PlaneGeometry(200, 200),
-    new T.MeshStandardMaterial({ color: "#cbd7d1", roughness: 1 }),
+    new T.MeshStandardMaterial({
+      color: "#080e13",
+      roughness: 0.76,
+      metalness: 0.12,
+    }),
   );
   floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -0.045;
+  floor.position.y = 0.035;
   floor.receiveShadow = true;
   world.add(floor);
   // A cutaway arch, extruded rather than constructed from disconnected primitives.
@@ -269,33 +223,35 @@ export function mountScene(host: HTMLElement) {
       bevelEnabled: true,
       bevelSegments: 4,
       steps: 1,
-      bevelSize: 0.07,
-      bevelThickness: 0.07,
+      bevelSize: 0.025,
+      bevelThickness: 0.025,
       curveSegments: 48,
     }),
     ivory,
   );
   shellMesh.position.z = -1.72;
-  // Back wall ribs, seams and thumb impressions retain the cast ceramic silhouette.
-  for (let i = 0; i < 5; i++)
-    line(
-      [
-        [-2.94, 1 + i * 0.27, -1.79],
-        [-2.93, 1.01 + i * 0.27, -1.1],
-        [-2.95, 1 + i * 0.27, -0.4],
-      ],
-      0.014,
-      horn,
-    );
-  for (let i = 0; i < 5; i++)
-    ball(-2.72, 1.1 + i * 0.36, 0.685, 0.027, 0.08, 0.015, horn);
-  box(3.4, 0.16, 0.58, 0.06, green, -1.0, 0.82, -0.58);
-  shadow(-1.5, -0.4, 2.8, 2.1, 0.45);
+  // Structural tie rods, ceramic seams and an exposed service cable behind the coil.
+  for (const y of [1.03, 2.63]) {
+    box(1.9, 0.065, 0.08, 0.01, dark, -1.6, y, -1.25);
+    for (const x of [-2.3, -0.8]) bolt(x, y, -1.185);
+  }
+  line(
+    [
+      [-2.86, 1, -0.94],
+      [-2.86, 2.55, -0.94],
+      [-2.45, 3.25, -0.94],
+      [-1.5, 3.51, -0.94],
+      [-0.3, 3.2, -0.94],
+    ],
+    0.016,
+    dark,
+  );
+  box(3.4, 0.16, 0.58, 0.02, green, -1, 0.82, -0.58);
   // Copper is one continuous wound helix, with individual clay seams and end terminals.
   const winding: T.Vector3[] = [];
   for (let i = 0; i <= 1000; i++) {
     const u = i / 1000,
-      a = u * Math.PI * 2 * 10;
+      a = u * Math.PI * 2 * 14;
     winding.push(
       new T.Vector3(
         -2.25 + u * 1.45,
@@ -304,12 +260,23 @@ export function mountScene(host: HTMLElement) {
       ),
     );
   }
-  tube(winding, 0.073, copper);
+  tube(winding, 0.043, copper);
   for (const x of [-2.35, -0.73]) {
-    const ring = clay(new T.TorusGeometry(0.94, 0.065, 10, 100), copperLight);
+    const ring = clay(new T.TorusGeometry(0.94, 0.035, 10, 100), copperLight);
     ring.rotation.y = Math.PI / 2;
     ring.position.set(x, 1.85, -0.39);
-    box(0.2, 0.33, 0.5, 0.05, green, x, 0.98, -0.39);
+    box(0.2, 0.33, 0.5, 0.015, dark, x, 0.98, -0.39);
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      bolt(
+        x + 0.025,
+        1.85 + Math.sin(a) * 0.94,
+        -0.39 + Math.cos(a) * 0.94,
+        root,
+        "x",
+        0.035,
+      );
+    }
   }
   line(
     [
@@ -355,16 +322,26 @@ export function mountScene(host: HTMLElement) {
         depth: 0.14,
         bevelEnabled: true,
         bevelSegments: 3,
-        bevelSize: 0.055,
-        bevelThickness: 0.055,
+        bevelSize: 0.018,
+        bevelThickness: 0.018,
         steps: 1,
       }),
-      i === 1 ? green : ivory,
+      ivory,
       pivot,
     );
     plate.rotation.y = Math.PI / 2;
     plate.position.z = 0.08;
-    box(0.54, 0.13, 2.02, 0.055, brown, 0, 0.03, 0, pivot);
+    const surround = clay(plate.geometry.clone(), green, pivot, 0);
+    surround.rotation.copy(plate.rotation);
+    surround.position.copy(plate.position);
+    surround.position.x = -0.075;
+    surround.scale.set(1.045, 1.025, 1.045);
+    for (const y of [0.15, 1.98])
+      for (const z of [-0.73, 0.78]) bolt(0.19, y, z, pivot, "x");
+    for (const z of [-0.83, 0.88])
+      box(0.025, 1.6, 0.018, 0.005, copperLight, 0.2, 1.07, z, pivot);
+
+    box(0.54, 0.13, 2.02, 0.015, dark, 0, 0.03, 0, pivot);
     for (const z of [-0.71, 0.71]) {
       ball(0.17, 0.17, z, 0.05, 0.05, 0.05, copperLight, pivot);
       line(
@@ -387,7 +364,6 @@ export function mountScene(host: HTMLElement) {
         horn,
         pivot,
       );
-    shadow(pivot.position.x, pivot.position.z, 1, 2.6, 0.35);
   }
   // Scattered folded ceramic shards, tiny fasteners and scoring marks on the work surface.
   for (let i = 0; i < 6; i++) {
@@ -414,143 +390,13 @@ export function mountScene(host: HTMLElement) {
       0.023,
       copperLight,
     );
-  // The imp is assembled as a posed sculpture: hips, bent limbs, cheeks, toes and hands.
-  const imp = new T.Group();
+  const imp = buildImp();
   imp.position.set(2.34, 0.79, 0.92);
   imp.rotation.y = -0.34;
   root.add(imp);
-  shadow(2.34, 0.95, 1.6, 1.35, 0.48);
-  ball(0, 0.59, 0, 0.32, 0.44, 0.27, pink, imp);
-  ball(0, 0.44, 0.16, 0.23, 0.24, 0.14, pinkLight, imp);
-  ball(-0.19, 0.16, 0.02, 0.14, 0.25, 0.14, pink, imp);
-  ball(0.22, 0.18, 0.04, 0.14, 0.27, 0.15, pink, imp);
-  for (const x of [-0.2, 0.23]) {
-    ball(x, 0.05, 0.15, 0.18, 0.075, 0.24, pinkLight, imp);
-    for (let t = 0; t < 3; t++)
-      line(
-        [
-          [x - 0.08 + t * 0.07, 0.09, 0.26],
-          [x - 0.08 + t * 0.07, 0.075, 0.35],
-        ],
-        0.007,
-        pink,
-        imp,
-      );
-  }
-  ball(0, 1.09, 0.01, 0.35, 0.32, 0.29, pink, imp);
-  ball(0, 0.98, 0.2, 0.28, 0.17, 0.19, pinkLight, imp);
-  for (const s of [-1, 1]) {
-    const ear = ball(s * 0.36, 1.17, -0.015, 0.19, 0.09, 0.11, pink, imp);
-    ear.rotation.z = s * 0.55;
-    const inner = ball(
-      s * 0.39,
-      1.19,
-      0.065,
-      0.11,
-      0.035,
-      0.018,
-      pinkLight,
-      imp,
-    );
-    inner.rotation.z = s * 0.55;
-    line(
-      [
-        [s * 0.23, 1.28, -0.04],
-        [s * 0.25, 1.46, -0.1],
-        [s * 0.18, 1.6, -0.12],
-      ],
-      0.072,
-      horn,
-      imp,
-    );
-    ball(s * 0.13, 1.12, 0.27, 0.087, 0.098, 0.035, white, imp);
-    ball(s * 0.13 - 0.016, 1.12, 0.302, 0.037, 0.049, 0.014, eye, imp);
-    ball(s * 0.13 - 0.026, 1.14, 0.316, 0.01, 0.013, 0.005, white, imp);
-    line(
-      [
-        [s * 0.07, 1.24, 0.25],
-        [s * 0.17, 1.255, 0.24],
-        [s * 0.23, 1.21, 0.2],
-      ],
-      0.024,
-      pink,
-      imp,
-    );
-    ball(s * 0.24, 1.0, 0.22, 0.067, 0.047, 0.04, pink, imp);
-  }
-  ball(0, 1.02, 0.34, 0.075, 0.045, 0.043, pink, imp);
-  line(
-    [
-      [-0.105, 0.943, 0.343],
-      [0, 0.92, 0.364],
-      [0.1, 0.95, 0.343],
-    ],
-    0.011,
-    eye,
-    imp,
-  );
-  line(
-    [
-      [-0.27, 0.8, 0.02],
-      [-0.44, 0.69, 0.1],
-      [-0.47, 0.56, 0.22],
-    ],
-    0.09,
-    pink,
-    imp,
-  );
-  ball(-0.47, 0.55, 0.24, 0.11, 0.12, 0.1, pinkLight, imp);
-  line(
-    [
-      [0.27, 0.83, 0.02],
-      [0.43, 0.99, 0.11],
-      [0.53, 1.18, 0.16],
-    ],
-    0.088,
-    pink,
-    imp,
-  );
-  ball(0.54, 1.2, 0.17, 0.11, 0.12, 0.09, pinkLight, imp);
-  for (let j = 0; j < 3; j++)
-    line(
-      [
-        [0.48 + j * 0.045, 1.22, 0.235],
-        [0.49 + j * 0.045, 1.29, 0.22],
-      ],
-      0.017,
-      pink,
-      imp,
-    );
-  line(
-    [
-      [-0.07, 0.5, -0.22],
-      [-0.4, 0.47, -0.46],
-      [-0.5, 0.69, -0.56],
-      [-0.37, 0.84, -0.53],
-    ],
-    0.048,
-    pink,
-    imp,
-  );
-  const tailTip = clay(new T.ConeGeometry(0.09, 0.19, 3, 1), pink, imp);
-  tailTip.position.set(-0.35, 0.88, -0.53);
-  tailTip.rotation.z = -0.6;
-  // Incised clay fingerprints, restrained to deliberate patches on face and body.
-  for (let j = 0; j < 5; j++)
-    line(
-      [
-        [-0.19 - j * 0.009, 0.7, 0.237],
-        [-0.16 - j * 0.012, 0.74, 0.256],
-        [-0.14 - j * 0.01, 0.78, 0.25],
-      ],
-      0.003,
-      pinkLight,
-      imp,
-    );
   const stool = new T.Group();
   stool.position.set(2.65, 0.8, -0.73);
   root.add(stool);
-  shadow(2.65, -0.73, 1.2, 1.2, 0.45);
   for (const [x, z] of [
     [-0.22, -0.2],
     [0.22, -0.2],
@@ -562,12 +408,12 @@ export function mountScene(host: HTMLElement) {
         [x * 1.3, 0, z * 1.3],
         [x, 0.54, z],
       ],
-      0.055,
-      brown,
+      0.027,
+      dark,
       stool,
     );
   const seat = clay(
-    new T.CylinderGeometry(0.4, 0.38, 0.15, 48, 3),
+    new T.CylinderGeometry(0.4, 0.38, 0.085, 48, 3),
     brown,
     stool,
   );
@@ -575,12 +421,12 @@ export function mountScene(host: HTMLElement) {
   for (let i = 0; i < 4; i++)
     line(
       [
-        [-0.28, 0.653, -0.19 + i * 0.12],
-        [0, 0.66, -0.2 + i * 0.12],
-        [0.28, 0.652, -0.19 + i * 0.12],
+        [-0.28, 0.614, -0.19 + i * 0.12],
+        [0, 0.62, -0.2 + i * 0.12],
+        [0.28, 0.613, -0.19 + i * 0.12],
       ],
-      0.008,
-      copperLight,
+      0.0025,
+      dark,
       stool,
     );
   const dent = ball(1.9, 0.759, 0.6, 0.25, 0.009, 0.2, terra);
@@ -605,15 +451,17 @@ export function mountScene(host: HTMLElement) {
     new T.Vector3(2.8, 1.42, 1.13),
   ]);
   const trail = clay(
-    new T.TubeGeometry(trailCurve, 80, 0.025, 8, false),
+    new T.TubeGeometry(trailCurve, 80, 0.009, 8, false),
     yellow,
   );
   const beads: T.Mesh[] = [];
   for (let i = 0; i < 22; i++) {
     const p = trailCurve.getPoint(i / 22);
-    beads.push(ball(p.x, p.y, p.z, 0.039, 0.039, 0.039, yellow));
+    beads.push(ball(p.x, p.y, p.z, 0.014, 0.014, 0.014, yellow));
   }
-  const particle = ball(0, 0, 0, 0.105, 0.105, 0.105, yellow);
+  const particle = ball(0, 0, 0, 0.055, 0.055, 0.055, yellow);
+  const particleLight = new T.PointLight("#ffc569", 0.6, 1.9, 2);
+  root.add(particleLight);
   // A glass instrument window contains the stable seeded binary field.
   const glyphCanvas = document.createElement("canvas");
   glyphCanvas.width = 360;
@@ -632,28 +480,11 @@ export function mountScene(host: HTMLElement) {
   );
   glass.position.set(-2.57, 2.45, 0.75);
   glass.rotation.y = 0.25;
-  box(1.04, 1.28, 0.065, 0.1, green, -2.59, 2.45, 0.67);
-  const hemi = new T.HemisphereLight("#fff3dd", "#718279", 1.85);
-  world.add(hemi);
-  const key = new T.DirectionalLight("#fff0d8", 3.4);
-  key.position.set(-3, 9, 6);
-  key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.camera.left = -7;
-  key.shadow.camera.right = 7;
-  key.shadow.camera.top = 7;
-  key.shadow.camera.bottom = -7;
-  key.shadow.normalBias = 0.025;
-  key.shadow.bias = -0.0003;
-  key.shadow.radius = 4;
-  key.shadow.blurSamples = 12;
-  world.add(key);
-  const fill = new T.DirectionalLight("#cfdfef", 1.1);
-  fill.position.set(5, 4, -4);
-  world.add(fill);
+  box(1.04, 1.28, 0.065, 0.025, dark, -2.59, 2.45, 0.67);
+  const lighting = cinematic(renderer, world, camera);
   let timeline = 0.34,
     azimuth = 0.48,
-    elevation = 0.49,
+    elevation = 0.39,
     zoom = 1,
     visible = true,
     disposed = false;
@@ -667,6 +498,7 @@ export function mountScene(host: HTMLElement) {
     width = host.clientWidth;
     height = host.clientHeight;
     renderer.setSize(width, height);
+    lighting.resize(width, height);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
   }
@@ -719,8 +551,10 @@ export function mountScene(host: HTMLElement) {
     // Frame cost adapts resolution, never geometry or seeded glyph identity.
     if (frames.length > 90 && ++slow % 120 === 0) {
       const avg = frames.reduce((a, b) => a + b, 0) / frames.length;
-      if (avg > 32 && renderer.getPixelRatio() > 1)
+      if (avg > 32 && renderer.getPixelRatio() > 1) {
         renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() - 0.2));
+        lighting.resize(width, height);
+      }
     }
     const state = physicalState(timeline),
       f = state.fold;
@@ -733,8 +567,9 @@ export function mountScene(host: HTMLElement) {
     imp.position.y = 0.79 + Math.sin(timeline * Math.PI) * 0.025;
     dent.scale.y = state.dent;
     particle.position.copy(trailCurve.getPoint(timeline));
+    particleLight.position.copy(particle.position);
     beads.forEach((b, i) =>
-      b.scale.setScalar(i / 22 <= timeline ? 0.039 : 0.0195),
+      b.scale.setScalar(i / 22 <= timeline ? 0.014 : 0.0065),
     );
     trail.scale.y = 1;
     const target = new T.Vector3(0, 1.68, 0);
@@ -746,7 +581,9 @@ export function mountScene(host: HTMLElement) {
     );
     camera.lookAt(target);
     drawGlyphs(ms);
-    renderer.render(world, camera);
+    renderer.info.autoReset = false;
+    renderer.info.reset();
+    lighting.render(timeline);
   }
   requestAnimationFrame(render);
   const io = new IntersectionObserver((e) => {
@@ -761,6 +598,7 @@ export function mountScene(host: HTMLElement) {
   });
   renderer.domElement.addEventListener("webglcontextrestored", () => {
     host.classList.remove("scene-lost");
+    lighting.invalidate();
   });
   function nearestTrail(x: number, y: number) {
     let best = Infinity,
@@ -778,6 +616,17 @@ export function mountScene(host: HTMLElement) {
     }
     return { distance: best, t };
   }
+  const geometryBudget = { meshes: 0, triangles: 0 };
+  root.traverse((o) => {
+    if (o instanceof T.Mesh) {
+      geometryBudget.meshes++;
+      geometryBudget.triangles +=
+        Math.min(
+          o.geometry.drawRange.count,
+          o.geometry.index?.count ?? o.geometry.attributes.position.count,
+        ) / 3;
+    }
+  });
   return {
     setTimeline,
     nearestTrail,
@@ -801,7 +650,7 @@ export function mountScene(host: HTMLElement) {
     },
     reset() {
       azimuth = 0.48;
-      elevation = 0.49;
+      elevation = 0.39;
       zoom = 1;
       setTimeline(0.34);
       morph.set("woman", performance.now());
@@ -818,17 +667,30 @@ export function mountScene(host: HTMLElement) {
         state: physicalState(timeline),
         weights: morph.at(performance.now()),
         shapes: SHAPES,
-        renderer: renderer.info.render,
+        geometryBudget,
+        renderer: { ...renderer.info.render },
       };
     },
     dispose() {
       disposed = true;
       ro.disconnect();
       io.disconnect();
+      const materials = new Set<T.Material>(),
+        textures = new Set<T.Texture>();
       world.traverse((o) => {
-        if (o instanceof T.Mesh) o.geometry.dispose();
+        if (o instanceof T.Mesh) {
+          o.geometry.dispose();
+          for (const m of Array.isArray(o.material) ? o.material : [o.material])
+            materials.add(m);
+        }
       });
-      materials.forEach((m) => m.dispose());
+      for (const m of materials) {
+        for (const value of Object.values(m))
+          if (value instanceof T.Texture) textures.add(value);
+        m.dispose();
+      }
+      textures.forEach((t) => t.dispose());
+      lighting.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     },

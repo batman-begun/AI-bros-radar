@@ -27,3 +27,9 @@ Toolchain is pinned in package-lock.json. Verified Node 26.14.0 / npm 11.21.3; m
 - `public/`: only notices/source/license text; Vite output includes no raster, model, video, reference or editorial working record. The Three.js MIT notice is retained. Dev server denies `workspace/` and `verification/`.
 
 WOMAN breathes in the instrument window; OCEAN shows dated entry context, BRAIN describes the curated evaluation relation. Portal camera coordinates are shared, preventing a view-switch jump. Full historical run indexing remains the next milestone.
+
+## Semi-real art revision
+
+`src/surfaces.ts` makes fixed-coordinate albedo, roughness and micro-bump maps for seven physical finishes; no image files or remote inputs. `src/creature.ts` uses smooth unions of anatomical volumes and tapered sweeps, polygonized by Three.js MarchingCubes, for a continuous skin envelope with separate horns, eyes and claws. `src/cinematic.ts` owns a code-built RoomEnvironment/PMREM reflection map, directional lighting, seeded GTAO denoising, restrained bloom, 4-sample HDR targets and display conversion. All addons come from the existing Three.js MIT dependency; no new dependency was added.
+
+Shadows update once when normalized scene state changes, then reuse the map while orbiting or breathing glyphs. Desktop AO uses 72% linear resolution; the beauty target retains its multisampling and full resolution. DPR adapts on sustained slow frames. Diagnostics distinguish the static mesh/triangle budget from renderer submissions across all passes. The original surface/material and creature instructions must be read with the owner's newer semi-real direction in knowledge/INDEX.md.

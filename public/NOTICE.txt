@@ -9,3 +9,7 @@ Revision 2a43fbecd51692c49567f725d55ee2cf06b6c373
 Copied unmodified: src/matrix/glyphField.ts, src/matrix/motion.ts.
 Corresponding source is distributed in source/; full license in licenses/MPL-2.0.txt.
 Hallmark direction document was consulted only. No source or media copied.
+
+Semi-real renderer uses Three.js addons: RoomEnvironment/PMREM, MarchingCubes,
+EffectComposer, RenderPass, GTAOPass, UnrealBloomPass and OutputPass (MIT above).
+Material maps, creature field and denoising noise are produced by original deterministic code.

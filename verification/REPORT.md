@@ -1,57 +1,53 @@
-# First slice verification · 2026-12-05 ICT
+# Semi-real visual revision · 2026-12-05 ICT
 
-Implementation is ready for review, with owner visual acceptance pending. No release, deployment or production smoke test has occurred.
+The owner rejected the first visual as children's cartoon 3D and requested rendering approaching AAA semi-real game art. This revision changes the renderer, materials and creature construction for another art review. **Visual acceptance and AAA parity are not claimed.** No deployment or release has occurred.
 
 ## Reproduction and source identity
 
-Branch `feature/clay-detector-slice`, base `7b5cc5a1cdb8bf8c358d5d1fdb2afcc23100e428`. Captures were made from the working source before its first implementation commit. [capture-info.json](captures/capture-info.json) records that fact and SHA-256 `daecb300ed899bcbe22c95ab3d73547c57cdd8a9a8150ba2996da70ef26afd2c` over, in order, scene.ts, main.ts, timeline.ts, style.css, pages.mjs and entries.json (full relative paths in scripts/capture.mjs). The PR commit pins the remaining harness and notes. This avoids mislabeling the base revision as the rendered implementation.
+Branch `feature/clay-detector-slice`, [PR #1](https://github.com/batman-begun/AI-bros-radar/pull/1). Revision is based on the previous implementation `6ebe51f5a5d0e93fbcc9f1f0241dc3a2aca636a8`. Captures were made before committing this revision; capture-info.json explicitly records the dirty source and its SHA-256. That digest covers scene.ts, surfaces.ts, creature.ts, cinematic.ts, main.ts, timeline.ts, style.css, pages.mjs and entries.json in the order listed in scripts/capture.mjs.
 
-Environment: macOS 26.6.2 arm64; Node 26.14.0; npm 11.21.3; Google Chrome 159.0.8154.59, headless for reproducible capture/acceptance. Viewports: mobile **390×844**, desktop **1440×1000**, DPR 1. Mobile is a desktop-browser viewport emulation, not a tested physical phone. Shared T3 browser was also used for the early mobile art review and manual scene/control inspection.
+Environment: macOS 26.6.2 arm64, Node 26.14.0, npm 11.21.3, headless Google Chrome 159.0.8154.59. Viewports **390×844** and **1440×1000**, DPR 1. These are desktop-browser viewport emulations, not physical handset tests. The shared T3 browser was used to inspect and show the revised mobile rendering during implementation; it was closed before the final performance capture.
 
-## Results
+## What changed
 
-| Command / scenario | Actual result |
+- Separate fixed-seed PBR albedo, roughness and micro-bump maps for aged ceramic, oxidized copper, machined steel, mineral slab, skin, horn and wood. Directional abrasion, pores and material-specific reflectance replace shared smooth pastel shading.
+- Finer copper windings, ceramic/steel plate assemblies, fasteners, seams, chassis vents and fine bevels replace the rolled toy pedestal and decorative inset spots.
+- One smooth-union anatomical skin envelope replaces the disconnected spherical body. Tapered limbs/digits, a narrower face, small eyes, swept striated horns and a guarded stance replace the cute mascot pose.
+- Code-built PMREM reflections, warm key/cool rim light, ground-truth ambient occlusion, restrained emissive bloom, 4-sample HDR antialiasing and AgX display conversion. GTAO denoising uses a deterministic replacement for its default unseeded noise.
+- Cached shadows update when the physical timeline changes, once before the beauty pass. Desktop AO renders at 72% linear resolution, while the beauty target remains full resolution. Diagnostics now separate scene geometry from submissions across postprocessing passes.
+
+All geometry/maps remain produced from repository code. The Three.js addons are part of the existing MIT dependency; no new dependencies or external visual assets were added. Public licenses and MPL corresponding source remain distributed.
+
+## Verification
+
+| Command / flow | Result |
 | --- | --- |
-| `npm ci --offline` | Passed from the local npm cache; reinstalls from committed lockfile. Initial dependency acquisition still needs npm access. |
-| `npm run build` | Passed TypeScript + HTML generation + Vite production build. Build performs no media or generation request. |
-| `npm test` | 7 passing tests: glyph determinism, interrupted morph continuity, reverse physical state, content graph, standalone HTML, distribution inspection, invalid graph rejection. |
-| `NEPGAP_BROWSER=chrome npm run verify:browser` | 10 passing browser scenarios, listed in [browser-results.json](captures/browser-results.json). |
-| `NEPGAP_BROWSER=chrome npm run capture` | Mobile, desktop and surface close-up PNGs, plus timing and source identity metadata. |
-| `NEPGAP_BROWSER=chrome npm run record` | One uninterrupted MP4: trusted mouse drag advances to ~89%, reverses while still held to ~47%, releases, orbits background and resets. No editing/cuts. |
-| `npm audit` / `npm audit --omit=dev` | Zero known vulnerabilities at verification time. |
+| `npm run build` | Passed HTML generation, TypeScript and Vite after the final sculpt cleanup. |
+| `npm test` | 7 passing source/content/artifact tests during this art revision. |
+| `NEPGAP_BROWSER=chrome npm run verify:browser` | 10 passing scenarios, including native trail reversal, keyboard, reduced motion, pointer cancellation/synthetic pinch, JS-disabled direct articles, WebGL unavailable/loss, history and identical fixed-seed render output. See browser-results.json. |
+| `NEPGAP_BROWSER=chrome npm run capture` | Updated mobile, desktop, close-up and timing/source metadata after the final sculpt cleanup. |
+| `NEPGAP_BROWSER=chrome npm run record` | Updated uninterrupted video: scrub forward, reverse while held, release, orbit and reset. Trusted mouse events; no cuts. |
 | `git diff --check` | Passed. |
-| Dev request `/workspace/reference/clay-study.webp` | HTTP 403. |
-| Universal Repo Genesis `upr.py --strict` | Not run: `upr.py` is neither in this repository nor in the available installed skill roots. |
+| Dependency install / audit | Dependency graph unchanged from the initial verified lockfile. Its cached `npm ci --offline` and zero-vulnerability audit remain recorded in the initial implementation history. Build/runtime need no model key or remote asset request. |
+| Distribution | Artifact tests pass: no private reference, image/model/video/font files or generation endpoint. Source-generated maps exist only at runtime. |
 
-The initial `npm run verify:browser` could not find Playwright's bundled Chromium 1200. Re-ran using the installed Chrome via the documented environment option; all scenarios then passed. No browser binary is needed to build or run the product.
+The optional Playwright scripts use installed Chrome here; alternatively install bundled Chromium with `npx playwright install chromium`. Application build/runtime need no browser binary. Universal Repo Genesis strict verification remains unavailable because upr.py is absent from this repo and the installed skill roots. Hosted CI and branch protection are not configured. Vite advises that the lazy scene chunk is now approximately **624.2 kB raw / 165.3 kB gzip**; standalone articles still contain no JavaScript or scene import.
 
-The build emits Vite's >500 kB chunk advisory for the Three.js scene (~537.6 kB raw / 142.6 kB gzip). It is a separate lazy import. The initial home controller is ~5.7 kB raw; standalone articles contain no JavaScript or scene import.
+## Captures and timing
 
-## Browser flows checked
+[Current mobile](captures/mobile.png), [desktop](captures/desktop.png), [close-up](captures/surface-closeup.png), [comparison against rejected version](realism-comparison.html), [gesture video](captures/gesture.mp4). The early revision screenshot is preserved as mobile-realism-first.png. The previous rejected renderer is preserved as chamber-before-realism.png and desktop-before-realism.png. The private clay study is historical craft context and is not the new style target or part of the public build.
 
-- Direct open of each article with JavaScript disabled at 390×844: title, full content, sources and related entry remain readable.
-- WebGL creation disabled: home content and both entry links survive. Context loss: renderer hides, status explains the interruption, articles remain present.
-- Slider End / arrow / forward / reverse: same normalized value produces identical detector, dent, stool and character states.
-- Native trail drag: advance to 80%, reverse while held, release at 60%; verified within 3 percentage points of the projected trail target.
-- Synthetic two-pointer transition and pointer cancellation: pointer map clears, timeline stays continuous, URL does not change. Native mouse gestures are also recorded. Real multitouch hardware remains untested.
-- Reduced motion: explicit endpoint replay, static glyph breathing, instant portal morph; normal motion uses current weights when interrupted.
-- Independent fresh reduced-motion pages: canvas PNG data match byte-for-byte at the same seed, viewport and timeline.
-- Related article navigation and browser Back restore the originating article.
-- No external network requests, page exceptions or mobile horizontal overflow during the acceptance run.
-
-## Captures and performance
-
-[First mobile](captures/mobile-first.png) and [first scene crop](captures/chamber-first.png) preserve the early art-review pass. [Current mobile](captures/mobile.png), [desktop](captures/desktop.png), [close-up](captures/surface-closeup.png), [internal side-by-side](comparison.html) and [gesture video](captures/gesture.mp4) show the branch result. Comparison columns use equal display widths. The reference remains local/private and is never included in dist or a public preview.
-
-90 requestAnimationFrame intervals per viewport after warm-up in headless Chrome, reduced motion, DPR 1:
+90 requestAnimationFrame intervals per viewport after warm-up, reduced motion, DPR 1, final static scene:
 
 | Viewport | Mean interval | p95 |
 | --- | --- | --- |
-| 390×844 | 16.52 ms | 16.70 ms |
-| 1440×1000 | 16.48 ms | 16.80 ms |
+| mobile 390×844 | 16.56 ms | 16.80 ms |
+| desktop 1440×1000 | 16.54 ms | 16.70 ms |
 
-These measure browser frame cadence on this Mac, not isolated GPU duration or handset performance. Scene diagnostics report ~271k triangles and 199 draw calls in the default view. Resolution adapts downward for sustained slow frames; geometry and glyph identity do not change. Scene pauses rendering offscreen or while the document is hidden.
+Source digest: `f0e9d19dc6cd099750d4cefd05b8849190d4292e4e5f8d38ec3d2c3943f92c2a`. Full metadata: [capture-info.json](captures/capture-info.json).
+
+These measure frame cadence on this Mac, not isolated GPU duration, startup cost, handset performance or a guaranteed frame rate. The scene contains approximately 321k triangles in 261 meshes; the static frame submits approximately 642k triangles/542 draw calls including beauty, geometry-buffer and postprocessing passes. Changing the fold also updates shadows, so its cost differs. Offscreen/hidden rendering pauses, and resolution adapts on sustained slow frames. Runtime startup also generates the PBR maps and implicit skin geometry on the CPU.
 
 ## Open gates
 
-Owner must judge material richness, soft light, contact shadows, silhouette depth, character craft and miniature scale against the supplied reference. The first slice is not claimed to meet visual parity. Physical iOS/Android touch, Safari, screen-reader output, context restoration on an actual lost device, low-memory GPUs, high-DPR phone frame timing and production hosting have not been tested. The two research entries are source-checked proposals, not executed experimental results. Historical ingestion, full timeline, search, share previews and RSS stay in the next approved milestone.
+Owner must judge the revised material response, lighting, anatomical read and overall proximity to the requested semi-real game art. This pass is not an assertion that the requested visual ceiling is reached. Physical iOS/Android multitouch, Safari, screen readers, real context restoration, startup latency on phones, low-memory GPUs and sustained high-DPR motion performance remain untested. Experimental results in the two articles remain explicitly untested. No historical-ingestion/search/RSS work or publishing is included.

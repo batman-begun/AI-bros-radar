@@ -77,6 +77,9 @@ try {
           .update(
             [
               "src/scene.ts",
+              "src/surfaces.ts",
+              "src/creature.ts",
+              "src/cinematic.ts",
               "src/main.ts",
               "src/timeline.ts",
               "src/style.css",

@@ -1,5 +1,11 @@
 # Design and content canon
 
+## Current owner direction · 2026-12-05
+
+The owner rejected the first implementation as children’s cartoon 3D and requested semi-real rendering approaching AAA game art. This supersedes the pastel, toy-like interpretation of the private clay study. Use that image only as historical craft context; its colors, round mascot proportions and clean toy pedestal are not the current style target. Keep the cutaway detector concept, realistic material separation, procedural source and reversible interaction. No asset-generation model or downloaded scene media is authorized by this change.
+
+## Detector concept
+
 Compose a cutaway ivory ceramic chamber over a terracotta plinth. Stage a wound copper coil behind three slotted detector plates. A yellow clay particle traces a diagonal to a tiny imp and a stool. Sculpt dents, irregular bevels, tool marks, fingerprints and dense contact shadows; use broad soft light and clear overlapping silhouettes. At phone size the impact reads immediately; pinch reveals tool marks. Use the reference in workspace for craft and scale.
 
 Reuse the seeded glyph-field behavior of [Binary Living Matrix](https://github.com/batman-begun/binary-living-matrix/blob/main/docs/architecture.md). WOMAN breathes in the glass, OCEAN indexes dated runs, BRAIN pulses along curated links. Preserve digit identity and blend from current morph weights when interrupted. Pin the reused upstream revision and retain MPL notices for copied source. First slice prioritizes WOMAN and the transition. [Hallmark custom direction](https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/references/direction.md) informs hierarchy.

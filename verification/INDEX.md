@@ -8,3 +8,5 @@
 5. The scene is generated entirely from repository source at build/runtime. Confirm clean checkout/build requires no generation-model key, external media request or media asset. Confirm fixed-seed scene is repeatable.
 6. Compare the first static render with the private reference for material richness, soft key light, contact shadows, silhouette depth, miniature scale cues and detailed object forms. Owner decides parity. A functional wireframe or primitive-only scene fails visual acceptance.
 Implementation evidence is in [REPORT.md](REPORT.md), including actual commands, source identity, device/viewport/frame samples, static-route fallbacks, captures, gesture recording, build-asset exclusion and untested paths. Owner visual acceptance remains open.
+
+The first visual was rejected. Current art acceptance follows the owner's semi-real/AAA direction recorded in knowledge/INDEX.md. [Revision comparison](realism-comparison.html) contrasts the current renderer with the rejected version. Functional test success does not imply art acceptance.
