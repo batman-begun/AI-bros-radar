@@ -1,3 +1,3 @@
 # Reference assets
 
-[Owner-supplied clay diorama](reference/clay-study.webp) is the visual quality floor for the internal art review. Compare composition, material variation, contact shadows and character scale. Rights for public redistribution are unknown. Keep it in this private development repository and exclude it from distribution and public previews. Produce original geometry and a fresh render.
+The [Nếp Gấp detector diorama](reference/clay-study.webp) is an original AI-generated visual reference made for this project. Compare chipped ivory ceramic, oxidized copper, contact shadows, material variation and miniature scale. Reference only: never import this image into the site or bundle it into the build. The shipped scene continues to use original geometry and code-generated materials; owner visual acceptance remains separate.
