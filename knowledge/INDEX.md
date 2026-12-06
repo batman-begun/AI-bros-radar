@@ -1,5 +1,9 @@
 # Design and content canon
 
+## Owner visual approval · 2026-12-06
+
+The owner explicitly approved the implemented visuals, including the refined receiver, and requested PR #1 be merged. The current scene is the accepted visual baseline. The quality requirements below remain design constraints for future changes; their owner-review gate is now satisfied for this implementation. This approval does not authorize production deployment, public reference distribution or additional feature implementation. Proposed next steps are in state/NEXT.md.
+
 ## Focused owner feedback · receiver · 2026-12-06
 
 The owner called the overall scene “very good” and limited the remaining correction to the telescope receiver: wall thickness, concavity and surface material, compared carefully with the same portrait sample. Preserve the accepted composition, terrain, sky, lighting, camera and crystal/coil world pose. The reference shows warm opaque glazed ceramic over a porous fired core; the term “lens” is not a request to replace it with clear glass. The receiver should read as a thick, worn, concave solid with real fracture faces and a distinct inner glaze. See verification/receiver-review.html for focused evidence.

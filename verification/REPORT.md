@@ -1,6 +1,6 @@
 # Receiver thickness, concavity and glazing · 2026-12-06 ICT
 
-The owner called the preceding overall scene very good and asked to correct only the receiver/lens: thickness, concavity and surface material against the same portrait sample. This pass is limited to that object. Remaining art review is the receiver; no merge, deployment or release is implied.
+The owner called the preceding overall scene very good and asked to correct only the receiver/lens: thickness, concavity and surface material against the same portrait sample. This pass is limited to that object. The owner approved the implemented visuals, including this receiver pass, on 2026-12-06 and explicitly authorized PR #1 to merge. Deployment/release remain separate decisions.
 
 ## Source identity and reproduction
 
@@ -50,8 +50,8 @@ Observatory root: **412,758 triangles / 51 meshes**, including instances and exc
 
 The interrupted receiver run had already committed and pushed `e96d78e7edc4e86c40c09df9bf9f43767d712658`; local HEAD, the remote feature branch and PR #1 head matched. Its PR title/body still described the preceding `dc0ce0c` pass. The continuation independently reran `npm test` (production build plus all 15 tests) and `NEPGAP_BROWSER=chrome npm run verify:browser` (all 10 scenarios); both passed. `git diff --check` passed. Node/npm remained 26.14.0 / 11.21.3.
 
-The twelve-file capture digest was recomputed as `9fe55bf55a6dfe8d7a36371bfe5f7a84935eb3e157d9a739a8a8fd4bf66b021e`, matching the committed metadata. The 1440×800 front/oblique frames and 1080×1920 portrait were inspected; no recapture or scene change was needed. This follow-up updates only the handoff/verification record and PR metadata. Existing visual acceptance and device/performance limits below remain open.
+The twelve-file capture digest was recomputed as `9fe55bf55a6dfe8d7a36371bfe5f7a84935eb3e157d9a739a8a8fd4bf66b021e`, matching the committed metadata. The 1440×800 front/oblique frames and 1080×1920 portrait were inspected; no recapture or scene change was needed. This follow-up updates only the handoff/verification record and PR metadata. At the continuation handoff, visual acceptance and device/performance limits remained open. The owner subsequently approved the visuals as recorded below.
 
 ## Remaining limits
 
-Owner review of the receiver's apparent thickness, cupping, glaze and broken-core response. Overall direction was liked; this is not a new approval claim for the refined receiver. Physical iOS/Android, Safari, assistive technology, true context restoration and sustained high-DPR phone startup/memory/performance remain untested. Article experiment results remain unrun; content routes/claims are unchanged. Broader content features and release remain gated on the owner's visual/publishing decisions.
+Owner visual review is complete: on 2026-12-06 the owner explicitly approved the visuals, including receiver thickness, cupping, glaze and broken-core response, and requested merge of PR #1. Physical iOS/Android, Safari, assistive technology, true context restoration and sustained high-DPR phone startup/memory/performance remain untested. Article experiment results remain unrun; content routes/claims are unchanged. The visual gate is satisfied. Future content work follows the proposed plan in state/NEXT.md; production publishing approval and host selection remain open.

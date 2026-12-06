@@ -1,8 +1,8 @@
-# Live handoff · receiver refinement · 2026-12-06 ICT
+# Live handoff · visually approved baseline · 2026-12-06 ICT
 
-OWNER LIKED THE OVERALL CELESTIAL PASS; REMAINING REVIEW IS THE RECEIVER. Branch `feature/clay-detector-slice`, [PR #1](https://github.com/batman-begun/AI-bros-radar/pull/1). No merge, release or deployment.
+FIRST SLICE COMPLETE; OWNER APPROVED ALL VISUALS INCLUDING THE RECEIVER ON 2026-12-06 AND EXPLICITLY REQUESTED MERGE. [PR #1](https://github.com/batman-begun/AI-bros-radar/pull/1) carries the implementation and approval record. Production deployment and public repository/reference distribution remain separate decisions.
 
-The owner's latest feedback calls the overall scene very good, with corrections limited to receiver/lens wall thickness, concavity and material against the same portrait sample. Preserve the accepted composition, terrain, celestial stage, lighting, camera and crystal/coil world pose. No broader redesign is authorized by this refinement.
+The receiver refinement followed the owner's feedback on wall thickness, concavity and material. The owner has now approved that implemented result against the portrait sample. Preserve the accepted composition, terrain, celestial stage, lighting, camera and crystal/coil world pose. No broader redesign is authorized by this refinement.
 
 `src/receiver.ts` now builds each hinged sector as a closed normal-offset solid. The inner profile cups more strongly toward the aperture; the wall retains actual normal thickness at the steep rim. The edge has angular fractures, a thin rolled glaze band and a separate porous fired-ceramic core. Receiver-only glaze/bisque materials replace the shared generic ceramic on this object. Inner crazing is broader/angular with a smoother clearcoat response; inlay curves sit nearly flush and follow the true curved surface. The shell opens at a more revealing pitch while matrix compensation preserves the accepted crystal/coil world transform. The removed decorative rim blocks' 126 random draws are retained so the terrain/vegetation stream stays fixed.
 
@@ -12,4 +12,4 @@ Build, 15 source/content/artifact/geometry/material tests and 10 browser scenari
 
 Continuation check · 2026-12-06 ICT: the interrupted run had already pushed receiver commit `e96d78e7edc4e86c40c09df9bf9f43767d712658`. A fresh production build, all 15 tests and all 10 browser scenarios passed against that exact source; capture SHA-256 still matches. The PR description was the outstanding delivery item. This continuation changes only the verification/handoff record and completes the existing PR handoff.
 
-Next: owner review of the receiver's thickness, cupping and surface response. Keep accepted parts fixed while addressing any further receiver corrections. Broader ingestion, timeline, search, share previews and RSS remain gated on visual acceptance; publishing host/approval remain open.
+Next: use [NEXT.md](NEXT.md) as the proposed implementation sequence after integration of PR #1. The visual gate is satisfied; the accepted scene is the baseline. No next feature has started. The recommended next PR adds repeatable CI and records phone/browser readiness before historical ingestion, dated OCEAN views, search, share metadata and RSS. Production host/publication approval remain open.
