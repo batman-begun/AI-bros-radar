@@ -105,6 +105,33 @@ export function surface(color: string, finish: Finish) {
     canvases[i]
       .getContext("2d")!
       .putImageData(new ImageData(data[i], size, size), 0, 0);
+  // Fine crazing branches beneath the glaze. Broad chips belong to geometry instead.
+  if (finish === "ceramic") {
+    for (let k = 0; k < 26; k++) {
+      let x = hash(k, 71) * size,
+        y = hash(k, 72) * size;
+      const direction = hash(k, 73) * 6.28;
+      for (let branch = 0; branch < 2; branch++) {
+        const path = new Path2D();
+        path.moveTo(x, y);
+        let bx = x,
+          by = y;
+        for (let j = 0; j < 6; j++) {
+          const a =
+            direction + branch * 0.9 + (hash(k * 7 + j, 74) - 0.5) * 1.2;
+          bx += Math.cos(a) * (5 + hash(k * 7 + j, 75) * 13);
+          by += Math.sin(a) * (5 + hash(k * 7 + j, 76) * 13);
+          path.lineTo(bx, by);
+        }
+        ctx.strokeStyle = "rgba(92,63,35,.22)";
+        ctx.lineWidth = 0.6;
+        ctx.stroke(path);
+        bumpCtx.strokeStyle = "rgba(40,40,40,.4)";
+        bumpCtx.lineWidth = 0.7;
+        bumpCtx.stroke(path);
+      }
+    }
+  }
   // Sparse directional abrasion belongs to manufactured surfaces, not to every object.
   if (finish === "steel" || finish === "copper") {
     for (let i = 0; i < 110; i++) {
@@ -137,7 +164,7 @@ export function surface(color: string, finish: Finish) {
     map: textures[0],
     roughnessMap: textures[1],
     bumpMap: textures[2],
-    bumpScale: finish === "stone" ? 0.055 : finish === "skin" ? 0.012 : 0.017,
+    bumpScale: finish === "stone" ? 0.032 : finish === "skin" ? 0.012 : 0.017,
     roughness: 1,
     metalness: metal,
     vertexColors: true,

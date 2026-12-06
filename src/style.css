@@ -509,28 +509,28 @@ footer .wordmark {
   font-size: 13px;
   text-align: center;
 }
-/* The instrument is lit as a physical scene; reading surfaces retain their own contrast. */
+/* The observatory shares the bright, mineral ground of the approved art reference. */
 .scene-heading {
-  background: #152027;
-  color: #d2cbbb;
-  border-top-color: #354048;
+  background: #adb9c8;
+  color: #34404b;
+  border-top-color: #929faa;
 }
 .scene-heading span:last-child {
-  color: #91a2a9;
+  color: #465563;
 }
 #scene {
-  background: #111a20;
-  color: #ded8c9;
+  background: #adb9c8;
+  color: #26333e;
 }
 .scene-caption p,
 .scene-hint {
-  color: #a2afb2;
+  color: #425563;
 }
 .scene-caption h1 {
-  color: #e3ddce;
+  color: #283944;
 }
 .reset {
-  color: #d8d5c8;
-  background: #202b31;
-  border-color: #66726f;
+  color: #354652;
+  background: #c5cdd5;
+  border-color: #8796a0;
 }

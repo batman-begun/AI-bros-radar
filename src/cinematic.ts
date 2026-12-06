@@ -37,12 +37,12 @@ export function cinematic(
     pmrem = new T.PMREMGenerator(renderer),
     environment = pmrem.fromScene(room, 0.035);
   world.environment = environment.texture;
-  world.environmentIntensity = 0.25;
+  world.environmentIntensity = 0.38;
   room.dispose();
   pmrem.dispose();
-  world.add(new T.HemisphereLight("#8ea6b2", "#1a1510", 0.22));
-  const key = new T.DirectionalLight("#ffe0b5", 3.2);
-  key.position.set(4.5, 7, 5);
+  world.add(new T.HemisphereLight("#e2e8ed", "#746149", 0.72));
+  const key = new T.DirectionalLight("#ffe9ce", 4.0);
+  key.position.set(-3.5, 7, 5);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
   Object.assign(key.shadow.camera, {
@@ -57,10 +57,10 @@ export function cinematic(
   key.shadow.bias = -0.0001;
   key.shadow.radius = 3.2;
   world.add(key);
-  const rim = new T.DirectionalLight("#9bbdcd", 2.5);
-  rim.position.set(-3, 4, -4);
+  const rim = new T.DirectionalLight("#c8d9ef", 1.2);
+  rim.position.set(3, 5, -4);
   world.add(rim);
-  const fill = new T.DirectionalLight("#a6bac1", 0.4);
+  const fill = new T.DirectionalLight("#d6dfeb", 0.7);
   fill.position.set(6, 2, 4);
   world.add(fill);
   const target = new T.WebGLRenderTarget(390, 490, {
@@ -71,7 +71,7 @@ export function cinematic(
   composer.addPass(new RenderPass(world, camera));
   const ao = new StableGTAO(world, camera, 390, 490);
   ao.updateGtaoMaterial({
-    radius: 0.32,
+    radius: 0.22,
     thickness: 1,
     distanceExponent: 1.5,
     distanceFallOff: 1,
@@ -79,7 +79,7 @@ export function cinematic(
     samples: 12,
   });
   ao.updatePdMaterial({ radius: 5, samples: 8 });
-  ao.blendIntensity = 1.15;
+  ao.blendIntensity = 1.05;
   composer.addPass(ao);
   const bloom = new UnrealBloomPass(new T.Vector2(390, 490), 0.18, 0.35, 1.4);
   composer.addPass(bloom);

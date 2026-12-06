@@ -1,6 +1,10 @@
 # Design and content canon
 
-## Current owner direction · 2026-12-05
+## Current owner direction · 2026-12-06
+
+The owner approved the philosophy of the replacement Nếp Gấp reference and explicitly requested a rebuild. It is the current art benchmark. Build a physically credible fantasy observatory: a deep chipped ceramic receiver, amethyst with aged copper windings, layered mineral earth, worn steps and a recessed arch, quiet ceramic witnesses, moss and dry seed stalks. Use bright soft light, grounded contact shadows and miniature scale cues. This supersedes the industrial machine and anatomical imp interpretation below; semi-real material craft remains relevant. The image itself remains a private development reference and never enters runtime/build inputs. Every scene asset remains deterministic repository code. Approval of the reference does not imply acceptance of the implementation.
+
+## Historical owner direction · 2026-12-05
 
 The owner rejected the first implementation as children’s cartoon 3D and requested semi-real rendering approaching AAA game art. This supersedes the pastel, toy-like interpretation of the private clay study. Use that image only as historical craft context; its colors, round mascot proportions and clean toy pedestal are not the current style target. Keep the cutaway detector concept, realistic material separation, procedural source and reversible interaction. No asset-generation model or downloaded scene media is authorized by this change.
 

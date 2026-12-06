@@ -76,16 +76,20 @@ try {
       await p.locator("#timeline").fill("650");
       await p.locator("#timeline").dispatchEvent("input");
       await p.waitForTimeout(60);
-      const forward = await p.evaluate(
-        () => window.nepGap.scene.diagnostics().state,
-      );
+      const forward = await p.evaluate(() => {
+        const d = window.nepGap.scene.diagnostics();
+        return { state: d.state, pose: d.pose };
+      });
       await p.locator("#timeline").fill("900");
       await p.locator("#timeline").dispatchEvent("input");
       await p.locator("#timeline").fill("650");
       await p.locator("#timeline").dispatchEvent("input");
       await p.waitForTimeout(60);
       assert.deepEqual(
-        await p.evaluate(() => window.nepGap.scene.diagnostics().state),
+        await p.evaluate(() => {
+          const d = window.nepGap.scene.diagnostics();
+          return { state: d.state, pose: d.pose };
+        }),
         forward,
       );
     },

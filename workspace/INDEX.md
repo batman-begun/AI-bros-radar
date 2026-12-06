@@ -1,14 +1,16 @@
 # Reference assets
 
-The [Nếp Gấp detector diorama](reference/clay-study.webp) is an original AI-generated visual reference made for this project. Compare chipped ivory ceramic, oxidized copper, contact shadows, material variation and miniature scale. Reference only: never import this image into the site or bundle it into the build. The shipped scene continues to use original geometry and code-generated materials; owner visual acceptance remains separate.
+The [Nếp Gấp observatory diorama](reference/clay-study.webp) is an original AI-generated reference made for this project. On 2026-12-06 the owner explicitly approved its design philosophy and requested a rebuild. It is the current art benchmark: a chipped concave ceramic receiver, amethyst wrapped in aged copper, inhabited architecture, layered earth, moss, stone and seed stalks under bright soft light. Physically credible fantasy and restrained ceramic witnesses supersede the industrial machine and anatomical imp.
 
-## First implementation evidence
+Reference only: never import the image into the site or bundle it into the build. Every shipped mesh, material map and animation remains source-generated. Owner acceptance of the implemented render remains separate from approval of the reference.
 
-- [Mobile 390×844](../verification/captures/mobile.png), [desktop 1440×1000](../verification/captures/desktop.png), [surface close-up](../verification/captures/surface-closeup.png).
-- [Internal equal-width comparison](../verification/comparison.html); uses the visual reference locally, excluded from dist.
-- [Uninterrupted gesture video](../verification/captures/gesture.mp4), [capture identity/timing](../verification/captures/capture-info.json), [verification notes](../verification/REPORT.md).
-- [Early mobile art-review still](../verification/captures/mobile-first.png) preserves the first render before subsequent surface/shadow fixes.
+## Current evidence
 
-## Semi-real revision
+- [Mobile 390×844](../verification/captures/mobile.png), [desktop 1440×1000](../verification/captures/desktop.png), [close-up](../verification/captures/surface-closeup.png).
+- [Equal-width reference comparison](../verification/comparison.html), excluded from dist.
+- [Uninterrupted gesture video](../verification/captures/gesture.mp4), [source/timing metadata](../verification/captures/capture-info.json), [verification report](../verification/REPORT.md).
+- [First observatory iteration](../verification/captures/mobile-observatory-first.png) preserves the interrupted rebuild's early mobile still.
 
-[Current vs rejected render](../verification/realism-comparison.html). The rejected captures are preserved as chamber-before-realism.png and desktop-before-realism.png. Current mobile, desktop, close-up and gesture captures use the revised renderer. The reference image is an art benchmark only; the owner's semi-real direction now owns visual acceptance.
+## Historical evidence
+
+[Industrial vs rejected toy render](../verification/realism-comparison.html) preserves the earlier direction. Those captures are historical, not the current target. Current mobile/desktop/close-up/video files always describe the observatory rebuild.

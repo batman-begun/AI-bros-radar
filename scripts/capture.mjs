@@ -78,7 +78,8 @@ try {
             [
               "src/scene.ts",
               "src/surfaces.ts",
-              "src/creature.ts",
+              "src/diorama.ts",
+              "src/sculpt.ts",
               "src/cinematic.ts",
               "src/main.ts",
               "src/timeline.ts",
