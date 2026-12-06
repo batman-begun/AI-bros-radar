@@ -1,0 +1,19 @@
+{
+  "browser": "159.0.8154.59",
+  "viewport": [
+    390,
+    844
+  ],
+  "results": [
+    "both direct article URLs work without JavaScript",
+    "WebGL unavailable preserves home content and direct articles",
+    "mobile scene and keyboard timeline reverse continuously",
+    "native trail drag advances then reverses without releasing",
+    "pointer cancellation and two-finger transitions preserve timeline and never navigate",
+    "reduced motion uses explicit end states and portal interruption preserves digit field",
+    "the fixed-seed scene renders identically in fresh reduced-motion pages",
+    "native history restores originating article",
+    "WebGL context loss retains the readable research",
+    "no remote media requests, JS exceptions or mobile overflow"
+  ]
+}

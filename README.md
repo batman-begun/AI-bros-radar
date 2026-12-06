@@ -1,5 +1,46 @@
 # Nếp Gấp
 
-A Vietnamese AI research atlas explored through a miniature particle detector. A reader can open a finding directly or rewind its trail to the evidence.
+A Vietnamese AI research atlas explored through a miniature observatory. Open a finding directly or rewind its trail to the evidence.
 
-**Stage:** documented handoff for the first interactive slice. Start with [agent instructions](AGENTS.md), [current assignment](state/STATUS.md) and the [art direction and sources](knowledge/INDEX.md). The [manifest](PROJECT.json) maps eight project records. Implementation and visual acceptance are pending.
+The current scene follows the owner-approved fantasy observatory reference: fractured ceramic, amethyst and aged copper above layered earth, moss and quiet ceramic witnesses, beneath procedural planets and a luminous sky. All visual assets are generated from deterministic source code.
+
+The current portrait sample is the required floor for geometry, surface, colour and physical roughness; see the [matched render and close-ups](verification/celestial-review.html). The owner approved the implemented visuals, including the refined receiver, on 2026-12-06. This is the accepted visual baseline.
+
+First slice implemented; **owner visual acceptance recorded on 2026-12-06**, with PR #1 explicitly authorized for merge. Production deployment remains a separate decision. See the [proposed next steps](state/NEXT.md). Start with [assignment](state/STATUS.md), [verification](verification/REPORT.md), and [architecture](harness/CONTROLS.md).
+
+## Run from a clone
+
+Node 22.12+ and npm. Verified with Node 26.14.0 / npm 11.21.3 on macOS arm64.
+
+```sh
+npm ci
+npm run dev
+```
+
+No `.env`, API key, fonts, downloaded models or scene media are needed. After dependencies are installed, page generation and build run offline.
+
+```sh
+npm test             # builds first; checks source, content and dist
+npm run build        # dist/ is the deployable static artifact
+npm run preview
+```
+
+Stable HTML routes (readable with JavaScript disabled):
+
+- `/bai/skill-co-thuc-su-giup-agent/`
+- `/bai/cham-hai-luot-chay/`
+
+Drag the yellow trail to scrub, drag the scene background to orbit, pinch to zoom. The slider supports arrows, Home and End; focus the scene for arrow orbit and +/− zoom. Replay switches between endpoints with reduced motion enabled. Article scrolling and browser Back remain native.
+
+## Reproduce evidence
+
+```sh
+npx playwright install chromium
+npm run verify:browser    # against built dist
+npm run capture           # mobile, desktop, close-up, frame samples
+npm run record            # uninterrupted gesture video; requires ffmpeg on PATH
+```
+
+On a machine with Google Chrome already installed, use `NEPGAP_BROWSER=chrome npm run verify:browser` (likewise for capture and record). These optional browser checks need a browser binary; the application itself does not. See [evidence and limits](verification/REPORT.md).
+
+All scene meshes, materials, surface maps, glyphs and motion come from deterministic code. The private owner reference in `workspace/` is never copied to `public/` or `dist/`; the dev server also denies access to it. [Internal comparison](verification/comparison.html) uses relative local paths and belongs only in this private development repository.
