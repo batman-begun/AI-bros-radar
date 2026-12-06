@@ -14,6 +14,12 @@ import {
   batchStatic,
   paving,
 } from "./sculpt";
+import {
+  buildReceiverSector,
+  receiverRadius,
+  receiverInner,
+  receiverNormal,
+} from "./receiver";
 import { type physicalState } from "./timeline";
 
 /** A small inhabited observatory: relief and fractures are geometry, never painted scene media. */
@@ -34,8 +40,22 @@ export function buildDiorama(root: T.Group) {
       roughness: 0.58,
       metalness: 0.4,
     });
+  const receiverGlaze = surface("#f3d7ae", "glaze"),
+    receiverBack = surface("#dcc09a", "glaze"),
+    receiverCore = surface("#dcaf7f", "bisque");
+  receiverBack.clearcoat = 0.13;
+  const receiverInlay = new T.MeshStandardMaterial({
+    color: "#b78049",
+    roughness: 0.66,
+    metalness: 0.2,
+    vertexColors: true,
+  });
   const materials = {
     ivory,
+    receiverGlaze,
+    receiverBack,
+    receiverCore,
+    receiverInlay,
     edge,
     limestone,
     terracotta,
@@ -283,141 +303,56 @@ export function buildDiorama(root: T.Group) {
   // Wide, broken concave shell. Three separately hinged sectors become the reversible fold.
   const dish = new T.Group();
   dish.position.set(-0.35, 3.98, -0.69);
-  dish.rotation.set(-0.27, 0.2, -0.13);
+  dish.rotation.set(-0.62, 0.2, -0.13);
   root.add(dish);
   const petals: T.Group[] = [];
-  const radiusAt = (a: number) => {
-    const notch =
-      Math.exp(-Math.pow((a - 0.55) / 0.22, 2)) * 0.5 +
-      Math.exp(-Math.pow((a - 1.24) / 0.14, 2)) * 0.26;
-    return 1.62 - notch + 0.018 * Math.sin(a * 19) + 0.012 * Math.sin(a * 37);
-  };
-  const bowlZ = (r: number) => -1.08 + 0.46 * r * r;
   for (let sector = 0; sector < 3; sector++) {
     const p = new T.Group();
     dish.add(p);
     petals.push(p);
     const from = (sector * Math.PI * 2) / 3 + 0.0015,
-      to = ((sector + 1) * Math.PI * 2) / 3 - 0.002,
-      segments = 88,
-      rings = 48,
-      pos = [],
-      uv = [],
-      idx = [];
-    for (let side = 0; side < 2; side++)
-      for (let j = 0; j <= rings; j++)
-        for (let i = 0; i <= segments; i++) {
-          const a = from + ((to - from) * i) / segments,
-            r = (0.01 + (j / rings) * 0.99) * radiusAt(a);
-          pos.push(Math.cos(a) * r, Math.sin(a) * r, bowlZ(r) - side * 0.135);
-          uv.push(
-            (Math.cos(a) * r + 1.7) * 0.75,
-            (Math.sin(a) * r + 1.7) * 0.75,
-          );
-          if (j < rings && i < segments) {
-            const n =
-                side * (rings + 1) * (segments + 1) + j * (segments + 1) + i,
-              b = n + segments + 1;
-            if (side) idx.push(n, n + 1, b, n + 1, b + 1, b);
-            else idx.push(n, b, n + 1, n + 1, b, b + 1);
-          }
-        }
-    const g = new T.BufferGeometry();
-    g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
-    g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
-    g.setIndex(idx);
-    mesh(g, ivory, p, 0.005);
-    const rimPos = [],
-      rimUv = [],
-      rimIdx = [];
-    for (let i = 0; i <= segments; i++) {
-      const a = from + ((to - from) * i) / segments,
-        r = radiusAt(a);
-      for (let side = 0; side < 2; side++) {
-        rimPos.push(Math.cos(a) * r, Math.sin(a) * r, bowlZ(r) - side * 0.135);
-        rimUv.push((i / segments) * 4, side * 0.3);
-      }
-      if (i < segments) {
-        const n = i * 2;
-        rimIdx.push(n, n + 1, n + 2, n + 1, n + 3, n + 2);
-      }
-    }
-    const rg = new T.BufferGeometry();
-    rg.setAttribute("position", new T.Float32BufferAttribute(rimPos, 3));
-    rg.setAttribute("uv", new T.Float32BufferAttribute(rimUv, 2));
-    rg.setIndex(rimIdx);
-    mesh(rg, edge, p, 0.015);
-    // Close the radial fractures too, so opening a sector reveals a solid clay wall.
-    for (const [a, reverse] of [
-      [from, true],
-      [to, false],
+      to = ((sector + 1) * Math.PI * 2) / 3 - 0.002;
+    const parts = buildReceiverSector(from, to);
+    for (const [name, g, m] of [
+      ["inner-glaze", parts.inner, receiverGlaze],
+      ["outer-glaze", parts.outer, receiverBack],
+      [
+        "rolled-fracture-rim",
+        parts.rim,
+        [receiverGlaze, receiverCore, receiverBack],
+      ],
+      ["radial-fracture", parts.fractures, receiverCore],
     ] as const) {
-      const vertices = [],
-        indices = [],
-        uvs = [];
-      for (let j = 0; j <= rings; j++) {
-        const r = (0.01 + (j / rings) * 0.99) * radiusAt(a);
-        for (let side = 0; side < 2; side++) {
-          vertices.push(
-            Math.cos(a) * r,
-            Math.sin(a) * r,
-            bowlZ(r) - side * 0.135,
-          );
-          uvs.push(r, side * 0.2);
-        }
-        if (j < rings) {
-          const n = j * 2;
-          if (reverse) indices.push(n, n + 1, n + 2, n + 2, n + 1, n + 3);
-          else indices.push(n, n + 2, n + 1, n + 2, n + 3, n + 1);
-        }
-      }
-      const fracture = new T.BufferGeometry();
-      fracture.setAttribute(
-        "position",
-        new T.Float32BufferAttribute(vertices, 3),
-      );
-      fracture.setAttribute("uv", new T.Float32BufferAttribute(uvs, 2));
-      fracture.setIndex(indices);
-      mesh(fracture, edge, p, 0.004);
+      const o = new T.Mesh(g, m as T.Material | T.Material[]);
+      o.name = name;
+      o.castShadow = o.receiveShadow = true;
+      p.add(o);
     }
-    // Thin warm mineral seams sit within the concavity and follow its actual curvature.
+    const onSurface = (a: number, r: number) =>
+      receiverInner(a, r)
+        .addScaledVector(receiverNormal(a, r), 0.001)
+        .toArray();
     for (let k = 0; k < 4; k++) {
       const a = from + ((to - from) * (k + 0.4)) / 4,
-        pts = [];
-      for (let i = 0; i <= 25; i++) {
-        const r = 0.3 + (i / 25) * (radiusAt(a) - 0.37);
-        pts.push([Math.cos(a) * r, Math.sin(a) * r, bowlZ(r) + 0.006]);
+        pts: number[][] = [];
+      for (let i = 0; i <= 40; i++) {
+        const r = 0.3 + (i / 40) * (receiverRadius(a) - 0.37);
+        pts.push(onSurface(a, r));
       }
-      tube(pts, 0.008, gold, p, 28);
+      tube(pts, 0.004, receiverInlay, p, 40);
     }
     for (let j = 0; j < 2; j++) {
-      const rr = 0.85 + j * 0.43,
-        pts = [];
-      for (let i = 0; i <= 70; i++) {
-        const a = from + ((to - from) * i) / 70;
-        pts.push([Math.cos(a) * rr, Math.sin(a) * rr, bowlZ(rr) + 0.008]);
+      const r = 0.85 + j * 0.43,
+        pts: number[][] = [];
+      for (let i = 0; i <= 90; i++) {
+        const a = from + ((to - from) * i) / 90;
+        pts.push(onSurface(a, r));
       }
-      tube(pts, 0.008, gold, p, 70);
-    }
-    // Broken rim chips expose clay instead of merely printing scratches on the surface.
-    for (let k = 0; k < 14; k++) {
-      const a = from + (to - from) * rand(),
-        r = radiusAt(a);
-      const chip = block(
-        0.018 + rand() * 0.025,
-        0.028 + rand() * 0.025,
-        0.13,
-        0.004,
-        edge,
-        Math.cos(a) * (r - 0.02),
-        Math.sin(a) * (r - 0.02),
-        bowlZ(r) - 0.065,
-        p,
-        0.01,
-      );
-      chip.rotation.z = a;
+      tube(pts, 0.004, receiverInlay, p, 90);
     }
   }
+  // Preserve the approved terrain/vegetation random stream after removing 42 old rim blocks.
+  for (let i = 0; i < 126; i++) rand();
   // Ceramic yoke and patinated hinges anchor the receiver to the pedestal.
   for (const s of [-1, 1]) {
     const arm = block(
@@ -446,6 +381,15 @@ export function buildDiorama(root: T.Group) {
   const cradle = new T.Group();
   cradle.position.set(0, -0.45, -0.34);
   cradle.rotation.set(0.16, 0.1, -0.35);
+  // Preserve the accepted crystal/coil world pose while changing only the shell opening angle.
+  const oldReceiverFrame = new T.Matrix4().makeRotationFromEuler(
+    new T.Euler(-0.27, 0.2, -0.13),
+  );
+  const shellCompensation = new T.Matrix4()
+    .makeRotationFromEuler(dish.rotation)
+    .invert()
+    .multiply(oldReceiverFrame);
+  cradle.applyMatrix4(shellCompensation);
   dish.add(cradle);
   // Faceted amethyst: layered flat normals, irregular crown and a darker interior core.
   const crystalMat = new T.MeshPhysicalMaterial({

@@ -2,6 +2,8 @@ import * as T from "three";
 import { noise, hash } from "./sculpt";
 
 export type Finish =
+  | "glaze"
+  | "bisque"
   | "ceramic"
   | "copper"
   | "stone"
@@ -74,7 +76,14 @@ export function materialFields(finish: Finish, size: number) {
         low = scalar.low[index],
         grain = scalar.grain[index],
         crack = scalar.crack[index];
-      const density = finish === "stone" ? 35 : finish === "earth" ? 47 : 65;
+      const density =
+        finish === "stone"
+          ? 35
+          : finish === "earth"
+            ? 47
+            : finish === "bisque"
+              ? 42
+              : 65;
       const px = u * density,
         py = v * density,
         ix = Math.floor(px),
@@ -90,7 +99,45 @@ export function materialFields(finish: Finish, size: number) {
         b = 0.8,
         h = 0.5,
         rough = 0.7;
-      if (finish === "ceramic") {
+      if (finish === "glaze") {
+        const cx = u * 4.7 + (noise(u * 7 + 2, v * 7) - 0.5) * 0.24,
+          cy = v * 4.7 + (noise(u * 7, v * 7 + 4) - 0.5) * 0.24;
+        let first = 100,
+          second = 100;
+        for (let j = -1; j <= 1; j++)
+          for (let i = -1; i <= 1; i++) {
+            const x = Math.floor(cx) + i,
+              y = Math.floor(cy) + j;
+            const d =
+              (x + hash(x + 12, y) - cx) ** 2 + (y + hash(x, y + 81) - cy) ** 2;
+            if (d < first) {
+              second = first;
+              first = d;
+            } else if (d < second) second = d;
+          }
+        const gap = Math.sqrt(second) - Math.sqrt(first),
+          fracture = 1 - T.MathUtils.smoothstep(gap, 0.008, 0.035),
+          halo = 1 - T.MathUtils.smoothstep(gap, 0.015, 0.12);
+        const shade = 0.94 + low * 0.06 - pore * 0.1;
+        r = shade * (1 - fracture * 0.17 - halo * 0.045);
+        g = shade * (1 - fracture * 0.3 - halo * 0.1);
+        b = shade * (1 - fracture * 0.46 - halo * 0.17);
+        h =
+          0.6 +
+          (grain - 0.5) * 0.018 -
+          fracture * 0.26 -
+          halo * 0.065 -
+          pore * 0.1 -
+          crack * 0.018;
+        rough = 0.25 + low * 0.15 + halo * 0.19 + pore * 0.1;
+      } else if (finish === "bisque") {
+        const shade = 0.84 + low * 0.14 - pore * 0.16;
+        r = shade;
+        g = shade * 0.94;
+        b = shade * 0.84;
+        h = 0.5 + (grain - 0.5) * 0.14 + (low - 0.5) * 0.09 - pore * 0.4;
+        rough = 0.86 + low * 0.12;
+      } else if (finish === "ceramic") {
         const shade = 0.88 + low * 0.15 - pore * 0.25;
         r = shade * (1 - crack * 0.13);
         g = shade * (1 - crack * 0.3);
@@ -171,18 +218,22 @@ export function surface(color: string, finish: Finish) {
     roughnessMap: textures[1],
     bumpMap: textures[2],
     bumpScale:
-      finish === "rock"
-        ? 0.04
-        : finish === "earth"
-          ? 0.025
-          : finish === "ceramic"
-            ? 0.012
-            : 0.006,
+      finish === "glaze"
+        ? 0.014
+        : finish === "bisque"
+          ? 0.016
+          : finish === "rock"
+            ? 0.04
+            : finish === "earth"
+              ? 0.025
+              : finish === "ceramic"
+                ? 0.012
+                : 0.006,
     roughness: 1,
     metalness: metal ? 0.86 : 0,
     vertexColors: true,
-    clearcoat: finish === "ceramic" ? 0.22 : 0,
-    clearcoatRoughness: 0.36,
+    clearcoat: finish === "glaze" ? 0.45 : finish === "ceramic" ? 0.22 : 0,
+    clearcoatRoughness: finish === "glaze" ? 0.25 : 0.36,
     envMapIntensity: metal ? 1.15 : 0.65,
   });
   m.userData.finish = finish;

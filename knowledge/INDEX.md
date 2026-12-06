@@ -1,5 +1,9 @@
 # Design and content canon
 
+## Focused owner feedback · receiver · 2026-12-06
+
+The owner called the overall scene “very good” and limited the remaining correction to the telescope receiver: wall thickness, concavity and surface material, compared carefully with the same portrait sample. Preserve the accepted composition, terrain, sky, lighting, camera and crystal/coil world pose. The reference shows warm opaque glazed ceramic over a porous fired core; the term “lens” is not a request to replace it with clear glass. The receiver should read as a thick, worn, concave solid with real fracture faces and a distinct inner glaze. See verification/receiver-review.html for focused evidence.
+
 ## Current owner direction · celestial sample · 2026-12-06
 
 The owner supplied `workspace/reference/celestial-observatory.png` and requires equivalent quality in sculptural detail, surface detail, colour and the perceived physical roughness of every object. Similar composition or an added noise texture alone is insufficient. This portrait image is the current benchmark: fractured glazed ceramic exposing its warm core, faceted amethyst and aged copper, irregular porous stone paving, warm striated earth, mineral fissures, dense botanical tufts and seed heads, staged below real ringed/gas-giant meshes in a luminous blue sky. Preserve the source-only production rule. The image is a private development reference, never a runtime texture or a background substitute for the meshes.

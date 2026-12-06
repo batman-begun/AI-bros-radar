@@ -1,52 +1,51 @@
-# Celestial sculpt and material pass · 2026-12-06 ICT
+# Receiver thickness, concavity and glazing · 2026-12-06 ICT
 
-The owner supplied a new portrait sample and requires equivalent quality in geometry detail, surface detail, colour and perceived physical roughness. The exact attachment is retained as `workspace/reference/celestial-observatory.png`. This is the current quality floor, beyond a composition/style resemblance. **Visual equivalence remains awaiting owner review; automated passes do not establish it.** No release or deployment.
+The owner called the preceding overall scene very good and asked to correct only the receiver/lens: thickness, concavity and surface material against the same portrait sample. This pass is limited to that object. Remaining art review is the receiver; no merge, deployment or release is implied.
 
-## Reproduction and source identity
+## Source identity and reproduction
 
-Branch `feature/clay-detector-slice`, [PR #1](https://github.com/batman-begun/AI-bros-radar/pull/1), based on `ed8e21378c1a922ea7d5b1e64c07a40668ba638c`. Final images were captured before this commit. Their source SHA-256 is `ebd5df7c0e702f3d0f70c50fb2cebb23cdcff6f25eea3441e585b6060e39502f`, recorded with the dirty-tree label and base revision in [capture-info.json](captures/capture-info.json).
+Branch `feature/clay-detector-slice`, [PR #1](https://github.com/batman-begun/AI-bros-radar/pull/1), based on `dc0ce0c000c4b402921401422cc53f4d68820eab`. Capture SHA-256: `9fe55bf55a6dfe8d7a36371bfe5f7a84935eb3e157d9a739a8a8fd4bf66b021e`. Captures were made from the final working source before committing; [metadata](captures/capture-info.json) records its dirty-tree label/base. scripts/capture.mjs hashes scene.ts, surfaces.ts, diorama.ts, receiver.ts, sculpt.ts, cosmos.ts, cinematic.ts, main.ts, timeline.ts, style.css, scripts/pages.mjs and content/entries.json in that order.
 
-The digest concatenates scene.ts, surfaces.ts, diorama.ts, sculpt.ts, cosmos.ts, cinematic.ts, main.ts, timeline.ts, style.css, scripts/pages.mjs and content/entries.json in the order in scripts/capture.mjs. The current reference and all captures remain development evidence only; neither is imported by application code or copied into dist.
+Environment: macOS 26.6.2 arm64, Node 26.14.0 / npm 11.21.3, headless Chrome 159.0.8154.59, DPR 1. Functional page viewports: 390×844 and 1440×1000. Matched portrait canvas: 1080×1920. Receiver frontal/oblique raw frames: 1440×800. No T3 preview tab was opened. All image crops are untouched pixel regions of those frames/the original reference, without painting, compositing or rescaling.
 
-Environment: macOS 26.6.2 arm64, Node 26.14.0 / npm 11.21.3, headless Chrome 159.0.8154.59, DPR 1. Functional page viewports: 390×844 and 1440×1000. The portrait art capture is a clean 1080×1920 canvas with matched aspect ratio, not a composite of the reference. Receiver and terrain close-ups are clean 1440×800 canvas frames. Product captures retain HTML controls. No T3 browser tab was opened.
+## Localized construction changes
 
-## Geometry and physical surface work
+- Replaced the constant axial back-face offset with a variable normal-gauge shell. At a steep wall, normal thickness now stays in the tested **0.16–0.27 model-unit** bounds. These are scene units, not physical measurements inferred from the image. The inner spherical-derived profile has a calmer floor and steeper cupped sides near the opening.
+- Both skins, the rolled/chipped rim and radial fracture caps share the same exact boundary samples. Each sector is a closed independently moving solid. The rim shows a glaze band, rough porous fired core and back glaze; the old evenly spaced decorative edge blocks are removed.
+- Added dedicated `glaze` / `bisque` finishes for the receiver only. The inner material has angular multi-scale crazing, warm crack edges and lower roughness/clearcoat response; the exposed core has its own porous relief and high roughness. Existing ceramic/metal/earth/rock finishes are unchanged. Narrower inlays follow the new surface and remain nearly flush.
+- Changed only the shell opening pitch so the lip/concavity reads from the accepted camera. A matrix compensation leaves the crystal and copper cradle in their accepted world transform. Existing terrain, stage, global lighting and camera code are untouched.
+- Retained the previous 126 random draws when removing the old rim blocks, preserving the later terrain/vegetation stream. A direct baseline/current comparison of **32 non-receiver meshes**, including attribute/index buffers, world matrices and instance matrices/colours, produced identical SHA-256 `84c16be8fa907cbdcd038fe0e8e54d89a262f413dddf31f032a7cbc370f336ce`. The crystal/coil world matrix is separately asserted to 1e-10 in the integration test.
 
-- Corrected the inward-facing aperture normals. The receiver now shows its intended inner concavity. Its independently moving sectors retain actual wall thickness and fracture caps. Procedural glaze crazing and pores sit over the ceramic body, rather than substituting for its geometry.
-- Tessellated large extrusions before normal-directed displacement. Steps use closed irregular paving solids with chipped/bevelled contours; the facade wraps onto a true conical profile with real porthole/arched openings and a supporting worn plinth. The receiver clears its bearing so the lower bowl remains visible. The peeled lip is a closed thick arched solid over a recessed earth ledge and exposed pebbles.
-- A 3D mineral-cell field sculpts rock relief and warm exposed seams, with a distinct oxidized face colour. Small inclusions retain lower detail. Vegetation uses bent leaf blades, cushions and branched seed stalk geometry.
-- Shared 1024² procedural albedo, roughness and height maps per finish. Triplanar sampling uses model units so surfaces are not stretched over different UV layouts. Surface derivatives now produce correctly scaled relief in the lighting normal. Copper oxidation independently varies colour, roughness and metalness; ceramic, mineral and earth finishes use different pore/crazing/striation fields. Bright-channel overflow is clamped and covered by a regression test. Reused scalar fields reduce generation work and are released after atlas creation.
-- Convex amethyst with irregular facets, transmission/attenuation, clearcoat and increased reflection response. Ringed and gas-giant spheres, orbital rings and six moons are genuine meshes; cloud wisps, galaxy dust and the small nebula are deterministic procedural shaders/points. The celestial stage is camera-relative visual staging, not a scientific orbital simulation.
-- Warm key/cool fill, code-built reflections, contact occlusion, filtered VSM shadows, HDR antialiasing, restrained bloom and ACES display conversion. Close inspection hides the celestial objects; pinch/keyboard zoom can now reach 0.36× camera distance. Static batching preserves every independent physical pivot.
+All geometry and material fields remain source-generated. No dependency, generation API or runtime media was added. Reference/crop files stay out of dist, and the unchanged pinned MPL source/notices and Three.js MIT notices remain distributed.
 
-No dependency or external image/model/texture was added to runtime/build. The new geometry addons are part of the pinned Three.js MIT package. Pinned MPL glyph/morph files remain unchanged and ship with corresponding source/licenses. The attached sample is never used as a backdrop or material map.
-
-## Verification
+## Checks actually run
 
 | Check | Result |
 | --- | --- |
-| `npm test` | Production HTML generation, TypeScript, Vite build and 11 source/content/artifact/geometry/material tests passed. |
-| `NEPGAP_BROWSER=chrome npm run verify:browser` | 10 scenarios passed; shader compilation/validation console errors are now also captured. Includes actual moving-pose reversal, native held trail dragging, keyboard/reduced motion, cancellation/synthetic pinch, JS-disabled routes, WebGL failure/loss, native history, byte-identical seeded renders and no remote requests/overflow/JS errors. |
-| `NEPGAP_BROWSER=chrome npm run capture` | Matched portrait, product mobile/desktop, closer product view, receiver/terrain details and source/frame metadata refreshed. |
-| `NEPGAP_BROWSER=chrome npm run record` | Trusted forward drag, reverse while held, release, orbit and reset. Timeline is explicitly scrolled into view under the taller portrait layout. Uninterrupted video, no cuts. |
+| `npm test` | HTML generation, TypeScript/Vite build and **15** source/content/artifact/geometry/material tests passed. New coverage includes actual normal thickness at the rim, cupped profile, closed welded-edge incidence, positive signed volume/winding, dedicated glaze/core response and preserved crystal/coil world pose. |
+| `NEPGAP_BROWSER=chrome npm run capture` | Renewed product mobile/desktop, full portrait, receiver front/oblique, terrain, timing and source metadata. |
+| `NEPGAP_BROWSER=chrome npm run verify:browser` | **10** passing scenarios, including actual pose reversal, held native trail drag, keyboard/reduced motion, synthetic pinch/cancellation, JS-disabled direct articles, WebGL failure/loss, history, identical seeded render output, no remote requests/overflow/JS errors and shader validation checks. |
+| `NEPGAP_BROWSER=chrome npm run record` | Renewed uninterrupted trusted-input forward/reverse/release/orbit/reset video. |
+| Scope comparison | Non-receiver geometry/instances/matrices matched the preceding revision; temporary baseline module was removed. |
 | `git diff --check` | Passed. |
-| Distribution | No scene media, reference image, fonts or generation endpoint in dist; direct article HTML remains script-free. |
 
-Dependencies/lockfile are unchanged from the preceding offline-install pass (33 installed packages, zero audit findings at that check); no new network-dependent build step. Optional browser verification requires installed Chrome or Playwright Chromium; recording requires ffmpeg. Hosted CI and branch protection remain unconfigured. Vite retains a lazy-scene size advisory: approximately **641.29 kB raw / 172.05 kB gzip**.
+Lockfile/dependencies are unchanged. A clean build still runs offline after dependency installation. Optional capture/browser checks require Chrome or Playwright Chromium; video requires ffmpeg. Hosted CI/branch protection remain unconfigured. Lazy scene chunk is approximately **643.45 kB raw / 172.98 kB gzip**; Vite's size advisory remains visible.
 
-## Evidence and performance limits
+## Evidence and frame samples
 
-[Current sample vs renderer](celestial-review.html), [clean 1080×1920 output](captures/sample-match.png), [receiver detail](captures/receiver-detail.png), [terrain detail](captures/terrain-detail.png), [product mobile](captures/mobile.png), [desktop](captures/desktop.png), [gesture video](captures/gesture.mp4), [browser results](captures/browser-results.json). `chamber-before-celestial.png` preserves the preceding observatory pass. Older industrial/toy comparisons are historical.
+[Focused review](receiver-review.html), [sample crop](captures/reference-optics.png), [previous raw receiver](captures/receiver-before-optics.png), [current raw front](captures/receiver-detail.png), [current raw oblique](captures/receiver-profile.png), [full portrait](captures/sample-match.png), [mobile](captures/mobile.png), [desktop](captures/desktop.png), [gesture](captures/gesture.mp4), [browser results](captures/browser-results.json).
+
+Crop recipes, evidence only: `sips --cropToHeightWidth 350 400 --cropOffset 985 295 workspace/reference/celestial-observatory.png --out verification/captures/reference-optics.png`; frontal before/current crops use H=690, W=730, Y=45, X=400; oblique crop uses H=690, W=730, Y=45, X=450. The raw frame files are retained; application build/runtime never reads these crops or the sample.
 
 90 static requestAnimationFrame intervals after warm-up, reduced motion, DPR 1:
 
-| Page viewport | Mean interval | p95 |
+| Page viewport | Mean | p95 |
 | --- | --- | --- |
-| mobile 390×844 | 16.56 ms | 16.80 ms |
-| desktop 1440×1000 | 21.44 ms | 33.40 ms |
+| mobile 390×844 | 16.49 ms | 16.70 ms |
+| desktop 1440×1000 | 22.06 ms | 33.40 ms |
 
-The observatory root contains **401,646 triangles in 45 meshes**, including vegetation instances, excluding the celestial stage/floor. The complete static frame submits **1,318,906 triangles / 190 calls / 5,500 points** across transmission, beauty, geometry-buffer and postprocessing. These intervals measure frame cadence on this Mac, not isolated GPU time or a handset guarantee. Fold motion additionally refreshes filtered shadow maps. Procedural atlas/geometry creation still has a CPU startup cost. Hidden/offscreen rendering pauses and DPR adapts on sustained slow frames. The 1080×1920 artwork capture is evidence of detail, not a mobile frame-rate benchmark.
+Observatory root: **412,758 triangles / 51 meshes**, including instances and excluding the celestial stage/floor. Complete static multi-pass submissions: **1,352,242 triangles / 271 calls / 5,500 points**. These are desktop emulation frame intervals, not isolated GPU times or handset guarantees. Fold changes additionally refresh shadows. The extra receiver maps/geometry add startup and memory work. Hidden/offscreen rendering pauses; DPR adapts under sustained slow frames.
 
-## Open visual gate
+## Remaining limits
 
-The owner must judge equivalence with the supplied sample, including sculptural richness, material colour/roughness, crystal/copper response and botanical volume. Physical iOS/Android, Safari, assistive technology, real context restoration, startup/memory and sustained high-DPR phone performance remain untested. The two editorial experiments remain explicitly unrun. Next is owner art review and requested corrections; historical ingestion/search/share/RSS remain gated on visual acceptance. Host/publishing approval remain open.
+Owner review of the receiver's apparent thickness, cupping, glaze and broken-core response. Overall direction was liked; this is not a new approval claim for the refined receiver. Physical iOS/Android, Safari, assistive technology, true context restoration and sustained high-DPR phone startup/memory/performance remain untested. Article experiment results remain unrun; content routes/claims are unchanged. Broader content features and release remain gated on the owner's visual/publishing decisions.

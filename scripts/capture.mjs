@@ -77,6 +77,18 @@ try {
       `${out}/${detail}-detail.png`,
       Buffer.from(png.split(",")[1], "base64"),
     );
+    if (detail === "receiver") {
+      await page.evaluate(() => window.nepGap.scene.orbit(80, 0));
+      await page.waitForTimeout(300);
+      const profile = await page
+        .locator("#scene canvas")
+        .evaluate((c) => c.toDataURL());
+      fs.writeFileSync(
+        `${out}/receiver-profile.png`,
+        Buffer.from(profile.split(",")[1], "base64"),
+      );
+      await page.evaluate(() => window.nepGap.scene.reset());
+    }
   }
   await page.evaluate(() => window.nepGap.scene.reset());
   await page.setViewportSize({ width: 1080, height: 1920 });
@@ -107,6 +119,7 @@ try {
               "src/scene.ts",
               "src/surfaces.ts",
               "src/diorama.ts",
+              "src/receiver.ts",
               "src/sculpt.ts",
               "src/cosmos.ts",
               "src/cinematic.ts",

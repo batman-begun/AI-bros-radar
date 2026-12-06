@@ -2,6 +2,8 @@
 
 ## Current portrait sample · 2026-12-06
 
+Latest review is limited to receiver wall thickness, concavity and surface finish after the owner called the overall pass very good. [Focused sample/before/after/profile comparison](../verification/receiver-review.html). The sample crop in reference-optics.png is an unchanged pixel crop from the image below, not a new art asset.
+
 [Celestial observatory](reference/celestial-observatory.png) is the exact image attached by the owner to the request for equivalent mesh detail, surface detail, colour and perceived physical roughness. Use it as the current quality floor, including close-up material response. It supersedes the earlier landscape sample as the primary art benchmark. Preserve both references locally; neither is imported into the site or copied to dist.
 
 [Clean 1080×1920 renderer output](../verification/captures/sample-match.png), [receiver close-up](../verification/captures/receiver-detail.png), [terrain close-up](../verification/captures/terrain-detail.png), [current sample comparison](../verification/celestial-review.html). The pre-celestial observatory capture is preserved as chamber-before-celestial.png. Captures show actual WebGL output, not a composited version of the reference. Implementation equivalence remains subject to owner visual review.
