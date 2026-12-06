@@ -1,5 +1,11 @@
 # Acceptance
 
+## Next slice · interactive research journey · 2026-12-07 ICT
+
+Use the [current experience acceptance criteria](../intent/EXPERIENCE.md#acceptance-and-handoff) for the next implementation. Add cross-region camera/navigation, selectable anchors in every system and nebula, reading/history, broad-content journey integrity and mobile/accessibility/performance evidence. Preserve applicable geometry/material/fallback checks below. Older fixed-camera/stage and two-entry assumptions may evolve under the new brief. The following records first-slice acceptance; it does not claim the next slice has passed.
+
+## Accepted first-slice criteria
+
 1. At 390×844 and desktop, identify the chamber, particle path and figure at a glance. Side-by-side internal comparison with workspace/reference/celestial-observatory.png at matched portrait framing, including close-ups of sculpted geometry and physical material response. Owner judges parity.
 2. Drag forward, reverse halfway through fold and release; camera and particle remain continuous. Orbit follows swipe, pinch never activates a link. Repeat with keyboard, reduced motion and cancelled pointer.
 3. Open a shared article directly with JS disabled or WebGL unavailable. Both entries, primary links and relationship explanation are readable. Back navigation restores the originating article.

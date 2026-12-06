@@ -1,5 +1,9 @@
 # Design and content canon
 
+## Current experience direction · 2026-12-07 ICT
+
+The owner aligned on [EXPERIENCE.md](../intent/EXPERIENCE.md): selected satellites across all three planetary systems and selected nebula dust clusters become idea anchors in a fully navigable environment. Guided cross-region journeys and free focus-aware orbit/zoom coexist. Findings can belong to several goal/question journeys; do not restrict the broad Radar corpus to agent systems or permanently bind each planet to an industry. This newer direction supersedes older frozen celestial/camera restrictions and the CI-first proposal. Preserve the approved observatory geometry/materials and home-view quality; use EXPERIENCE.md for current scope and acceptance. The historical notes below remain evidence of previous visual decisions, not a prohibition on this new interaction work.
+
 ## Owner visual approval · 2026-12-06
 
 The owner explicitly approved the implemented visuals, including the refined receiver, and requested PR #1 be merged. The current scene is the accepted visual baseline. The quality requirements below remain design constraints for future changes; their owner-review gate is now satisfied for this implementation. This approval does not authorize production deployment, public reference distribution or additional feature implementation. Proposed next steps are in state/NEXT.md.

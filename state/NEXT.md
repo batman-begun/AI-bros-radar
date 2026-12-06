@@ -1,41 +1,30 @@
-# Proposed next steps · 2026-12-06
+# Next implementation sequence · 2026-12-07 ICT
 
-Requested by the owner alongside visual approval and authorization to merge PR #1. This is a proposed sequence, not a claim that later implementation or production deployment has begun. The accepted scene stays fixed except for measured compatibility/performance fixes that preserve its appearance.
+The owner aligned on the full [interactive research observatory](../intent/EXPERIENCE.md) and requested this handoff for T3code. This supersedes the earlier CI-first recommendation. The accepted observatory remains the home-view craft baseline; celestial layout, camera and navigation are now allowed to evolve.
 
-## Next proposed PR: repeatable verification and delivery readiness
+## 1. Interactive spatial prototype
 
-Purpose: make the accepted first slice a reproducible baseline before growing the product.
+- Put explorable celestial regions in world space; keep three planetary systems, galaxy, nebula and daylight composition. Nebula needs approachable spatial depth; procedural particles/layers are acceptable.
+- Make selected satellites in all three systems and selected nebula dust clusters labelled/selectable idea anchors. Do not assign permanent industry categories to planets or make every decorative speck interactive.
+- Implement focus-aware orbit/zoom, interruptible camera travel, tap-versus-drag selection, reading sheets, previous point and observatory home. Include keyboard/reduced-motion alternatives and ordinary HTML reading.
+- Demonstrate observatory → satellite → nebula cluster → satellite of another system. Clearly mark any demo content rather than presenting it as a real Radar finding.
+- Preserve observatory quality and existing reversible animation; keep animation time separate from dated research navigation. Record desktop/mobile evidence and available performance measurements, explicitly stating real-device gaps.
 
-- Add CI from a clean checkout: locked dependency install, production build, all source/content/artifact tests and browser scenarios. Keep the private reference and development captures outside the deployed artifact; retain license/source notices.
-- Record first-load/atlas-creation time, memory and sustained interaction performance on available real iOS/Safari and Android/Chrome devices. Existing desktop emulation timings are not handset evidence. Leave unavailable devices explicitly untested; do not invent measurements or delay the CI deliverable indefinitely.
-- Fix demonstrated compatibility/performance defects within the accepted visual baseline. Set numerical budgets from those actual measurements; avoid unsupported targets or a visual redesign.
-- Prepare a static deployment/rollback runbook and smoke routes. Host, domain and production publication remain owner decisions; preparing an artifact does not deploy it.
+Done: reviewable source/build, cross-region interaction recording, home/local/reading screenshots and acceptance results from EXPERIENCE.md in a feature PR. Add CI/relevant regression checks alongside this work; do not postpone the prototype indefinitely for unavailable devices.
 
-Done: CI passes on the PR; a clean clone reproduces the build; device evidence/gaps and the deployable artifact boundaries are documented; current appearance, gestures and JS-disabled articles remain intact.
+## 2. Research-backed journeys
 
-## Following PR: historical research and a real OCEAN archive
+- Reconcile historical Radar records before a small reviewable import. Preserve distinct source timestamps, including same-day runs and unlogged records.
+- Establish stable run/finding/source/relation/journey identities, evidence status and provenance. One finding can belong to several journeys/runs; explain each published relationship.
+- Demonstrate one agent and one media-related journey using supported material. Only connect them where evidence supports a bridge; isolated findings are valid.
+- Keep demo fixtures separate, imports idempotent and wider publication subject to editorial review. Generate content routes/counts instead of retaining hard-coded two-entry assumptions.
 
-Purpose: move from two seed articles to the dated research atlas described in intent/INTENT.md.
+Done: the small batch has validated references and sources; both journeys and their text equivalents work; direct articles remain readable without JavaScript/WebGL.
 
-- Reconcile the research inventory in intent/CONTEXT.md with the original records before import. Preserve distinct source timestamps, including same-day runs and explicitly unlogged records.
-- Version a run/source/claim schema in the repository with stable IDs, source timestamps, checked dates, evidence status, source provenance and explicit article relations. Deduplicate claims without discarding the separate records that reported them.
-- Import a small reviewable batch first. Recheck primary sources and separate candidate findings from editorially publishable entries; a scheduled research run is not automatic publication.
-- Back OCEAN with dated run navigation and standalone shareable HTML routes. Preserve the existing direct-article/Back behavior and keep reading independent of WebGL.
+## 3. Archive, discovery and distribution
 
-Done: the agreed initial batch has validated IDs/relations and provenance; repeat import is idempotent; dated archive and direct article links work without the scene or JavaScript. Further ingestion requires editorial review of the first batch.
+Add dated run navigation and finding update history, accessible list/search, then canonical/share metadata, sitemap and RSS from the same content source. Retain native browser history and selected journey/finding/camera when returning from reading. Evolve existing glyph modes only where they support this experience.
 
-## Following PR: discovery and distribution
+## Publication
 
-- Generate a small search index and filters from versioned content; keep the underlying article/archive HTML independently readable.
-- Drive BRAIN relations from the actual curated content graph, with readable explanations and links.
-- Add canonical/share metadata, sitemap and RSS derived from the same content source. Validate stable URLs, dates, feed entries and duplicate handling.
-
-Done: a reader can find an earlier result, follow its evidence/relation and subscribe or share a stable route without depending on the 3D scene.
-
-## Publication decision
-
-After host/domain authorization, deploy the static artifact, run live article/asset/fallback smoke checks, and record the exact deployed revision, smoke URLs and rollback artifact. Approval of the visuals and merging PR #1 do not by themselves publish the site or the private development repository/reference images.
-
-## Scope boundary
-
-No scene redesign, model-generated assets, authentication system, general database/backend, automatic public ingestion or generation endpoint is required by this plan. Revisit architecture only when a concrete content or delivery requirement needs it. Order and scope remain the owner's to select; the recommendation is to start with the verification/readiness PR.
+Prepare static deployment/rollback and smoke-check instructions. Production hosting/domain/deployment remain separate from this handoff. Record revision, live smoke routes and rollback artifact when publication is authorized. No new backend, authentication or generative-media pipeline is required.

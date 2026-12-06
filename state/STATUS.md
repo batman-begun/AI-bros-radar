@@ -1,8 +1,18 @@
-# Live handoff · visually approved baseline · 2026-12-06 ICT
+# Live handoff · interactive research journey · 2026-12-07 ICT
+
+## Current assignment for T3code
+
+The owner aligned on the [interactive research observatory](../intent/EXPERIENCE.md) and requested this repository handoff. Build the next reviewable prototype: selected satellites of all three planetary systems and selected nebula dust clusters become idea waypoints; the full environment supports focus-aware rotation, zoom and navigation. Demonstrate observatory → satellite → nebula cluster → satellite of another system, with readable content and explicit return controls.
+
+Preserve the accepted observatory craft/home view. World-space celestial layout, camera/focus architecture and content navigation may evolve to deliver this direction. No permanent planet-per-industry mapping is approved; research spans media/video pipelines and other fields as well as agents. Full requirements, content distinctions, gesture rules and acceptance are in EXPERIENCE.md. The two existing entries are the only implemented editorial content; cross-domain prototype examples are not verified historical findings.
+
+Status: direction and documentation complete; next-slice implementation has not started in this handoff. PR #1 is merged into main (`aaf3225`). The previous CI-first recommendation is superseded by the experience prototype sequence in [NEXT.md](NEXT.md); retain verification/CI work alongside implementation. Deployment remains separate.
+
+## Previous implementation evidence · accepted first slice
 
 FIRST SLICE COMPLETE; OWNER APPROVED ALL VISUALS INCLUDING THE RECEIVER ON 2026-12-06 AND EXPLICITLY REQUESTED MERGE. [PR #1](https://github.com/batman-begun/AI-bros-radar/pull/1) carries the implementation and approval record. Production deployment and public repository/reference distribution remain separate decisions.
 
-The receiver refinement followed the owner's feedback on wall thickness, concavity and material. The owner has now approved that implemented result against the portrait sample. Preserve the accepted composition, terrain, celestial stage, lighting, camera and crystal/coil world pose. No broader redesign is authorized by this refinement.
+The receiver refinement followed the owner's feedback on wall thickness, concavity and material. The owner has now approved that implemented result against the portrait sample. At that receiver-refinement milestone, scope was limited to the receiver and the surrounding composition was fixed. The newer EXPERIENCE.md now authorizes celestial/camera/navigation evolution while preserving the accepted observatory geometry/materials and its home-view craft.
 
 `src/receiver.ts` now builds each hinged sector as a closed normal-offset solid. The inner profile cups more strongly toward the aperture; the wall retains actual normal thickness at the steep rim. The edge has angular fractures, a thin rolled glaze band and a separate porous fired-ceramic core. Receiver-only glaze/bisque materials replace the shared generic ceramic on this object. Inner crazing is broader/angular with a smoother clearcoat response; inlay curves sit nearly flush and follow the true curved surface. The shell opens at a more revealing pitch while matrix compensation preserves the accepted crystal/coil world transform. The removed decorative rim blocks' 126 random draws are retained so the terrain/vegetation stream stays fixed.
 
@@ -12,4 +22,4 @@ Build, 15 source/content/artifact/geometry/material tests and 10 browser scenari
 
 Continuation check · 2026-12-06 ICT: the interrupted run had already pushed receiver commit `e96d78e7edc4e86c40c09df9bf9f43767d712658`. A fresh production build, all 15 tests and all 10 browser scenarios passed against that exact source; capture SHA-256 still matches. The PR description was the outstanding delivery item. This continuation changes only the verification/handoff record and completes the existing PR handoff.
 
-Next: use [NEXT.md](NEXT.md) as the proposed implementation sequence after integration of PR #1. The visual gate is satisfied; the accepted scene is the baseline. No next feature has started. The recommended next PR adds repeatable CI and records phone/browser readiness before historical ingestion, dated OCEAN views, search, share metadata and RSS. Production host/publication approval remain open.
+Next: follow the current interactive-journey sequence in [NEXT.md](NEXT.md), using [EXPERIENCE.md](../intent/EXPERIENCE.md) as the implementation and acceptance brief. Earlier evidence above concerns the first slice only.
