@@ -1,5 +1,7 @@
 # Implementation contract
 
+Current scope: [interactive research journey](../intent/EXPERIENCE.md), owner-aligned 2026-12-07 ICT. That brief supersedes fixed observatory focus/camera-relative celestial staging for the next slice. Keep physical animation reversible, but give spatial navigation its own focus/camera state. Findings/runs/journeys and HTML routes remain independent of rendering. Historical architecture below describes the accepted first slice.
+
 Suggested stack: Node 22.12+, Vite, TypeScript and Three.js. Adopt a lockfile in the first implementation and document exact tool versions. Planned commands: npm ci, npm run dev, npm test and npm run build. T3code adds and exercises these scripts before reporting a working build.
 
 Use static article routes sourced from versioned editorial content. Each entry carries slug, title, claim, checked date, source URLs, evidence status and explicit relations. Validate unique slugs and relation targets. Generate HTML first. Lazily mount the renderer and preserve content on WebGL loss. Keep articles independent of scene imports. Renderer owns geometry, lighting and adaptive resolution. A single normalized timeline drives trail, dent, stool and fold in both directions. Switch portal views with matched camera transforms. Never intercept normal article scrolling.
