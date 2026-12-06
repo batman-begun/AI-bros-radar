@@ -61,6 +61,13 @@ try {
   p.on("request", (r) => network.push(r.url()));
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
+  p.on("console", (m) => {
+    if (
+      m.type() === "error" &&
+      /Shader Error|VALIDATE_STATUS|GL_INVALID/i.test(m.text())
+    )
+      errors.push(m.text());
+  });
   await p.goto(base);
   await p.waitForFunction(() => !!window.nepGap);
   await p.waitForTimeout(300);

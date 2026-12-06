@@ -1,176 +1,225 @@
 import * as T from "three";
+import { noise, hash } from "./sculpt";
 
-type Finish =
+export type Finish =
   | "ceramic"
   | "copper"
-  | "steel"
   | "stone"
+  | "rock"
+  | "earth"
+  | "steel"
   | "skin"
   | "horn"
   | "wood";
-const fract = (v: number) => v - Math.floor(v);
-function hash(x: number, y: number) {
-  return fract(Math.sin(x * 127.1 + y * 311.7 + 640) * 43758.5453);
-}
-function noise(x: number, y: number) {
-  const a = Math.floor(x),
-    b = Math.floor(y);
-  let u = x - a,
-    v = y - b;
-  u = u * u * (3 - 2 * u);
-  v = v * v * (3 - 2 * v);
-  return T.MathUtils.lerp(
-    T.MathUtils.lerp(hash(a, b), hash(a + 1, b), u),
-    T.MathUtils.lerp(hash(a, b + 1), hash(a + 1, b + 1), u),
-    v,
-  );
-}
-const fbm = (x: number, y: number) =>
-  noise(x, y) * 0.55 +
-  noise(x * 2.13, y * 2.13) * 0.27 +
-  noise(x * 4.7, y * 4.7) * 0.13 +
-  noise(x * 12.1, y * 12.1) * 0.05;
-/** Every map is sampled from fixed coordinates: no downloaded textures or runtime random state. */
-export function surface(color: string, finish: Finish) {
-  const size = 512,
-    base = new T.Color(color),
-    oxide = new T.Color("#356b60");
-  const canvases = Array.from({ length: 3 }, () => {
-    const c = document.createElement("canvas");
-    c.width = c.height = size;
-    return c;
-  });
-  const [ctx, roughCtx, bumpCtx] = canvases.map((c) => c.getContext("2d")!);
-  const data = canvases.map(() => new Uint8ClampedArray(size * size * 4));
-  const srgb = base.clone().convertLinearToSRGB(),
-    oxidized = oxide.clone().convertLinearToSRGB();
+const scalarCache = new Map<
+  number,
+  { low: Float32Array; grain: Float32Array; crack: Float32Array }
+>();
+function scalarFields(size: number) {
+  const cached = scalarCache.get(size);
+  if (cached) return cached;
+  const fields = {
+    low: new Float32Array(size * size),
+    grain: new Float32Array(size * size),
+    crack: new Float32Array(size * size),
+  };
   for (let y = 0; y < size; y++)
     for (let x = 0; x < size; x++) {
       const u = x / size,
         v = y / size,
-        n = fbm(u * 8, v * 8),
-        fine = hash(x, y),
-        pores = hash(x * 1.93, y * 1.93) > 0.984 ? 1 : 0;
-      let r = srgb.r,
-        g = srgb.g,
-        b = srgb.b,
-        shade = 0.88 + n * 0.2,
-        rough = 0.7,
-        height = 0.5 + (fine - 0.5) * 0.17;
-      if (finish === "copper") {
-        const patch = T.MathUtils.smoothstep(
-          fbm(u * 13 + 4, v * 13),
-          0.49,
-          0.67,
-        );
-        r = T.MathUtils.lerp(r, oxidized.r, patch * 0.85);
-        g = T.MathUtils.lerp(g, oxidized.g, patch * 0.85);
-        b = T.MathUtils.lerp(b, oxidized.b, patch * 0.85);
-        rough = 0.23 + patch * 0.59 + n * 0.12;
-        height += n * 0.13;
-        shade *= 0.88 + 0.12 * Math.sin(y * 1.9 + noise(u * 16, v * 16) * 7);
-      } else if (finish === "ceramic") {
-        const stain = T.MathUtils.smoothstep(n, 0.54, 0.75);
-        shade *= 1 - stain * 0.12;
-        rough = 0.4 + n * 0.34;
-        height += pores * 0.16 + n * 0.07;
-      } else if (finish === "steel") {
-        rough = 0.3 + n * 0.35;
-        height += (noise(u * 160, v * 2) - 0.5) * 0.1;
-        shade *= 0.92 + Math.sin(x * 1.7) * 0.035;
-      } else if (finish === "stone") {
-        shade = 0.7 + n * 0.5;
-        rough = 0.82 + n * 0.16;
-        height += pores * 0.35 + (n - 0.5) * 0.3;
-      } else if (finish === "skin") {
-        shade = 0.7 + n * 0.5;
-        rough = 0.51 + n * 0.3;
-        height += (noise(u * 70, v * 70) - 0.5) * 0.16;
-      } else if (finish === "horn") {
-        shade *= 0.8 + 0.2 * noise(u * 60, v * 3);
-        rough = 0.43 + n * 0.2;
-        height += (noise(u * 90, v * 3) - 0.5) * 0.27;
-      } else {
-        const grain = noise(u * 85 + Math.sin(v * 13) * 3, v * 2);
-        shade *= 0.62 + grain * 0.55;
-        rough = 0.58 + n * 0.27;
-        height += (grain - 0.5) * 0.3;
-      }
-      const i = (y * size + x) * 4;
-      data[0].set([r * shade * 255, g * shade * 255, b * shade * 255, 255], i);
-      data[1].set([rough * 255, rough * 255, rough * 255, 255], i);
-      data[2].set([height * 255, height * 255, height * 255, 255], i);
-    }
-  for (let i = 0; i < 3; i++)
-    canvases[i]
-      .getContext("2d")!
-      .putImageData(new ImageData(data[i], size, size), 0, 0);
-  // Fine crazing branches beneath the glaze. Broad chips belong to geometry instead.
-  if (finish === "ceramic") {
-    for (let k = 0; k < 26; k++) {
-      let x = hash(k, 71) * size,
-        y = hash(k, 72) * size;
-      const direction = hash(k, 73) * 6.28;
-      for (let branch = 0; branch < 2; branch++) {
-        const path = new Path2D();
-        path.moveTo(x, y);
-        let bx = x,
-          by = y;
-        for (let j = 0; j < 6; j++) {
-          const a =
-            direction + branch * 0.9 + (hash(k * 7 + j, 74) - 0.5) * 1.2;
-          bx += Math.cos(a) * (5 + hash(k * 7 + j, 75) * 13);
-          by += Math.sin(a) * (5 + hash(k * 7 + j, 76) * 13);
-          path.lineTo(bx, by);
+        n = y * size + x;
+      fields.low[n] = noise(u * 8, v * 8);
+      fields.grain[n] = noise(u * 170, v * 170);
+      const cx = u * 9 + (fields.low[n] - 0.5) * 0.55,
+        cy = v * 9 + (noise(u * 9 + 4, v * 9) - 0.5) * 0.55;
+      let first = 100,
+        second = 100;
+      for (let j = -1; j <= 1; j++)
+        for (let i = -1; i <= 1; i++) {
+          const a = Math.floor(cx) + i,
+            b = Math.floor(cy) + j;
+          const d =
+            (a + hash(a, b) - cx) ** 2 + (b + hash(a + 27, b + 31) - cy) ** 2;
+          if (d < first) {
+            second = first;
+            first = d;
+          } else if (d < second) second = d;
         }
-        ctx.strokeStyle = "rgba(92,63,35,.22)";
-        ctx.lineWidth = 0.6;
-        ctx.stroke(path);
-        bumpCtx.strokeStyle = "rgba(40,40,40,.4)";
-        bumpCtx.lineWidth = 0.7;
-        bumpCtx.stroke(path);
+      fields.crack[n] =
+        1 -
+        T.MathUtils.smoothstep(
+          Math.sqrt(second) - Math.sqrt(first),
+          0.012,
+          0.045,
+        );
+    }
+  scalarCache.set(size, fields);
+  return fields;
+}
+export function clearSurfaceFieldCache() {
+  scalarCache.clear();
+}
+/** A scalar surface field feeds colour, roughness AND relief; cavities never become highlights. */
+export function materialFields(finish: Finish, size: number) {
+  const scalar = scalarFields(size);
+  const byte = (v: number) => Math.round(T.MathUtils.clamp(v, 0, 1) * 255);
+  const albedo = new Uint8Array(size * size * 4);
+  const roughness = new Uint8Array(albedo.length),
+    height = new Uint8Array(albedo.length);
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      const u = x / size,
+        v = y / size;
+      const index = y * size + x,
+        low = scalar.low[index],
+        grain = scalar.grain[index],
+        crack = scalar.crack[index];
+      const density = finish === "stone" ? 35 : finish === "earth" ? 47 : 65;
+      const px = u * density,
+        py = v * density,
+        ix = Math.floor(px),
+        iy = Math.floor(py);
+      const poreD = Math.hypot(
+        px - ix - 0.15 - hash(ix, iy) * 0.7,
+        py - iy - 0.15 - hash(ix + 91, iy) * 0.7,
+      );
+      const poreR = 0.035 + hash(ix + 51, iy) ** 3 * 0.16;
+      const pore = 1 - T.MathUtils.smoothstep(poreD, poreR * 0.3, poreR);
+      let r = 0.9,
+        g = 0.87,
+        b = 0.8,
+        h = 0.5,
+        rough = 0.7;
+      if (finish === "ceramic") {
+        const shade = 0.88 + low * 0.15 - pore * 0.25;
+        r = shade * (1 - crack * 0.13);
+        g = shade * (1 - crack * 0.3);
+        b = shade * (1 - crack * 0.46);
+        h = 0.53 + (grain - 0.5) * 0.065 - crack * 0.18 - pore * 0.21;
+        rough = 0.41 + low * 0.17 + pore * 0.3 + crack * 0.22;
+      } else if (finish === "copper" || finish === "steel") {
+        const oxide = T.MathUtils.smoothstep(
+          noise(u * 13 + 9, v * 13),
+          0.57,
+          0.73,
+        );
+        const abrasion =
+          0.5 + 0.5 * Math.sin(v * size * 1.1 + noise(u * 43, v * 4) * 5);
+        r = T.MathUtils.lerp(0.97, 0.32, oxide * 0.65);
+        g = T.MathUtils.lerp(0.8, 0.63, oxide * 0.65);
+        b = T.MathUtils.lerp(0.55, 0.45, oxide * 0.65);
+        h = 0.5 + grain * 0.025 + oxide * 0.13 + abrasion * 0.025;
+        rough = 0.2 + oxide * 0.66 + abrasion * 0.06;
+      } else {
+        const rock = finish === "rock",
+          earth = finish === "earth";
+        const crevice = crack * (rock ? 0.5 : 0.15);
+        const shade =
+          0.7 + low * 0.3 + (grain - 0.5) * 0.1 - pore * 0.2 - crevice;
+        r = shade;
+        g = shade * 0.91;
+        b = shade * 0.78;
+        h =
+          0.5 +
+          (low - 0.5) * 0.21 +
+          (grain - 0.5) * 0.12 -
+          pore * 0.32 -
+          crack * (rock ? 0.32 : 0.07);
+        const striation = earth
+          ? Math.pow(
+              0.5 + 0.5 * Math.sin(v * 86 + noise(u * 13, v * 8) * 5),
+              14,
+            )
+          : 0;
+        r *= 1 - striation * 0.16;
+        g *= 1 - striation * 0.18;
+        b *= 1 - striation * 0.2;
+        h -= striation * 0.14;
+        rough = (earth ? 0.86 : 0.68) + low * 0.16 + pore * 0.1;
       }
+      const n = (y * size + x) * 4;
+      albedo.set([byte(r), byte(g), byte(b), 255], n);
+      roughness.set([byte(rough), byte(rough), byte(rough), 255], n);
+      height.set([byte(h), byte(h), byte(h), 255], n);
     }
+  return { albedo, roughness, height };
+}
+const maps = new Map<Finish, T.DataTexture[]>();
+/** Triplanar sampling uses model-space metres after batching: no stretched UVs on rock or bevels. */
+export function surface(color: string, finish: Finish) {
+  let textures = maps.get(finish);
+  if (!textures) {
+    const size = 1024;
+    const fields = materialFields(finish, size);
+    textures = [fields.albedo, fields.roughness, fields.height].map((data) => {
+      const t = new T.DataTexture(data, size, size, T.RGBAFormat);
+      t.wrapS = t.wrapT = T.MirroredRepeatWrapping;
+      t.magFilter = T.LinearFilter;
+      t.minFilter = T.LinearMipmapLinearFilter;
+      t.generateMipmaps = true;
+      t.anisotropy = 8;
+      t.needsUpdate = true;
+      return t;
+    });
+    textures[0].colorSpace = T.SRGBColorSpace;
+    maps.set(finish, textures);
   }
-  // Sparse directional abrasion belongs to manufactured surfaces, not to every object.
-  if (finish === "steel" || finish === "copper") {
-    for (let i = 0; i < 110; i++) {
-      const x = hash(i, 2) * size,
-        y = hash(i, 5) * size,
-        len = 2 + hash(i, 8) * 36;
-      ctx.strokeStyle = `rgba(205,198,169,${0.06 + hash(i, 3) * 0.15})`;
-      ctx.lineWidth = 0.35 + hash(i, 1) * 0.6;
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(x + len, y + hash(i, 9) * 2);
-      ctx.stroke();
-      bumpCtx.strokeStyle = "rgba(50,50,50,.35)";
-      bumpCtx.lineWidth = 0.5;
-      bumpCtx.beginPath();
-      bumpCtx.moveTo(x, y);
-      bumpCtx.lineTo(x + len, y);
-      bumpCtx.stroke();
-    }
-  }
-  const textures = canvases.map((c) => {
-    const tex = new T.CanvasTexture(c);
-    tex.wrapS = tex.wrapT = T.RepeatWrapping;
-    tex.anisotropy = 4;
-    return tex;
-  });
-  textures[0].colorSpace = T.SRGBColorSpace;
-  const metal = finish === "copper" ? 0.88 : finish === "steel" ? 0.78 : 0;
+  const metal = finish === "copper" || finish === "steel";
   const m = new T.MeshPhysicalMaterial({
+    color,
     map: textures[0],
     roughnessMap: textures[1],
     bumpMap: textures[2],
-    bumpScale: finish === "stone" ? 0.032 : finish === "skin" ? 0.012 : 0.017,
+    bumpScale:
+      finish === "rock"
+        ? 0.04
+        : finish === "earth"
+          ? 0.025
+          : finish === "ceramic"
+            ? 0.012
+            : 0.006,
     roughness: 1,
-    metalness: metal,
+    metalness: metal ? 0.86 : 0,
     vertexColors: true,
-    envMapIntensity: finish === "copper" ? 1.3 : 0.8,
-    clearcoat: finish === "ceramic" ? 0.16 : 0,
-    clearcoatRoughness: 0.5,
+    clearcoat: finish === "ceramic" ? 0.22 : 0,
+    clearcoatRoughness: 0.36,
+    envMapIntensity: metal ? 1.15 : 0.65,
   });
+  m.userData.finish = finish;
+  m.onBeforeCompile = (shader) => {
+    shader.vertexShader =
+      `varying vec3 vCraftPosition; varying vec3 vCraftNormal;\n` +
+      shader.vertexShader;
+    shader.vertexShader = shader.vertexShader.replace(
+      "#include <begin_vertex>",
+      `#include <begin_vertex>\nvCraftPosition=position; vCraftNormal=normal;`,
+    );
+    shader.fragmentShader =
+      `varying vec3 vCraftPosition; varying vec3 vCraftNormal;
+vec4 craftSample(sampler2D tex) {
+  vec3 w=pow(abs(normalize(vCraftNormal)),vec3(5.0)); w/=w.x+w.y+w.z;
+  vec3 p=vCraftPosition*1.35;
+  return texture2D(tex,p.zy)*w.x+texture2D(tex,p.xz)*w.y+texture2D(tex,p.xy)*w.z;
+}\n` + shader.fragmentShader;
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <map_fragment>", "diffuseColor *= craftSample(map);")
+      .replace(
+        "#include <roughnessmap_fragment>",
+        "float roughnessFactor=roughness*craftSample(roughnessMap).g;",
+      )
+      .replace(
+        "#include <metalnessmap_fragment>",
+        "float metalnessFactor=metalness*(1.-smoothstep(.45,.85,craftSample(roughnessMap).g));",
+      )
+      .replace(
+        "#include <normal_fragment_maps>",
+        `float craftHeight=craftSample(bumpMap).r*bumpScale;
+vec3 craftSx=dFdx(-vViewPosition),craftSy=dFdy(-vViewPosition);
+vec3 craftRx=cross(craftSy,normal),craftRy=cross(normal,craftSx);
+float craftDet=dot(craftSx,craftRx)*faceDirection;
+normal=normalize(abs(craftDet)*normal-sign(craftDet)*(dFdx(craftHeight)*craftRx+dFdy(craftHeight)*craftRy));`,
+      );
+  };
+  m.customProgramCacheKey = () => "craft-triplanar-v1";
   return m;
 }

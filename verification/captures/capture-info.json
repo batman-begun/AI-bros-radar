@@ -1,29 +1,29 @@
 {
   "workingTree": "dirty (source digest below)",
-  "sourceDigest": "27b277d9bcc0213dd56e4810732b8070429d1f49e5a3ddf0dfe2f3c8062f5109",
-  "baseRevision": "b1c91b53f6a9086c416b471cd8c45b6e8f340885",
+  "sourceDigest": "ebd5df7c0e702f3d0f70c50fb2cebb23cdcff6f25eea3441e585b6060e39502f",
+  "baseRevision": "ed8e21378c1a922ea7d5b1e64c07a40668ba638c",
   "browser": "159.0.8154.59",
   "timings": [
     {
       "label": "mobile 390×844",
       "timing": {
-        "meanMs": 16.501111111144226,
+        "meanMs": 16.562222222288447,
         "p50": 16.699999999999818,
-        "p95": 16.799999999999727
+        "p95": 16.800000000000182
       },
       "diagnostics": {
         "seed": 640,
         "viewport": [
           390,
-          490
+          702
         ],
         "pixelRatio": 1,
-        "frames": 102,
-        "meanMs": 31.37156862745098,
+        "frames": 97,
+        "meanMs": 54.980412371134015,
         "timeline": 0.34,
         "camera": [
           0.5,
-          0.42,
+          0.3,
           1
         ],
         "state": {
@@ -75,7 +75,7 @@
           [
             0.68,
             0.59,
-            2.53,
+            2.4,
             0,
             0,
             0,
@@ -150,9 +150,9 @@
             0.07
           ],
           [
-            0.4337154599225885,
-            2.3658847508293404,
-            0.6487251953717734,
+            0.4337939285710822,
+            2.6798695904695977,
+            0.6488140308333646,
             0,
             0,
             0,
@@ -172,14 +172,20 @@
           "brain"
         ],
         "geometryBudget": {
-          "meshes": 47,
-          "triangles": 293660
+          "meshes": 45,
+          "triangles": 401646
+        },
+        "cosmos": {
+          "planets": 3,
+          "moons": 6,
+          "galaxyPoints": 3500,
+          "source": "procedural"
         },
         "renderer": {
-          "frame": 2094,
-          "calls": 157,
-          "triangles": 878804,
-          "points": 0,
+          "frame": 1994,
+          "calls": 190,
+          "triangles": 1318906,
+          "points": 5500,
           "lines": 0
         }
       }
@@ -187,23 +193,23 @@
     {
       "label": "desktop 1440×1000",
       "timing": {
-        "meanMs": 16.887777777711552,
+        "meanMs": 21.442222222288446,
         "p50": 16.699999999999818,
-        "p95": 16.700000000000728
+        "p95": 33.400000000000546
       },
       "diagnostics": {
         "seed": 640,
         "viewport": [
           1440,
-          640
+          800
         ],
         "pixelRatio": 1,
         "frames": 180,
-        "meanMs": 16.851111111111113,
+        "meanMs": 19.258333333333333,
         "timeline": 0.34,
         "camera": [
           0.5,
-          0.42,
+          0.3,
           1
         ],
         "state": {
@@ -255,7 +261,7 @@
           [
             0.68,
             0.59,
-            2.53,
+            2.4,
             0,
             0,
             0,
@@ -330,9 +336,9 @@
             0.07
           ],
           [
-            0.4337154599225885,
-            2.3658847508293404,
-            0.6487251953717734,
+            0.4337939285710822,
+            2.6798695904695977,
+            0.6488140308333646,
             0,
             0,
             0,
@@ -352,14 +358,20 @@
           "brain"
         ],
         "geometryBudget": {
-          "meshes": 47,
-          "triangles": 293660
+          "meshes": 45,
+          "triangles": 401646
+        },
+        "cosmos": {
+          "planets": 3,
+          "moons": 6,
+          "galaxyPoints": 3500,
+          "source": "procedural"
         },
         "renderer": {
-          "frame": 4394,
-          "calls": 157,
-          "triangles": 878804,
-          "points": 0,
+          "frame": 4294,
+          "calls": 190,
+          "triangles": 1318906,
+          "points": 5500,
           "lines": 0
         }
       }
@@ -372,17 +384,17 @@
   "diagnostics": {
     "seed": 640,
     "viewport": [
-      1440,
-      640
+      1080,
+      1920
     ],
     "pixelRatio": 1,
     "frames": 180,
-    "meanMs": 17.31388888888889,
+    "meanMs": 25.647222222222222,
     "timeline": 0.34,
     "camera": [
       0.5,
-      0.42,
-      0.72
+      0.3,
+      1
     ],
     "state": {
       "t": 0.34,
@@ -433,7 +445,7 @@
       [
         0.68,
         0.59,
-        2.53,
+        2.4,
         0,
         0,
         0,
@@ -508,9 +520,9 @@
         0.07
       ],
       [
-        0.4337154599225885,
-        2.3658847508293404,
-        0.6487251953717734,
+        0.4337939285710822,
+        2.6798695904695977,
+        0.6488140308333646,
         0,
         0,
         0,
@@ -530,14 +542,20 @@
       "brain"
     ],
     "geometryBudget": {
-      "meshes": 47,
-      "triangles": 293660
+      "meshes": 45,
+      "triangles": 401646
+    },
+    "cosmos": {
+      "planets": 3,
+      "moons": 6,
+      "galaxyPoints": 3500,
+      "source": "procedural"
     },
     "renderer": {
-      "frame": 5234,
-      "calls": 157,
-      "triangles": 878804,
-      "points": 0,
+      "frame": 6294,
+      "calls": 190,
+      "triangles": 1318906,
+      "points": 5500,
       "lines": 0
     }
   }

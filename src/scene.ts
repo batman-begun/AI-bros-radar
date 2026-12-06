@@ -2,13 +2,13 @@ import * as T from "three";
 import { physicalState, normalized } from "./timeline";
 import { buildDiorama } from "./diorama";
 import { cinematic } from "./cinematic";
+import { buildCosmos } from "./cosmos";
 import { createGlyphField } from "./matrix/glyphField";
 import { Morph, SHAPES, type Shape } from "./matrix/motion";
 const seed = 640;
 export function mountScene(host: HTMLElement) {
   const world = new T.Scene();
-  world.background = new T.Color("#adb9c8");
-  world.fog = new T.Fog("#adb9c8", 24, 60);
+  world.background = new T.Color("#85afe3");
   const renderer = new T.WebGLRenderer({
     antialias: true,
     alpha: false,
@@ -17,20 +17,36 @@ export function mountScene(host: HTMLElement) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
   renderer.transmissionResolutionScale = 0.5;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFSoftShadowMap;
-  renderer.toneMapping = T.AgXToneMapping;
+  renderer.shadowMap.type = T.VSMShadowMap;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.2;
   host.prepend(renderer.domElement);
   renderer.domElement.setAttribute("aria-hidden", "true");
-  const camera = new T.PerspectiveCamera(33, 1, 0.1, 70),
+  const camera = new T.PerspectiveCamera(33, 1, 0.1, 100),
     root = new T.Group();
   world.add(root);
   const diorama = buildDiorama(root),
     trailCurve = diorama.trailCurve;
-  const floor = new T.Mesh(
-    new T.PlaneGeometry(200, 200),
-    new T.MeshStandardMaterial({ color: "#a5b2c2", roughness: 0.88 }),
-  );
+  const cosmos = buildCosmos(world, camera);
+  const floorMaterial = new T.MeshStandardMaterial({
+    color: "#9db7e1",
+    roughness: 0.96,
+    transparent: true,
+    depthWrite: false,
+  });
+  floorMaterial.onBeforeCompile = (s) => {
+    s.vertexShader = "varying vec2 vFloor;\n" + s.vertexShader;
+    s.vertexShader = s.vertexShader.replace(
+      "#include <begin_vertex>",
+      "#include <begin_vertex>\nvFloor=position.xy;",
+    );
+    s.fragmentShader = "varying vec2 vFloor;\n" + s.fragmentShader;
+    s.fragmentShader = s.fragmentShader.replace(
+      "#include <alphamap_fragment>",
+      "#include <alphamap_fragment>\ndiffuseColor.a*=1.-smoothstep(5.5,10.,length(vFloor));",
+    );
+  };
+  const floor = new T.Mesh(new T.PlaneGeometry(24, 24), floorMaterial);
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = 0.035;
   floor.receiveShadow = true;
@@ -86,7 +102,7 @@ export function mountScene(host: HTMLElement) {
   const lighting = cinematic(renderer, world, camera);
   let timeline = 0.34,
     azimuth = 0.5,
-    elevation = 0.42,
+    elevation = 0.3,
     zoom = 1,
     visible = true,
     disposed = false,
@@ -94,6 +110,7 @@ export function mountScene(host: HTMLElement) {
     slow = 0;
   let width = 390,
     height = 490;
+  let inspection: "receiver" | "terrain" | null = null;
   const frames: number[] = [];
   function resize() {
     width = host.clientWidth;
@@ -102,6 +119,7 @@ export function mountScene(host: HTMLElement) {
     lighting.resize(width, height);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    cosmos.resize(camera.aspect);
   }
   const ro = new ResizeObserver(resize);
   ro.observe(host);
@@ -128,8 +146,22 @@ export function mountScene(host: HTMLElement) {
     }
     const state = physicalState(timeline);
     diorama.animate(state);
-    const target = new T.Vector3(0, 2.02, 0),
-      distance = (width < 600 ? 18.6 : 14.5) * zoom;
+    const portrait = width / height < 0.85;
+    const target =
+        inspection === "receiver"
+          ? new T.Vector3(-0.35, 3.85, -0.4)
+          : inspection === "terrain"
+            ? new T.Vector3(0.25, 0.85, 1)
+            : new T.Vector3(0, portrait ? 5.8 : 4.1, 0),
+      distance =
+        (inspection
+          ? inspection === "receiver"
+            ? 6.3
+            : 7.2
+          : portrait
+            ? 26.0
+            : 18.8) * zoom;
+    cosmos.setVisible(!inspection && zoom > 0.85);
     camera.position.set(
       Math.sin(azimuth + state.fold * 0.06) * Math.cos(elevation) * distance,
       target.y + Math.sin(elevation) * distance,
@@ -198,7 +230,11 @@ export function mountScene(host: HTMLElement) {
       elevation = T.MathUtils.clamp(elevation + dy * 0.004, 0.2, 1.08);
     },
     zoom(f: number) {
-      zoom = T.MathUtils.clamp(zoom * f, 0.72, 1.65);
+      zoom = T.MathUtils.clamp(zoom * f, 0.36, 1.65);
+    },
+    inspect(detail: "receiver" | "terrain" | null) {
+      inspection = detail;
+      zoom = 1;
     },
     view(shape: Shape) {
       morph.set(shape, performance.now());
@@ -206,8 +242,9 @@ export function mountScene(host: HTMLElement) {
     },
     reset() {
       azimuth = 0.5;
-      elevation = 0.42;
+      elevation = 0.3;
       zoom = 1;
+      inspection = null;
       setTimeline(0.34);
       morph.set("woman", performance.now());
       if (reduced.matches) morph.settle();
@@ -232,6 +269,7 @@ export function mountScene(host: HTMLElement) {
         weights: morph.at(performance.now()),
         shapes: SHAPES,
         geometryBudget,
+        cosmos: cosmos.diagnostics(),
         renderer: { ...renderer.info.render },
       };
     },
@@ -242,7 +280,7 @@ export function mountScene(host: HTMLElement) {
       const materials = new Set<T.Material>(),
         textures = new Set<T.Texture>();
       world.traverse((o) => {
-        if (o instanceof T.Mesh) {
+        if (o instanceof T.Mesh || o instanceof T.Points) {
           o.geometry.dispose();
           if (o instanceof T.InstancedMesh) o.dispose();
           for (const m of Array.isArray(o.material) ? o.material : [o.material])

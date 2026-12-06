@@ -1,6 +1,12 @@
 # Design and content canon
 
-## Current owner direction · 2026-12-06
+## Current owner direction · celestial sample · 2026-12-06
+
+The owner supplied `workspace/reference/celestial-observatory.png` and requires equivalent quality in sculptural detail, surface detail, colour and the perceived physical roughness of every object. Similar composition or an added noise texture alone is insufficient. This portrait image is the current benchmark: fractured glazed ceramic exposing its warm core, faceted amethyst and aged copper, irregular porous stone paving, warm striated earth, mineral fissures, dense botanical tufts and seed heads, staged below real ringed/gas-giant meshes in a luminous blue sky. Preserve the source-only production rule. The image is a private development reference, never a runtime texture or a background substitute for the meshes.
+
+Compare clean 1080×1920 output at the same aspect ratio, and inspect receiver and terrain close-ups while changing view/light response. Passing build or interaction checks is not visual acceptance. The owner retains that decision; this requirement must not be silently reduced to “inspired by the sample.”
+
+## Earlier owner direction · 2026-12-06
 
 The owner approved the philosophy of the replacement Nếp Gấp reference and explicitly requested a rebuild. It is the current art benchmark. Build a physically credible fantasy observatory: a deep chipped ceramic receiver, amethyst with aged copper windings, layered mineral earth, worn steps and a recessed arch, quiet ceramic witnesses, moss and dry seed stalks. Use bright soft light, grounded contact shadows and miniature scale cues. This supersedes the industrial machine and anatomical imp interpretation below; semi-real material craft remains relevant. The image itself remains a private development reference and never enters runtime/build inputs. Every scene asset remains deterministic repository code. Approval of the reference does not imply acceptance of the implementation.
 

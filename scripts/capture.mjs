@@ -64,6 +64,34 @@ try {
   await page
     .locator("#scene")
     .screenshot({ path: `${out}/surface-closeup.png` });
+  for (const detail of ["receiver", "terrain"]) {
+    await page.evaluate(
+      (detail) => window.nepGap.scene.inspect(detail),
+      detail,
+    );
+    await page.waitForTimeout(300);
+    const png = await page
+      .locator("#scene canvas")
+      .evaluate((c) => c.toDataURL());
+    fs.writeFileSync(
+      `${out}/${detail}-detail.png`,
+      Buffer.from(png.split(",")[1], "base64"),
+    );
+  }
+  await page.evaluate(() => window.nepGap.scene.reset());
+  await page.setViewportSize({ width: 1080, height: 1920 });
+  await page.locator("#scene").evaluate((el) => {
+    el.style.width = "1080px";
+    el.style.height = "1920px";
+  });
+  await page.waitForTimeout(500);
+  const portrait = await page
+    .locator("#scene canvas")
+    .evaluate((c) => c.toDataURL());
+  fs.writeFileSync(
+    `${out}/sample-match.png`,
+    Buffer.from(portrait.split(",")[1], "base64"),
+  );
   fs.writeFileSync(
     `${out}/capture-info.json`,
     JSON.stringify(
@@ -80,6 +108,7 @@ try {
               "src/surfaces.ts",
               "src/diorama.ts",
               "src/sculpt.ts",
+              "src/cosmos.ts",
               "src/cinematic.ts",
               "src/main.ts",
               "src/timeline.ts",

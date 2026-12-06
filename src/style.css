@@ -534,3 +534,30 @@ footer .wordmark {
   background: #c5cdd5;
   border-color: #8796a0;
 }
+/* Portrait staging follows the new celestial reference; reading controls stay below the canvas. */
+#scene {
+  height: 800px;
+  background: #8ab6eb;
+}
+.scene-heading {
+  background: #9abde5;
+  border-color: #86a9ce;
+}
+.scene-caption h1 {
+  color: #173657;
+}
+.scene-caption p,
+.scene-hint {
+  color: #254965;
+}
+@media (max-width: 600px) {
+  #scene {
+    height: clamp(690px, 180vw, 900px);
+  }
+  .scene-caption {
+    top: 22px;
+  }
+  .scene-caption h1 {
+    font-size: 26px;
+  }
+}

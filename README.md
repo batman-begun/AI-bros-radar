@@ -2,7 +2,9 @@
 
 A Vietnamese AI research atlas explored through a miniature observatory. Open a finding directly or rewind its trail to the evidence.
 
-The current scene follows the owner-approved fantasy observatory reference: fractured ceramic, amethyst and aged copper above layered earth, moss and quiet ceramic witnesses. All visual assets are generated from deterministic source code.
+The current scene follows the owner-approved fantasy observatory reference: fractured ceramic, amethyst and aged copper above layered earth, moss and quiet ceramic witnesses, beneath procedural planets and a luminous sky. All visual assets are generated from deterministic source code.
+
+The current portrait sample is the required floor for geometry, surface, colour and physical roughness; see the [matched render and close-ups](verification/celestial-review.html). Visual equivalence remains awaiting owner review.
 
 First slice implemented on `feature/clay-detector-slice`; **owner visual acceptance is pending**. No production deployment. Start with [assignment](state/STATUS.md), [verification](verification/REPORT.md), and [architecture](harness/CONTROLS.md).
 

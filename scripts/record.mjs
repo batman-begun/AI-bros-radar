@@ -19,6 +19,7 @@ try {
   await p.goto("http://127.0.0.1:5177");
   await p.waitForFunction(() => !!window.nepGap);
   await p.waitForTimeout(400);
+  await p.locator("#timeline").scrollIntoViewIfNeeded();
   // One trusted mouse drag goes forward, reverses while held and releases. No cuts.
   const r = await p.locator("#timeline").boundingBox(),
     y = r.y + r.height / 2;

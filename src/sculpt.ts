@@ -4,6 +4,7 @@ import {
   mergeVertices,
 } from "three/addons/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { TessellateModifier } from "three/addons/modifiers/TessellateModifier.js";
 export const seed = 640;
 export function random(seedValue = seed) {
   let state = seedValue;
@@ -37,17 +38,62 @@ export const fbm = (x: number, y: number, z = 0) =>
   noise(x, y, z) * 0.58 +
   noise(x * 2.13, y * 2.13, z * 2.13) * 0.27 +
   noise(x * 5.71, y * 5.71, z * 5.71) * 0.15;
-export function finish(g: T.BufferGeometry, amplitude = 0) {
+/** Mineral cell distance drives both the broken relief and its exposed warm edges. */
+export function mineralSeam(x: number, y: number, z: number) {
+  x *= 4.8;
+  y *= 4.8;
+  z *= 4.8;
+  let first = 100,
+    second = 100;
+  for (let k = -1; k <= 1; k++)
+    for (let j = -1; j <= 1; j++)
+      for (let i = -1; i <= 1; i++) {
+        const a = Math.floor(x) + i,
+          b = Math.floor(y) + j,
+          c = Math.floor(z) + k;
+        const d =
+          (a + hash(a, b, c) - x) ** 2 +
+          (b + hash(a + 23, b, c) - y) ** 2 +
+          (c + hash(a, b + 41, c) - z) ** 2;
+        if (d < first) {
+          second = first;
+          first = d;
+        } else if (d < second) second = d;
+      }
+  return (
+    1 -
+    T.MathUtils.smoothstep(Math.sqrt(second) - Math.sqrt(first), 0.012, 0.11)
+  );
+}
+export function finish(g: T.BufferGeometry, amplitude = 0, kind = "") {
+  if (g.type === "ExtrudeGeometry") {
+    const source = g;
+    g = new TessellateModifier(0.16, 6).modify(source);
+    source.dispose();
+  }
   const p = g.attributes.position,
     colors = [];
+  const normals = g.attributes.normal;
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i),
       y = p.getY(i),
       z = p.getZ(i),
       n = (fbm(x * 9, y * 9, z * 9) - 0.5) * amplitude;
-    p.setXYZ(i, x + n, y + n * 0.7, z + n * 0.8);
-    const c = 0.87 + 0.13 * fbm(x * 4 + 2, y * 4, z * 4);
-    colors.push(c, c * 0.99, c * 0.97);
+    p.setXYZ(
+      i,
+      x + n * (normals?.getX(i) ?? 1),
+      y + n * (normals?.getY(i) ?? 1),
+      z + n * (normals?.getZ(i) ?? 1),
+    );
+    const c = 0.82 + 0.18 * fbm(x * 4 + 2, y * 4, z * 4);
+    if (kind === "rock") {
+      const vein = mineralSeam(x, y, z);
+      const tint = new T.Color("#709783").lerp(
+        new T.Color("#ce854e"),
+        vein * 0.8,
+      );
+      colors.push(tint.r * c, tint.g * c, tint.b * c);
+    } else colors.push(c, c * 0.97, c * 0.92);
   }
   g.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
   g.computeVertexNormals();
@@ -59,7 +105,7 @@ export function mesh(
   parent: T.Object3D,
   amplitude = 0,
 ) {
-  const o = new T.Mesh(finish(g, amplitude), m);
+  const o = new T.Mesh(finish(g, amplitude, m.userData.finish), m);
   o.castShadow = o.receiveShadow = true;
   parent.add(o);
   return o;
@@ -75,14 +121,16 @@ export function stone(
   parent: T.Object3D,
   rough = 0.08,
 ) {
-  const detail = Math.max(sx, sy, sz) < 0.25 ? 1 : 3;
+  const detail = Math.max(sx, sy, sz) < 0.25 ? 2 : 18;
   const g = mergeVertices(new T.IcosahedronGeometry(1, detail)),
     p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i),
       y = p.getY(i),
       z = p.getZ(i);
-    const n = 1 + (fbm(x * 2 + 2, y * 2, z * 2) - 0.5) * rough * 4;
+    const creases = m.userData.finish === "rock" ? mineralSeam(x, y, z) : 0;
+    const n =
+      1 + (fbm(x * 2 + 2, y * 2, z * 2) - 0.5) * rough * 4 - creases * 0.09;
     p.setXYZ(i, x * n, y * n, z * n);
   }
   const o = mesh(g, m, parent, 0.008);
@@ -102,7 +150,50 @@ export function block(
   parent: T.Object3D,
   rough = 0.012,
 ) {
-  const o = mesh(new RoundedBoxGeometry(w, h, d, 4, r), m, parent, rough);
+  const o = mesh(
+    new RoundedBoxGeometry(w, h, d, Math.max(w, h, d) > 0.6 ? 7 : 3, r),
+    m,
+    parent,
+    rough,
+  );
+  o.position.set(x, y, z);
+  return o;
+}
+/** Irregular stone paving with a closed underside and a chipped, bevelled contour. */
+export function paving(
+  w: number,
+  d: number,
+  h: number,
+  m: T.Material,
+  x: number,
+  y: number,
+  z: number,
+  parent: T.Object3D,
+  seedValue: number,
+) {
+  const shape = new T.Shape(),
+    rand = random(seedValue);
+  for (let i = 0; i < 48; i++) {
+    const a = (i / 48) * Math.PI * 2,
+      s = Math.sin(a),
+      c = Math.cos(a),
+      jitter = 1 + (rand() - 0.5) * 0.065;
+    const u = Math.sign(c) * Math.abs(c) ** 0.34 * w * 0.5 * jitter,
+      v = Math.sign(s) * Math.abs(s) ** 0.34 * d * 0.5 * jitter;
+    if (i) shape.lineTo(u, v);
+    else shape.moveTo(u, v);
+  }
+  shape.closePath();
+  const g = new T.ExtrudeGeometry(shape, {
+    depth: h,
+    steps: 1,
+    bevelEnabled: true,
+    bevelSize: 0.025,
+    bevelThickness: 0.018,
+    bevelSegments: 3,
+  });
+  g.rotateX(-Math.PI / 2).translate(0, -h * 0.5, 0);
+  const o = mesh(g, m, parent, 0.045);
   o.position.set(x, y, z);
   return o;
 }
@@ -178,8 +269,8 @@ export function stratum(
   layer: number,
   cap = false,
 ) {
-  const around = 192,
-    rings = cap ? 24 : 5,
+  const around = 256,
+    rings = cap ? 40 : 14,
     pos = [],
     uv = [],
     indices = [];
@@ -193,18 +284,37 @@ export function stratum(
       const x = Math.sign(c) * Math.pow(Math.abs(c), 0.55) * rx * wav * r,
         z = Math.sign(s) * Math.pow(Math.abs(s), 0.55) * rz * wav * r;
       let y = cap ? y1 : T.MathUtils.lerp(y0, y1, j / rings);
+      const opening =
+        Math.exp(-Math.pow((x - 0.68) / 0.58, 4)) *
+        T.MathUtils.smoothstep(z / rz, 0.88, 0.97);
+      if (!cap && layer === 2)
+        y = T.MathUtils.lerp(
+          y0,
+          T.MathUtils.lerp(y1, 0.53, opening),
+          j / rings,
+        );
+      if (!cap && layer === 3)
+        y = T.MathUtils.lerp(
+          y0 + opening * 0.18,
+          y1 + opening * 0.12,
+          j / rings,
+        );
+      if (cap) y += opening * 0.12;
       y +=
         (noise(x * 0.65 + 3, z * 0.65 + 4) - 0.5) * 0.15 +
         (noise(x * 2 + layer * 0.08, z * 2) - 0.5) * 0.025;
+      const relief = cap ? 0 : (noise(x * 11, y * 23, z * 11) - 0.5) * 0.018;
       const edge = cap
         ? Math.pow(r, 18) * 0.04
-        : Math.sin((j / rings) * Math.PI) * 0.018;
+        : Math.sin((j / rings) * Math.PI) * 0.018 + relief;
       pos.push(x * (1 + edge), y, z * (1 + edge));
       uv.push(
         cap ? (x / rx + 1) * 1.6 : (i / around) * 5,
         cap ? (z / rz + 1) * 1.6 : (y + layer) * 2,
       );
       if (j < rings && i < around) {
+        if ((cap || layer === 3) && Math.abs(x - 0.68) < 0.7 && z > 2.43)
+          continue;
         const a = j * (around + 1) + i,
           b = a + around + 1;
         if (cap) indices.push(a, a + 1, b, b, a + 1, b + 1);

@@ -1,5 +1,6 @@
 import * as T from "three";
-import { surface } from "./surfaces";
+import { ConvexGeometry } from "three/addons/geometries/ConvexGeometry.js";
+import { surface, clearSurfaceFieldCache } from "./surfaces";
 import {
   block,
   stone,
@@ -11,21 +12,22 @@ import {
   hash,
   stratum,
   batchStatic,
+  paving,
 } from "./sculpt";
 import { type physicalState } from "./timeline";
 
 /** A small inhabited observatory: relief and fractures are geometry, never painted scene media. */
 export function buildDiorama(root: T.Group) {
   const rand = random(),
-    ivory = surface("#dfcdb0", "ceramic"),
-    edge = surface("#ad8762", "stone"),
-    limestone = surface("#c5ad88", "stone"),
-    terracotta = surface("#a66448", "stone"),
-    redEarth = surface("#80513e", "stone"),
-    sand = surface("#d6b794", "stone"),
-    copper = surface("#b57c4b", "copper"),
-    patina = surface("#527a62", "stone"),
-    rock = surface("#a98063", "stone"),
+    ivory = surface("#f1d5a4", "ceramic"),
+    edge = surface("#b97942", "earth"),
+    limestone = surface("#dfb880", "stone"),
+    terracotta = surface("#d58950", "earth"),
+    redEarth = surface("#b66335", "earth"),
+    sand = surface("#f0cb98", "earth"),
+    copper = surface("#d7a36d", "copper"),
+    patina = surface("#4c7158", "rock"),
+    rock = surface("#f4ddaa", "rock"),
     dark = new T.MeshStandardMaterial({ color: "#47392b", roughness: 1 }),
     gold = new T.MeshStandardMaterial({
       color: "#947047",
@@ -45,6 +47,7 @@ export function buildDiorama(root: T.Group) {
     dark,
     gold,
   };
+  clearSurfaceFieldCache();
   // Uneven mineral strata: a rounded chunk of earth, rather than a manufactured tray.
   stratum(0.1, 0.32, 3.49, 2.65, redEarth, root, 0);
   stratum(0.32, 0.53, 3.53, 2.68, terracotta, root, 1);
@@ -82,85 +85,92 @@ export function buildDiorama(root: T.Group) {
   const curlPos: number[] = [],
     curlUv: number[] = [],
     curlIndex: number[] = [];
-  for (let j = 0; j <= 28; j++)
-    for (let i = 0; i <= 32; i++) {
-      const u = i / 32,
-        v = j / 28,
-        x = (u - 0.5) * 1.25,
-        y = 0.18 + Math.pow(v, 2) * 0.27 + Math.sin(u * Math.PI) * 0.04,
-        z = v * 0.53;
-      curlPos.push(x, y, z);
-      curlUv.push(u, v);
-      if (i < 32 && j < 28) {
-        const a = j * 33 + i;
-        curlIndex.push(a, a + 1, a + 33, a + 1, a + 34, a + 33);
+  foldLip.position.z = 2.4;
+  const rows = 29,
+    cols = 33,
+    layerSize = rows * cols;
+  for (let side = 0; side < 2; side++)
+    for (let j = 0; j < rows; j++)
+      for (let i = 0; i < cols; i++) {
+        const u = i / (cols - 1),
+          v = j / (rows - 1),
+          arch = Math.sin(u * Math.PI) ** 1.4;
+        curlPos.push(
+          (u - 0.5) * 1.4,
+          0.33 +
+            arch * Math.sin((v * Math.PI) / 2) * 0.21 -
+            v * 0.05 -
+            side * 0.055,
+          v * 0.53,
+        );
+        curlUv.push(u, v);
+        if (i < cols - 1 && j < rows - 1) {
+          const n = side * layerSize + j * cols + i;
+          if (!side)
+            curlIndex.push(n, n + cols, n + 1, n + 1, n + cols, n + cols + 1);
+          else
+            curlIndex.push(n, n + 1, n + cols, n + 1, n + cols + 1, n + cols);
+        }
       }
-    }
+  const border: number[] = [];
+  for (let i = 0; i < cols; i++) border.push(i);
+  for (let j = 1; j < rows; j++) border.push(j * cols + cols - 1);
+  for (let i = cols - 2; i >= 0; i--) border.push((rows - 1) * cols + i);
+  for (let j = rows - 2; j > 0; j--) border.push(j * cols);
+  for (let i = 0; i < border.length; i++) {
+    const a = border[i],
+      b = border[(i + 1) % border.length];
+    curlIndex.push(a, b, a + layerSize, b, b + layerSize, a + layerSize);
+  }
   const curl = new T.BufferGeometry();
   curl.setAttribute("position", new T.Float32BufferAttribute(curlPos, 3));
   curl.setAttribute("uv", new T.Float32BufferAttribute(curlUv, 2));
   curl.setIndex(curlIndex);
   const lipMat = ivory.clone();
   lipMat.side = T.DoubleSide;
-  mesh(curl, lipMat, foldLip, 0.012);
+  lipMat.onBeforeCompile = ivory.onBeforeCompile;
+  lipMat.customProgramCacheKey = ivory.customProgramCacheKey;
+  mesh(curl, lipMat, foldLip, 0.025);
+  // Recessed top/foot surfaces close the cutaway; the gap must expose earth, never the sky.
+  paving(2.6, 0.72, 0.1, limestone, 0.68, 0.86, 2.43, root, 966);
+  stone(0.68, 0.55, 2.7, 0.78, 0.07, 0.32, redEarth, root, 0.02);
   for (let i = 0; i < 35; i++)
     stone(
       0.18 + rand() * 1.05,
-      0.56 + rand() * 0.12,
+      0.62 + rand() * 0.14,
       2.65 + rand() * 0.25,
-      0.035 + rand() * 0.06,
-      0.027 + rand() * 0.035,
-      0.045 + rand() * 0.04,
+      0.03 + rand() * 0.075,
+      0.03 + rand() * 0.025,
+      0.035 + rand() * 0.045,
       i % 3 ? sand : edge,
       root,
       0.15,
     );
+  block(1.5, 0.27, 0.22, 0.035, edge, 0.68, 0.65, 2.37, root, 0.04);
   // Hand-laid steps drift gently as they approach the observatory entrance.
   for (let i = 0; i < 7; i++) {
     const t = i / 6,
       x = 0.9 - t * 0.85,
       z = 2.28 - t * 1.86,
       y = 0.96 + i * 0.045;
-    const step = block(
+    const step = paving(
       1.05 - i * 0.035,
-      0.16,
       0.48,
-      0.045,
+      0.16,
       limestone,
       x,
       y,
       z,
       root,
-      0.065,
+      120 + i,
     );
     step.rotation.y = -0.14 + Math.sin(i * 2) * 0.06;
-    for (let j = 0; j < 3; j++) {
-      const xx = x + (rand() - 0.5) * 0.75;
-      stone(
-        xx,
-        y + 0.085,
-        z + (rand() - 0.5) * 0.3,
-        0.025,
-        0.009,
-        0.04,
-        edge,
-        root,
-        0.15,
-      );
-    }
   }
   // A tapering ceramic foundation, with an actual deep arched doorway.
   const building = new T.Group();
   building.position.set(-0.35, 1.18, -0.59);
   root.add(building);
-  const foot = mesh(
-    new T.CylinderGeometry(1.3, 1.45, 0.34, 80, 2),
-    limestone,
-    root,
-    0.025,
-  );
-  foot.position.set(-0.35, 1.05, -0.59);
-  foot.scale.z = 0.9;
+  paving(2.85, 2.25, 0.24, limestone, -0.35, 1.02, -0.27, root, 861);
   const wall = new T.Shape();
   wall.moveTo(-1.35, 0);
   wall.lineTo(1.35, 0);
@@ -174,6 +184,11 @@ export function buildDiorama(root: T.Group) {
   door.lineTo(0.43, 0.04);
   door.closePath();
   wall.holes.push(door);
+  for (const x of [-0.84, 0.84]) {
+    const hole = new T.Path();
+    hole.absarc(x, 0.55, 0.105, 0, Math.PI * 2, true);
+    wall.holes.push(hole);
+  }
   const facade = mesh(
     new T.ExtrudeGeometry(wall, {
       depth: 0.48,
@@ -188,8 +203,35 @@ export function buildDiorama(root: T.Group) {
     building,
     0.008,
   );
-  facade.position.z = 0.7;
-  block(1.9, 1.08, 1.28, 0.08, ivory, 0, 0.53, -0.2, building, 0.03);
+  const facePosition = facade.geometry.attributes.position;
+  for (let i = 0; i < facePosition.count; i++) {
+    const x = facePosition.getX(i),
+      y = facePosition.getY(i),
+      r = 1.4 - y * 0.3;
+    facePosition.setZ(
+      i,
+      Math.sqrt(Math.max(0.035, r * r - x * x)) * 0.9 -
+        (0.48 - facePosition.getZ(i)) * 0.6,
+    );
+  }
+  facade.geometry.computeVertexNormals();
+  const backWall = mesh(
+    new T.CylinderGeometry(
+      1.02,
+      1.38,
+      1.12,
+      72,
+      14,
+      true,
+      Math.PI / 2,
+      Math.PI,
+    ),
+    ivory,
+    building,
+    0.045,
+  );
+  backWall.position.y = 0.56;
+  backWall.scale.z = 0.95;
   const doorway = new T.Mesh(new T.PlaneGeometry(0.78, 0.91), dark);
   doorway.position.set(0, 0.41, 0.69);
   building.add(doorway);
@@ -220,47 +262,34 @@ export function buildDiorama(root: T.Group) {
       0.035,
     );
     buttress.rotation.z = s * 0.2;
-    stone(s * 0.89, 0.63, 1.2, 0.13, 0.13, 0.018, edge, building, 0.02);
-    stone(s * 0.89, 0.64, 1.223, 0.087, 0.087, 0.01, dark, building, 0.01);
   }
   const ring = mesh(
-    new T.CylinderGeometry(1.05, 1.2, 0.17, 100, 2),
+    new T.CylinderGeometry(0.98, 1.08, 0.12, 100, 2),
     ivory,
     building,
     0.02,
   );
-  ring.position.y = 1.21;
+  ring.position.y = 1.22;
+  const bearingMat = surface("#6f8b70", "copper");
+  bearingMat.roughness = 0.92;
+  bearingMat.metalness = 0.45;
   const bearing = mesh(
-    new T.CylinderGeometry(0.78, 0.86, 0.15, 80, 2),
-    copper,
+    new T.CylinderGeometry(0.65, 0.71, 0.1, 80, 2),
+    bearingMat,
     building,
     0.009,
   );
   bearing.position.y = 1.36;
-  for (let i = 0; i < 15; i++) {
-    const a = (i / 15) * Math.PI * 2;
-    stone(
-      Math.cos(a) * 0.82,
-      1.36,
-      Math.sin(a) * 0.82,
-      0.12,
-      0.075,
-      0.055,
-      patina,
-      building,
-      0.2,
-    );
-  }
   // Wide, broken concave shell. Three separately hinged sectors become the reversible fold.
   const dish = new T.Group();
-  dish.position.set(-0.35, 3.23, -0.69);
+  dish.position.set(-0.35, 3.98, -0.69);
   dish.rotation.set(-0.27, 0.2, -0.13);
   root.add(dish);
   const petals: T.Group[] = [];
   const radiusAt = (a: number) => {
     const notch =
-      Math.exp(-Math.pow((a - 0.55) / 0.14, 2)) * 0.38 +
-      Math.exp(-Math.pow((a - 1.24) / 0.1, 2)) * 0.19;
+      Math.exp(-Math.pow((a - 0.55) / 0.22, 2)) * 0.5 +
+      Math.exp(-Math.pow((a - 1.24) / 0.14, 2)) * 0.26;
     return 1.62 - notch + 0.018 * Math.sin(a * 19) + 0.012 * Math.sin(a * 37);
   };
   const bowlZ = (r: number) => -1.08 + 0.46 * r * r;
@@ -271,7 +300,7 @@ export function buildDiorama(root: T.Group) {
     const from = (sector * Math.PI * 2) / 3 + 0.0015,
       to = ((sector + 1) * Math.PI * 2) / 3 - 0.002,
       segments = 88,
-      rings = 25,
+      rings = 48,
       pos = [],
       uv = [],
       idx = [];
@@ -289,8 +318,8 @@ export function buildDiorama(root: T.Group) {
             const n =
                 side * (rings + 1) * (segments + 1) + j * (segments + 1) + i,
               b = n + segments + 1;
-            if (side) idx.push(n, b, n + 1, n + 1, b, b + 1);
-            else idx.push(n, n + 1, b, n + 1, b + 1, b);
+            if (side) idx.push(n, n + 1, b, n + 1, b + 1, b);
+            else idx.push(n, b, n + 1, n + 1, b, b + 1);
           }
         }
     const g = new T.BufferGeometry();
@@ -375,13 +404,13 @@ export function buildDiorama(root: T.Group) {
       const a = from + (to - from) * rand(),
         r = radiusAt(a);
       const chip = block(
-        0.035 + rand() * 0.035,
+        0.018 + rand() * 0.025,
         0.028 + rand() * 0.025,
         0.13,
         0.004,
         edge,
-        Math.cos(a) * r,
-        Math.sin(a) * r,
+        Math.cos(a) * (r - 0.02),
+        Math.sin(a) * (r - 0.02),
         bowlZ(r) - 0.065,
         p,
         0.01,
@@ -398,7 +427,7 @@ export function buildDiorama(root: T.Group) {
       0.07,
       ivory,
       -0.35 + s * 0.95,
-      2.4,
+      3.03,
       -0.59,
       root,
       0.035,
@@ -411,71 +440,54 @@ export function buildDiorama(root: T.Group) {
       0.01,
     );
     cap.rotation.z = Math.PI / 2;
-    cap.position.set(-0.35 + s * 1.02, 2.82, -0.59);
-    stone(-0.35 + s * 1.1, 2.82, -0.59, 0.025, 0.1, 0.1, patina, root, 0.1);
+    cap.position.set(-0.35 + s * 1.02, 3.45, -0.59);
+    stone(-0.35 + s * 1.1, 3.45, -0.59, 0.025, 0.1, 0.1, patina, root, 0.1);
   }
   const cradle = new T.Group();
-  cradle.position.set(0, -0.1, -0.16);
+  cradle.position.set(0, -0.45, -0.34);
   cradle.rotation.set(0.16, 0.1, -0.35);
   dish.add(cradle);
   // Faceted amethyst: layered flat normals, irregular crown and a darker interior core.
   const crystalMat = new T.MeshPhysicalMaterial({
-    color: "#c4aad8",
-    roughness: 0.16,
+    color: "#b57ccb",
+    roughness: 0.09,
     metalness: 0.05,
     clearcoat: 0.8,
     clearcoatRoughness: 0.19,
-    transmission: 0.2,
+    transmission: 0.54,
+    attenuationColor: new T.Color("#852c9c"),
+    attenuationDistance: 1.7,
+    envMapIntensity: 2.2,
     thickness: 0.6,
     ior: 1.48,
     vertexColors: true,
   });
   function crystalGeom() {
-    const points = [];
-    const n = 7;
-    for (let ring = 0; ring < 3; ring++)
-      for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2 + (ring === 1 ? 0.19 : 0),
-          r = ring === 1 ? 0.51 : 0.3;
+    const points: T.Vector3[] = [];
+    for (let ring = 0; ring < 4; ring++)
+      for (let i = 0; i < 9; i++) {
+        const a = (i / 9) * Math.PI * 2 + ring * 0.17,
+          r =
+            ring === 0 ? 0.24 : ring === 3 ? 0.26 : 0.46 + hash(i, ring) * 0.12;
         points.push(
           new T.Vector3(
             Math.cos(a) * r,
-            ring === 0 ? -0.48 : ring === 1 ? 0.05 : 0.55 + hash(i, 2) * 0.12,
+            [-0.52, -0.2, 0.2, 0.58][ring] + (hash(i, ring + 8) - 0.5) * 0.11,
             Math.sin(a) * r,
           ),
         );
       }
-    const positions = [],
-      uv = [],
-      colors = [],
-      indices = [];
-    for (let ring = 0; ring < 2; ring++)
-      for (let i = 0; i < n; i++) {
-        const a = ring * n + i,
-          b = ring * n + ((i + 1) % n),
-          c = (ring + 1) * n + i,
-          d = (ring + 1) * n + ((i + 1) % n);
-        indices.push(a, c, b, b, c, d);
-      }
-    for (let i = 1; i < n - 1; i++)
-      indices.push(2 * n, 2 * n + i + 1, 2 * n + i);
-    for (let i = 1; i < n - 1; i++) indices.push(0, i, i + 1);
-    for (let i = 0; i < indices.length; i++) {
-      const p = points[indices[i]];
-      positions.push(p.x, p.y, p.z);
-      uv.push(p.x, p.y);
-      const col = new T.Color().setHSL(
-        0.755 + hash(Math.floor(i / 3), 3) * 0.035,
-        0.26 + 0.13 * hash(i, 5),
-        0.36 + hash(Math.floor(i / 3), 7) * 0.26,
+    const g = new ConvexGeometry(points),
+      col: number[] = [];
+    for (let i = 0; i < g.attributes.position.count; i++) {
+      const c = new T.Color().setHSL(
+        0.78 + hash(Math.floor(i / 3), 3) * 0.035,
+        0.36,
+        0.58 + hash(Math.floor(i / 3), 7) * 0.17,
       );
-      colors.push(col.r, col.g, col.b);
+      col.push(c.r, c.g, c.b);
     }
-    const g = new T.BufferGeometry();
-    g.setAttribute("position", new T.Float32BufferAttribute(positions, 3));
-    g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
-    g.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
-    g.computeVertexNormals();
+    g.setAttribute("color", new T.Float32BufferAttribute(col, 3));
     return g;
   }
   const crystal = new T.Mesh(crystalGeom(), crystalMat);
@@ -518,21 +530,6 @@ export function buildDiorama(root: T.Group) {
   for (let k = 0; k < rockSites.length; k++) {
     const [x, y, z, sx, sy, sz] = rockSites[k];
     stone(x, y, z, sx, sy, sz, rock, root, 0.2);
-    for (let j = 0; j < 9; j++) {
-      const yy = y + (rand() - 0.3) * sy,
-        xx = x + (rand() - 0.5) * sx;
-      stone(
-        xx,
-        yy,
-        z + sz * 0.72,
-        0.09 + rand() * 0.08,
-        0.065 + rand() * 0.1,
-        0.025,
-        patina,
-        root,
-        0.25,
-      );
-    }
   }
   // Quiet ceramic witnesses. Their purple insets echo the core without mascot anatomy.
   const guardians: T.Group[] = [];
@@ -564,7 +561,7 @@ export function buildDiorama(root: T.Group) {
       }),
       ivory,
       g,
-      0.005,
+      0.025,
     );
     g.scale.setScalar(size);
     const gem = mesh(new T.SphereGeometry(0.064, 24, 16), crystalMat, g);
@@ -583,7 +580,7 @@ export function buildDiorama(root: T.Group) {
   }
   // Life grows in the contact zones: tiny instanced cushions, blades and seed branches.
   const mossPositions: { x: number; y: number; z: number; s: number }[] = [];
-  for (let i = 0; i < 1900; i++) {
+  for (let i = 0; i < 2600; i++) {
     const x = (rand() - 0.5) * 6.5,
       z = (rand() - 0.5) * 4.55;
     if (
@@ -595,12 +592,12 @@ export function buildDiorama(root: T.Group) {
       nearPath = z > 0.25 && z < 2.5 && Math.abs(x - pathX) < 0.65;
     const buildingArea = Math.abs(x + 0.35) < 1.25 && z < 0.65 && z > -1.6;
     if (nearPath || buildingArea) continue;
-    if (fbm(x * 1.2 + 8, z * 1.2 + 2) < 0.34) continue;
+    if (fbm(x * 1.2 + 8, z * 1.2 + 2) < 0.44) continue;
     mossPositions.push({
       x,
       y: groundY(x, z) + 0.03,
       z,
-      s: 0.033 + rand() * 0.072,
+      s: 0.035 + rand() * 0.075,
     });
   }
   const carpetPos: number[] = [],
@@ -616,8 +613,8 @@ export function buildDiorama(root: T.Group) {
         groundY(x, z) + 0.035 + noise(x * 23, z * 23) * 0.025,
         z,
       );
-      const color = new T.Color("#3c4323").lerp(
-        new T.Color("#82713e"),
+      const color = new T.Color("#3c4213").lerp(
+        new T.Color("#8c7926"),
         noise(x * 13, z * 13),
       );
       carpetColors.push(color.r, color.g, color.b);
@@ -631,7 +628,7 @@ export function buildDiorama(root: T.Group) {
             0.94 &&
           !walk &&
           !house &&
-          fbm(x * 1.2 + 8, z * 1.2 + 2) > 0.33
+          fbm(x * 1.2 + 8, z * 1.2 + 2) > 0.43
         ) {
           const n = j * (cells + 1) + i;
           carpetIdx.push(
@@ -662,10 +659,10 @@ export function buildDiorama(root: T.Group) {
   );
   carpet.receiveShadow = true;
   root.add(carpet);
-  const mossColors = ["#72714a", "#8b8654", "#535733", "#a09860"];
+  const mossColors = ["#6a681d", "#9c8a2e", "#4a5217", "#b0a247"];
   const patch = new T.InstancedMesh(
-    new T.IcosahedronGeometry(1, 1),
-    new T.MeshStandardMaterial({ color: "#69734a", roughness: 1 }),
+    new T.IcosahedronGeometry(1, 0),
+    new T.MeshStandardMaterial({ color: "#ffffff", roughness: 0.94 }),
     mossPositions.length,
   );
   const dummy = new T.Object3D();
@@ -707,18 +704,36 @@ export function buildDiorama(root: T.Group) {
       y + h,
       z + Math.sin(a) * bend,
     );
-    for (let j = 0; j < 3; j++) grassColors.push(color.r, color.g, color.b);
-    grassIdx.push(n, n + 1, n + 2);
+    const midX = x + Math.cos(a) * bend * 0.35,
+      midZ = z + Math.sin(a) * bend * 0.35;
+    grassPos.splice(
+      grassPos.length - 3,
+      3,
+      midX + dx * 0.55,
+      y + h * 0.55,
+      midZ + dz * 0.55,
+      midX - dx * 0.55,
+      y + h * 0.55,
+      midZ - dz * 0.55,
+      x + Math.cos(a) * bend * 2,
+      y + h,
+      z + Math.sin(a) * bend * 2,
+    );
+    for (let j = 0; j < 5; j++) {
+      const light = 0.52 + j * 0.12;
+      grassColors.push(color.r * light, color.g * light, color.b * light);
+    }
+    grassIdx.push(n, n + 1, n + 2, n, n + 2, n + 3, n + 3, n + 2, n + 4);
   }
-  for (let i = 0; i < 9000; i++) {
+  for (let i = 0; i < 16000; i++) {
     const p = mossPositions[Math.floor(rand() * mossPositions.length)];
     blade(
-      p.x + (rand() - 0.5) * 0.12,
+      p.x + (rand() - 0.5) * 0.07,
       p.y + 0.025,
-      p.z + (rand() - 0.5) * 0.12,
-      0.035 + rand() * 0.06,
+      p.z + (rand() - 0.5) * 0.07,
+      0.05 + rand() * 0.1,
       rand() * 6,
-      0.004,
+      0.012,
       new T.Color(mossColors[i % 4]),
     );
   }
@@ -735,7 +750,7 @@ export function buildDiorama(root: T.Group) {
       side: T.DoubleSide,
     }),
   );
-  grass.receiveShadow = true;
+  grass.castShadow = grass.receiveShadow = true;
   root.add(grass);
   // Tall dry stalks frame the ceramic silhouette. Small seed heads give miniature scale.
   for (const [x, z, height] of [
@@ -824,8 +839,8 @@ export function buildDiorama(root: T.Group) {
   );
   seat.position.y = 0.24;
   const trailCurve = new T.CatmullRomCurve3([
-    new T.Vector3(-0.22, 3.12, 0.12),
-    new T.Vector3(0.42, 2.38, 0.64),
+    new T.Vector3(-0.22, 3.7, 0.12),
+    new T.Vector3(0.42, 2.7, 0.64),
     new T.Vector3(1.16, 1.7, 1.01),
     new T.Vector3(2.05, 1.34, 1.48),
   ]);
@@ -886,5 +901,6 @@ export function buildDiorama(root: T.Group) {
     animate,
     moving: [...petals, foldLip, crystal, ...guardians, stool, dent, particle],
     materials,
+    petals,
   };
 }
