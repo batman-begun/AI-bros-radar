@@ -21,7 +21,7 @@ test("interrupted camera travel preserves the current pose through orbit, zoom a
   camera.go("moon", 0, false);
   camera.tick(450);
   const before = camera.snapshot();
-  camera.interrupt(450);
+  camera.interrupt(460);
   assert.deepEqual(camera.snapshot(), before);
   assert.equal(camera.moving, false);
   camera.orbit(0, 0, 450);

@@ -51,7 +51,6 @@ export class FocusCamera {
   }
   go(focus: string, now: number, reduced: boolean) {
     if (!this.destination(focus)) return;
-    this.tick(now);
     const to = this.view(focus);
     to.azimuth =
       this.current.azimuth +
@@ -83,9 +82,9 @@ export class FocusCamera {
     };
     if (p === 1) this.travel = undefined;
   }
-  interrupt(now: number) {
-    this.tick(now);
-    // Keep the current focus point exactly where direct manipulation interrupted it.
+  interrupt(_now: number) {
+    // Direct manipulation starts from the last rendered pose, not a newer
+    // unrendered interpolation sampled between animation frames.
     this.travel = undefined;
   }
   orbit(dx: number, dy: number, now: number) {
