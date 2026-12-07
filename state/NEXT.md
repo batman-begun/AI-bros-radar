@@ -4,7 +4,7 @@ The owner aligned on the full [interactive research observatory](../intent/EXPER
 
 ## 1. Interactive spatial prototype
 
-Implemented on the review branch; owner visual/experience acceptance is pending. See [STATUS.md](STATUS.md) and [prototype evidence](../verification/INTERACTIVE.md). Finish the evidence/PR handoff, then await owner review before starting the research-backed batch below.
+Implemented on the review branch; owner visual/experience acceptance is pending. See [STATUS.md](STATUS.md) and [prototype evidence](../verification/INTERACTIVE.md). Source, captures and verification handoff are complete for review. Await owner review before starting the research-backed batch below.
 
 - Put explorable celestial regions in world space; keep three planetary systems, galaxy, nebula and daylight composition. Nebula needs approachable spatial depth; procedural particles/layers are acceptable.
 - Make selected satellites in all three systems and selected nebula dust clusters labelled/selectable idea anchors. Do not assign permanent industry categories to planets or make every decorative speck interactive.

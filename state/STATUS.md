@@ -14,7 +14,7 @@ Mobile composition follow-up: lift the selected waypoint above the reading sheet
 
 Gesture follow-up: projected labels use the same pointer ownership as the canvas, so dragging from a label cannot trigger its native click; keyboard activation stays native. This correction is included in the journey regression check.
 
-Local verification: 20 source/data/geometry/material tests and 21 new journey browser scenarios pass. The 10 existing browser scenarios passed during implementation; final-source rerun, clean-clone verification, screenshots/timing and continuous recording are being finalized. See [prototype evidence and limits](../verification/INTERACTIVE.md). A GitHub Actions workflow now runs source/build and both browser suites; hosted status is pending PR delivery. PR #1 remains the approved observatory baseline. Deployment remains separate.
+Local verification: 20 source/data/geometry/material tests, all 10 existing browser scenarios and 23 journey browser scenarios pass on runtime commit `92851e7`. A clean clone (`npm ci`, `npm run build --offline`, Node 24) produces byte-identical `dist` to the local Node 26 build. Current screenshots, sustained timing and a continuous cross-region video are in [prototype evidence and limits](../verification/INTERACTIVE.md) / [review gallery](../verification/journey-review.html). GitHub Actions runs source/build and both browser suites; hosted status is pending PR delivery. PR #1 remains the approved observatory baseline. Physical phones, Safari and assistive technology remain unverified; new visual/experience acceptance and deployment remain separate owner decisions.
 
 ## Previous implementation evidence · accepted first slice
 

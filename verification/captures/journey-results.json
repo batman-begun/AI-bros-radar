@@ -1,0 +1,38 @@
+{
+  "browser": "159.0.8154.59",
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      1440,
+      1000
+    ]
+  ],
+  "results": [
+    "every finding and demo has readable static HTML without JavaScript",
+    "mobile: guided satellite → nebula → another system, explained links and previous pose",
+    "mobile: media route remains a demo and journeys reuse the same real finding",
+    "mobile: all systems and both nebula anchors support local focus, orbit and bounded zoom",
+    "mobile: canvas tap selects a moon while drag never selects it",
+    "mobile: selected waypoint stays above the open mobile reading sheet",
+    "mobile: native text scrolling leaves the camera and page position alone",
+    "mobile: native article Back restores finding, journey, camera and explicit home return",
+    "mobile: visible labels do not collide or overflow and all anchors have named HTML links",
+    "mobile: keyboard selection and reduced motion reach destinations without travel",
+    "trusted touch pinch, single-finger continuation and cancellation never select or scrub",
+    "desktop: guided satellite → nebula → another system, explained links and previous pose",
+    "desktop: media route remains a demo and journeys reuse the same real finding",
+    "desktop: all systems and both nebula anchors support local focus, orbit and bounded zoom",
+    "desktop: canvas tap selects a moon while drag never selects it",
+    "desktop: selected waypoint stays above the open mobile reading sheet",
+    "desktop: native text scrolling leaves the camera and page position alone",
+    "desktop: native article Back restores finding, journey, camera and explicit home return",
+    "desktop: visible labels do not collide or overflow and all anchors have named HTML links",
+    "desktop: keyboard selection and reduced motion reach destinations without travel",
+    "animated travel can be interrupted and retargeted without a pose jump; physical timeline is independent",
+    "shared selection URLs survive reload and context loss retains static discovery",
+    "prototype has no remote requests or renderer exceptions"
+  ]
+}
