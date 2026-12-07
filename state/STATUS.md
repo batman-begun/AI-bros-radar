@@ -8,6 +8,8 @@ Preserve the accepted observatory craft/home view. World-space celestial layout,
 
 Status · 2026-12-07 ICT: the interactive spatial prototype is implemented on `feature/interactive-research-journey`; owner visual/experience review is pending. World-space systems, six stable finding anchors (four satellites and two nebula clusters), focus-aware camera travel/orbit/zoom, previous/home, compact reading, static routes and native article Back restoration are implemented. The agent pilot includes one explicit demo waypoint; the media pilot is entirely DEMO. Two real editorial findings are reused across journeys without duplicates. No historical Radar corpus has been imported.
 
+Mobile composition follow-up: lift the selected waypoint above the reading sheet using a camera projection offset, keeping the actual world focus/orbit unchanged.
+
 Gesture follow-up: projected labels use the same pointer ownership as the canvas, so dragging from a label cannot trigger its native click; keyboard activation stays native. This correction is included in the journey regression check.
 
 Local verification: 20 source/data/geometry/material tests and 21 new journey browser scenarios pass. The 10 existing browser scenarios passed during implementation; final-source rerun, clean-clone verification, screenshots/timing and continuous recording are being finalized. See [prototype evidence and limits](../verification/INTERACTIVE.md). A GitHub Actions workflow now runs source/build and both browser suites; hosted status is pending PR delivery. PR #1 remains the approved observatory baseline. Deployment remains separate.

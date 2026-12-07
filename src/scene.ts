@@ -106,6 +106,7 @@ export function mountScene(host: HTMLElement) {
     visible = true,
     disposed = false,
     contextLost = false,
+    reading = false,
     last = 0,
     slow = 0;
   let width = 390,
@@ -183,6 +184,9 @@ export function mountScene(host: HTMLElement) {
       target.z + Math.cos(v.azimuth) * Math.cos(v.elevation) * v.distance,
     );
     camera.lookAt(target);
+    if (reading && width < 600)
+      camera.setViewOffset(width, height, 0, height * 0.18, width, height);
+    else camera.clearViewOffset();
     camera.updateMatrixWorld();
     host.dispatchEvent(new CustomEvent("scene-frame"));
     drawGlyphs(ms);
@@ -250,6 +254,9 @@ export function mountScene(host: HTMLElement) {
     },
     projectTrail,
     destination,
+    reader(open: boolean) {
+      reading = open;
+    },
     focus(id: string) {
       navigation.go(id, performance.now(), reduced.matches);
     },

@@ -205,6 +205,18 @@ try {
       },
     );
     await check(
+      `${label}: selected waypoint stays above the open mobile reading sheet`,
+      async () => {
+        const q = await position(p, "jupiter-skill"),
+          r = await p.locator("#idea-sheet").boundingBox();
+        if (viewport.width === 390)
+          assert.ok(
+            q.y < r.y - 25,
+            "reading sheet must not cover the selected satellite",
+          );
+      },
+    );
+    await check(
       `${label}: native text scrolling leaves the camera and page position alone`,
       async () => {
         const before = await nav(p),

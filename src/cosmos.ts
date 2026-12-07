@@ -154,14 +154,26 @@ gl_FragColor=vec4(sky,1.);}`,
   saturn.rotation.z = 0.36;
   const rand = random(806);
   const moonMat = new T.MeshStandardMaterial({
-    color: "#d6c7ad",
+    vertexColors: true,
     roughness: 0.96,
   });
   for (let i = 0; i < 6; i++) {
-    const moon = new T.Mesh(
-      new T.IcosahedronGeometry(0.065 + i * 0.008, 3),
-      moonMat,
-    );
+    const moonGeometry = new T.IcosahedronGeometry(0.065 + i * 0.008, 3);
+    const vertices = moonGeometry.attributes.position,
+      shades = [];
+    for (let j = 0; j < vertices.count; j++) {
+      const x = vertices.getX(j),
+        y = vertices.getY(j),
+        z = vertices.getZ(j);
+      const grain = noise(x * 160 + y * 70, z * 170 - y * 33);
+      const scale = 1 + (grain - 0.5) * 0.1;
+      vertices.setXYZ(j, x * scale, y * scale, z * scale);
+      const c = new T.Color("#a39885").multiplyScalar(0.45 + grain * 0.55);
+      shades.push(c.r, c.g, c.b);
+    }
+    moonGeometry.setAttribute("color", new T.Float32BufferAttribute(shades, 3));
+    moonGeometry.computeVertexNormals();
+    const moon = new T.Mesh(moonGeometry, moonMat);
     moon.position.set(1.2 + i * 0.2, -0.35 + i * 0.24, 0.05);
     giant.add(moon);
   }

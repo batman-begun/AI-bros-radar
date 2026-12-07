@@ -41,6 +41,7 @@ export function explore(scene: Scene, host: HTMLElement) {
   function showReader() {
     const anchor = anchorFor(focus);
     sheet.hidden = !anchor;
+    scene.reader(!!anchor);
     if (!anchor) return;
     const f = findingFor(anchor.findingId),
       j = journeyFor(journey);
@@ -253,11 +254,13 @@ export function explore(scene: Scene, host: HTMLElement) {
     scene.restore(p.camera);
     update();
     sheet.hidden = !p.sheet || !anchorFor(focus);
+    scene.reader(!sheet.hidden);
     save();
   };
   get("observatory-home").onclick = home;
   get("close-sheet").onclick = () => {
     sheet.hidden = true;
+    scene.reader(false);
     host.focus({ preventScroll: true });
     save();
   };
@@ -311,6 +314,7 @@ export function explore(scene: Scene, host: HTMLElement) {
       : [];
     update();
     sheet.hidden = !state.point.sheet || !anchorFor(focus);
+    scene.reader(!sheet.hidden);
   } else if (
     requested.has("point") &&
     scene.destination(requested.get("point")!)
