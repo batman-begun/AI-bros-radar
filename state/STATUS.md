@@ -16,6 +16,12 @@ Gesture follow-up: projected labels use the same pointer ownership as the canvas
 
 Local verification: 20 source/data/geometry/material tests, all 10 existing browser scenarios and 23 journey browser scenarios pass on runtime commit `92851e7`. A clean clone (`npm ci`, `npm run build --offline`, Node 24) produces byte-identical `dist` to the local Node 26 build. Current screenshots, sustained timing and a continuous cross-region video are in [prototype evidence and limits](../verification/INTERACTIVE.md) / [review gallery](../verification/journey-review.html). GitHub Actions runs source/build and both browser suites; hosted checks are tracked on PR #3 and remain separate from the completed local verification. PR #1 remains the approved observatory baseline. Physical phones, Safari and assistive technology remain unverified; new visual/experience acceptance and deployment remain separate owner decisions.
 
+## CI runner follow-up · 2026-12-07 ICT
+
+The owner requested a single-variable CI check on PR #3 before merge: pin `runs-on` to `ubuntu-24.04`, retaining Node 22, Playwright 1.57.0, the lockfile and all test commands. The preceding hosted run passed all 20 source tests, then failed installing Chromium on the Ubuntu 26.04 runner; neither browser suite ran. The failure excerpt and new-run verification record are in [CI-RUNNER.md](../verification/CI-RUNNER.md). Hosted confirmation of both `verify:browser` and `verify:journey` is pending the runner-only push.
+
+A separate research agent is auditing original Radar provenance and preparing agent/media editorial material in its own checkout. It may prepare research documents and drafts; new code depending on the prototype waits for PR #3 to pass CI. No merge or release is authorized by this follow-up.
+
 ## Previous implementation evidence · accepted first slice
 
 FIRST SLICE COMPLETE; OWNER APPROVED ALL VISUALS INCLUDING THE RECEIVER ON 2026-12-06 AND EXPLICITLY REQUESTED MERGE. [PR #1](https://github.com/batman-begun/AI-bros-radar/pull/1) carries the implementation and approval record. Production deployment and public repository/reference distribution remain separate decisions.
