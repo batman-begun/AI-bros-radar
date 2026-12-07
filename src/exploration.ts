@@ -215,7 +215,9 @@ export function explore(scene: Scene, host: HTMLElement) {
     );
   }
   for (const button of labels)
-    button.onclick = () => select(button.dataset.focus!);
+    button.onclick = (e) => {
+      if (e.detail === 0) select(button.dataset.focus!);
+    };
   for (const a of document.querySelectorAll<HTMLAnchorElement>(
     "[data-anchor]",
   )) {

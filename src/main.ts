@@ -97,14 +97,17 @@ function distance() {
   return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
 }
 host.addEventListener("pointerdown", (e) => {
-  if ((e.target as HTMLElement).closest("button") || !scene) return;
+  const button = (e.target as HTMLElement).closest<HTMLButtonElement>("button");
+  if ((button && !button.hasAttribute("data-focus")) || !scene) return;
   stop();
   scene.interrupt();
   host.setPointerCapture(e.pointerId);
   points.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (points.size === 1) {
     const rect = host.getBoundingClientRect();
-    const anchorHit = scene.pick(e.clientX - rect.left, e.clientY - rect.top);
+    const anchorHit =
+      button?.dataset.focus ??
+      scene.pick(e.clientX - rect.left, e.clientY - rect.top);
     tap = { x: e.clientX, y: e.clientY, id: e.pointerId, hit: anchorHit };
     const hit = scene.nearestTrail(e.clientX - rect.left, e.clientY - rect.top);
     gesture = !anchorHit && hit.distance < 18 ? "scrub" : "orbit";

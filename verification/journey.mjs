@@ -181,6 +181,17 @@ try {
       async () => {
         await point(p, "jupiter");
         await p.locator(".sky-view").scrollIntoViewIfNeeded();
+        const label = await p
+          .locator("[data-focus=jupiter-skill]")
+          .boundingBox();
+        await p.mouse.move(label.x + 10, label.y + label.height / 2);
+        await p.mouse.down();
+        await p.mouse.move(label.x + 30, label.y + label.height / 2, {
+          steps: 5,
+        });
+        await p.mouse.up();
+        assert.equal((await selection(p)).focus, "jupiter");
+        await point(p, "jupiter");
         let hit = await position(p, "jupiter-skill");
         await p.mouse.move(hit.x, hit.y);
         await p.mouse.down();
