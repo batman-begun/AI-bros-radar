@@ -1,6 +1,6 @@
 # Interactive research journey · prototype evidence
 
-2026-12-07 ICT. Implementation review branch: `feature/interactive-research-journey`, based on main `5fe662b`. Owner visual/experience acceptance of this prototype is pending. The approved observatory geometry/materials are preserved; no production deployment has occurred.
+2026-12-07 ICT. Implementation review: [PR #3](https://github.com/batman-begun/AI-bros-radar/pull/3), branch `feature/interactive-research-journey`, based on main `5fe662b`. Owner visual/experience acceptance of this prototype is pending. The approved observatory geometry/materials are preserved; no production deployment has occurred.
 
 The prototype provides all three planetary regions, four selected satellite anchors and two selectable nebula clusters in world space. A separate camera state controls focus, orbit, zoom, interruptible travel and previous/home. Reading sheets expose the claim, evidence status, reason to read, proposed experiment, sources/history and full static URL. Browser Back restores the selected finding, journey and camera. Ordinary HTML lists and all six article/demo URLs survive unavailable WebGL or JavaScript.
 
@@ -14,7 +14,7 @@ The agent pilot is observatory → Jupiter skill finding → **demo** evidence l
 - Clean local clone at runtime commit `92851e7`: `npm ci` (33 packages, audit found zero vulnerabilities), then `npm run build --offline` passed with Node 24.16.0 / npm 11.13.0. Its `dist` matches the Node 26.14.0 / npm 11.21.3 working build byte for byte (`diff -qr` returned no differences). No environment file, key, media generation or remote scene input is needed.
 - `src/diorama.ts`, `receiver.ts`, `sculpt.ts` and `surfaces.ts` are byte-identical to main `5fe662b`; existing physical geometry/material tests remain in place. The spatial camera is independent of the physical timeline.
 - Screenshots, timing metadata and an uninterrupted recording are reproduced by `capture:journey` and `record:journey`, against built `dist` at runtime commit `92851e7`. First-slice captures remain separate historical evidence. Review the [local comparison/gallery](journey-review.html), [continuous cross-region video](captures/journey/cross-region.mp4), [capture metadata](captures/journey/capture-info.json) and [recording action times](captures/journey/recording.json).
-- GitHub Actions is configured for clean install, source/build checks and both browser suites. Hosted execution is pending the PR.
+- GitHub Actions is configured for clean install, source/build checks and both browser suites. Hosted execution is tracked on PR #3; local results above are independent of hosted status.
 
 ## Recorded performance
 
