@@ -2,7 +2,7 @@
 
 ## Next slice · interactive research journey · 2026-12-07 ICT
 
-Use the [current experience acceptance criteria](../intent/EXPERIENCE.md#acceptance-and-handoff) for the next implementation. Add cross-region camera/navigation, selectable anchors in every system and nebula, reading/history, broad-content journey integrity and mobile/accessibility/performance evidence. Preserve applicable geometry/material/fallback checks below. Older fixed-camera/stage and two-entry assumptions may evolve under the new brief. The following records first-slice acceptance; it does not claim the next slice has passed.
+Use the [current experience acceptance criteria](../intent/EXPERIENCE.md#acceptance-and-handoff) for the next implementation. Add cross-region camera/navigation, selectable anchors in every system and nebula, reading/history, broad-content journey integrity and mobile/accessibility/performance evidence. Preserve applicable geometry/material/fallback checks below. Older fixed-camera/stage and two-entry assumptions may evolve under the new brief. Current prototype checks and pending owner acceptance are recorded in [INTERACTIVE.md](INTERACTIVE.md). The following records first-slice acceptance.
 
 ## Accepted first-slice criteria
 

@@ -6,7 +6,9 @@ The owner aligned on the [interactive research observatory](../intent/EXPERIENCE
 
 Preserve the accepted observatory craft/home view. World-space celestial layout, camera/focus architecture and content navigation may evolve to deliver this direction. No permanent planet-per-industry mapping is approved; research spans media/video pipelines and other fields as well as agents. Full requirements, content distinctions, gesture rules and acceptance are in EXPERIENCE.md. The two existing entries are the only implemented editorial content; cross-domain prototype examples are not verified historical findings.
 
-Status: direction and documentation complete; next-slice implementation has not started in this handoff. PR #1 is merged into main (`aaf3225`). The previous CI-first recommendation is superseded by the experience prototype sequence in [NEXT.md](NEXT.md); retain verification/CI work alongside implementation. Deployment remains separate.
+Status · 2026-12-07 ICT: the interactive spatial prototype is implemented on `feature/interactive-research-journey`; owner visual/experience review is pending. World-space systems, six stable finding anchors (four satellites and two nebula clusters), focus-aware camera travel/orbit/zoom, previous/home, compact reading, static routes and native article Back restoration are implemented. The agent pilot includes one explicit demo waypoint; the media pilot is entirely DEMO. Two real editorial findings are reused across journeys without duplicates. No historical Radar corpus has been imported.
+
+Local verification: 20 source/data/geometry/material tests and 21 new journey browser scenarios pass. The 10 existing browser scenarios passed during implementation; final-source rerun, clean-clone verification, screenshots/timing and continuous recording are being finalized. See [prototype evidence and limits](../verification/INTERACTIVE.md). A GitHub Actions workflow now runs source/build and both browser suites; hosted status is pending PR delivery. PR #1 remains the approved observatory baseline. Deployment remains separate.
 
 ## Previous implementation evidence · accepted first slice
 

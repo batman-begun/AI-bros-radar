@@ -1,0 +1,117 @@
+{
+  "regions": [
+    { "id": "jupiter", "label": "Hệ Mộc tinh", "kind": "system" },
+    { "id": "saturn", "label": "Hệ Thổ tinh", "kind": "system" },
+    { "id": "mars", "label": "Hệ Hỏa tinh", "kind": "system" },
+    { "id": "nebula", "label": "Tinh vân", "kind": "cloud" }
+  ],
+  "anchors": [
+    {
+      "id": "jupiter-skill",
+      "region": "jupiter",
+      "findingId": "skill-co-thuc-su-giup-agent",
+      "label": "01 · Skill & placebo",
+      "offset": [1.42, -0.38, 0.48]
+    },
+    {
+      "id": "saturn-rubric",
+      "region": "saturn",
+      "findingId": "cham-hai-luot-chay",
+      "label": "03 · Một cách chấm",
+      "offset": [-1.55, 0.55, 0.55]
+    },
+    {
+      "id": "nebula-ledger",
+      "region": "nebula",
+      "findingId": "demo-evidence-ledger",
+      "label": "02 · Sổ thử nghiệm · demo",
+      "offset": [-0.42, 0.26, 0.35]
+    },
+    {
+      "id": "mars-plan",
+      "region": "mars",
+      "findingId": "demo-video-plan",
+      "label": "01 · Bản vẽ video · demo",
+      "offset": [0.63, 0.24, 0.25]
+    },
+    {
+      "id": "nebula-contract",
+      "region": "nebula",
+      "findingId": "demo-video-contract",
+      "label": "02 · Hợp đồng cảnh · demo",
+      "offset": [0.62, -0.28, -0.2]
+    },
+    {
+      "id": "saturn-assembly",
+      "region": "saturn",
+      "findingId": "demo-video-assembly",
+      "label": "03 · Bản dựng nháp · demo",
+      "offset": [1.52, -0.54, 0.35]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "skill-ledger",
+      "from": "skill-co-thuc-su-giup-agent",
+      "to": "demo-evidence-ledger",
+      "type": "prototype",
+      "demo": true,
+      "reason": "Bước minh họa: từ câu hỏi về placebo sang một sổ lưu đầu vào và đầu ra giả. Chưa phải quan hệ nghiên cứu đã xác minh."
+    },
+    {
+      "id": "ledger-rubric",
+      "from": "demo-evidence-ledger",
+      "to": "cham-hai-luot-chay",
+      "type": "prototype",
+      "demo": true,
+      "reason": "Bước minh họa: khi đã có đầu ra giả để xem, mở phương pháp chấm. Chưa có thí nghiệm được thực hiện."
+    },
+    {
+      "id": "rubric-skill",
+      "from": "cham-hai-luot-chay",
+      "to": "skill-co-thuc-su-giup-agent",
+      "type": "verification",
+      "demo": false,
+      "reason": "Áp dụng cùng rubric vào phép so sánh skill thật / placebo / không có skill; cả hai ghi chép đều mới là đề xuất."
+    },
+    {
+      "id": "plan-contract",
+      "from": "demo-video-plan",
+      "to": "demo-video-contract",
+      "type": "prototype",
+      "demo": true,
+      "reason": "Bước demo: từ danh sách cảnh sang các quy ước bàn giao. Đây là tình huống thiết kế, không phải kết luận từ Radar."
+    },
+    {
+      "id": "contract-assembly",
+      "from": "demo-video-contract",
+      "to": "demo-video-assembly",
+      "type": "prototype",
+      "demo": true,
+      "reason": "Bước demo: dùng quy ước cảnh để thử một danh sách dựng. Chưa có pipeline hoặc video được kiểm nghiệm."
+    }
+  ],
+  "journeys": [
+    {
+      "id": "skill",
+      "title": "Skill có thực sự giúp agent?",
+      "scope": "Hai ghi chép thật + một điểm dừng demo ở tinh vân. Chưa có kết quả tái lập.",
+      "steps": ["jupiter-skill", "nebula-ledger", "saturn-rubric"],
+      "relationships": ["skill-ledger", "ledger-rubric"]
+    },
+    {
+      "id": "media",
+      "title": "Phác thảo một xưởng video nhỏ",
+      "scope": "Toàn bộ hành trình này là DEMO media; chưa đối soát báo cáo Radar.",
+      "steps": ["mars-plan", "nebula-contract", "saturn-assembly"],
+      "relationships": ["plan-contract", "contract-assembly"]
+    },
+    {
+      "id": "rubric",
+      "title": "Bắt đầu từ cách chấm",
+      "scope": "Hai ghi chép đã kiểm tra nguồn, cùng ý tưởng với hành trình skill; chưa chạy benchmark.",
+      "steps": ["saturn-rubric", "jupiter-skill"],
+      "relationships": ["rubric-skill"]
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
 import { preview } from "vite";
 import fs from "node:fs";
+const entries = JSON.parse(fs.readFileSync("content/entries.json", "utf8"));
 const server = await preview({
   preview: { port: 5178, strictPort: true, host: "127.0.0.1" },
 });
@@ -16,13 +17,13 @@ async function check(name, fn) {
   console.log("PASS", name);
 }
 try {
-  await check("both direct article URLs work without JavaScript", async () => {
+  await check("all direct article URLs work without JavaScript", async () => {
     const ctx = await browser.newContext({
       javaScriptEnabled: false,
       viewport: { width: 390, height: 844 },
     });
     const page = await ctx.newPage();
-    for (const slug of ["skill-co-thuc-su-giup-agent", "cham-hai-luot-chay"]) {
+    for (const { slug } of entries) {
       const r = await page.goto(`${base}/bai/${slug}/`);
       assert.equal(r.status(), 200);
       assert.ok(await page.locator("h1").isVisible());
@@ -48,7 +49,7 @@ try {
       await p.waitForFunction(() =>
         document.querySelector(".status").textContent.includes("chưa mở"),
       );
-      assert.equal(await p.locator("article").count(), 2);
+      assert.equal(await p.locator("article").count(), entries.length);
       assert.ok(await p.locator(".entry-index a").first().isVisible());
       await ctx.close();
     },
@@ -216,7 +217,7 @@ try {
         .textContent()
         .then((t) => t.includes("tạm dừng")),
     );
-    assert.equal(await p.locator("article").count(), 2);
+    assert.equal(await p.locator("article").count(), entries.length);
   });
   await check(
     "no remote media requests, JS exceptions or mobile overflow",

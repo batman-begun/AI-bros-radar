@@ -3,6 +3,8 @@ import { physicalState, normalized } from "./timeline";
 import { buildDiorama } from "./diorama";
 import { cinematic } from "./cinematic";
 import { buildCosmos } from "./cosmos";
+import { FocusCamera, type View } from "./navigation";
+import { atlas, anchorFor } from "./research";
 import { createGlyphField } from "./matrix/glyphField";
 import { Morph, SHAPES, type Shape } from "./matrix/motion";
 const seed = 640;
@@ -101,16 +103,38 @@ export function mountScene(host: HTMLElement) {
   }
   const lighting = cinematic(renderer, world, camera);
   let timeline = 0.34,
-    azimuth = 0.5,
-    elevation = 0.3,
-    zoom = 1,
     visible = true,
     disposed = false,
+    contextLost = false,
     last = 0,
     slow = 0;
   let width = 390,
     height = 490;
-  let inspection: "receiver" | "terrain" | null = null;
+  const destination = (id: string) => {
+    if (id === "home")
+      return {
+        target: [0, 5.8, 0] as [number, number, number],
+        distance: width / height < 0.85 ? 26 : 24.5,
+        min: 7,
+        max: 43,
+      };
+    if (id === "receiver")
+      return {
+        target: [-0.35, 3.85, -0.4] as [number, number, number],
+        distance: 6.3,
+        min: 3,
+        max: 15,
+      };
+    if (id === "terrain")
+      return {
+        target: [0.25, 0.85, 1] as [number, number, number],
+        distance: 7.2,
+        min: 3,
+        max: 15,
+      };
+    return cosmos.destination(id);
+  };
+  const navigation = new FocusCamera(destination);
   const frames: number[] = [];
   function resize() {
     width = host.clientWidth;
@@ -120,6 +144,10 @@ export function mountScene(host: HTMLElement) {
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     cosmos.resize(camera.aspect);
+    if (navigation.current.focus === "home" && !navigation.moving) {
+      navigation.current.target = destination("home")!.target;
+      navigation.current.distance = destination("home")!.distance;
+    }
   }
   const ro = new ResizeObserver(resize);
   ro.observe(host);
@@ -131,7 +159,7 @@ export function mountScene(host: HTMLElement) {
   function render(ms: number) {
     if (disposed) return;
     requestAnimationFrame(render);
-    if (!visible || document.hidden) return;
+    if (!visible || document.hidden || contextLost) return;
     if (last) {
       frames.push(ms - last);
       if (frames.length > 180) frames.shift();
@@ -146,32 +174,24 @@ export function mountScene(host: HTMLElement) {
     }
     const state = physicalState(timeline);
     diorama.animate(state);
-    const portrait = width / height < 0.85;
-    const target =
-        inspection === "receiver"
-          ? new T.Vector3(-0.35, 3.85, -0.4)
-          : inspection === "terrain"
-            ? new T.Vector3(0.25, 0.85, 1)
-            : new T.Vector3(0, portrait ? 5.8 : 4.1, 0),
-      distance =
-        (inspection
-          ? inspection === "receiver"
-            ? 6.3
-            : 7.2
-          : portrait
-            ? 26.0
-            : 18.8) * zoom;
-    cosmos.setVisible(!inspection && zoom > 0.85);
+    navigation.tick(ms);
+    const v = navigation.current;
+    const target = new T.Vector3(...v.target);
     camera.position.set(
-      Math.sin(azimuth + state.fold * 0.06) * Math.cos(elevation) * distance,
-      target.y + Math.sin(elevation) * distance,
-      Math.cos(azimuth + state.fold * 0.06) * Math.cos(elevation) * distance,
+      target.x + Math.sin(v.azimuth) * Math.cos(v.elevation) * v.distance,
+      target.y + Math.sin(v.elevation) * v.distance,
+      target.z + Math.cos(v.azimuth) * Math.cos(v.elevation) * v.distance,
     );
     camera.lookAt(target);
+    camera.updateMatrixWorld();
+    host.dispatchEvent(new CustomEvent("scene-frame"));
     drawGlyphs(ms);
     renderer.info.autoReset = false;
     renderer.info.reset();
-    lighting.render(timeline);
+    lighting.render(
+      timeline,
+      !["home", "receiver", "terrain"].includes(navigation.current.focus),
+    );
   }
   requestAnimationFrame(render);
   const io = new IntersectionObserver((e) => {
@@ -181,11 +201,14 @@ export function mountScene(host: HTMLElement) {
   io.observe(host);
   renderer.domElement.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
+    contextLost = true;
     host.classList.add("scene-lost");
     host.dispatchEvent(new CustomEvent("scene-lost"));
   });
   renderer.domElement.addEventListener("webglcontextrestored", () => {
+    contextLost = false;
     host.classList.remove("scene-lost");
+    host.dispatchEvent(new CustomEvent("scene-restored"));
     lighting.invalidate();
   });
   function projectTrail(t: number) {
@@ -220,31 +243,91 @@ export function mountScene(host: HTMLElement) {
   });
   return {
     setTimeline,
-    nearestTrail,
+    nearestTrail(x: number, y: number) {
+      return navigation.current.focus === "home"
+        ? nearestTrail(x, y)
+        : { distance: Infinity, t: timeline };
+    },
     projectTrail,
+    destination,
+    focus(id: string) {
+      navigation.go(id, performance.now(), reduced.matches);
+    },
+    interrupt() {
+      navigation.interrupt(performance.now());
+    },
+    snapshot() {
+      return navigation.snapshot();
+    },
+    restore(view: View) {
+      return navigation.restore(view);
+    },
+    highlight(ids: string[]) {
+      cosmos.highlight(ids);
+    },
+    project(id: string) {
+      const point = cosmos.position(id);
+      if (!point) return;
+      const p = point.project(camera);
+      return {
+        x: ((p.x + 1) * width) / 2,
+        y: ((1 - p.y) * height) / 2,
+        visible: p.z > -1 && p.z < 1,
+      };
+    },
+    pick(x: number, y: number) {
+      const active = anchorFor(navigation.current.focus);
+      const candidates = [
+        ...atlas.anchors.map((a) => ({
+          id: a.id,
+          radius: a.region === "nebula" ? 36 : 28,
+          anchor: true,
+        })),
+        ...atlas.regions.map((r) => ({ id: r.id, radius: 48, anchor: false })),
+      ];
+      let hit: string | undefined,
+        best = Infinity;
+      for (const c of candidates) {
+        const a = anchorFor(c.id);
+        if (
+          c.anchor &&
+          navigation.current.focus !== "home" &&
+          a?.region !== (active?.region ?? navigation.current.focus)
+        )
+          continue;
+        const point = cosmos.position(c.id)!;
+        const p = point.project(camera);
+        if (p.z < -1 || p.z > 1) continue;
+        const distance = Math.hypot(
+          ((p.x + 1) * width) / 2 - x,
+          ((1 - p.y) * height) / 2 - y,
+        );
+        const score = distance + (c.anchor ? 0 : 25);
+        if (distance < c.radius && score < best) {
+          best = score;
+          hit = c.id;
+        }
+      }
+      return hit;
+    },
     get timeline() {
       return timeline;
     },
     orbit(dx: number, dy: number) {
-      azimuth += dx * 0.006;
-      elevation = T.MathUtils.clamp(elevation + dy * 0.004, 0.2, 1.08);
+      navigation.orbit(dx, dy, performance.now());
     },
     zoom(f: number) {
-      zoom = T.MathUtils.clamp(zoom * f, 0.36, 1.65);
+      navigation.zoom(f, performance.now());
     },
     inspect(detail: "receiver" | "terrain" | null) {
-      inspection = detail;
-      zoom = 1;
+      navigation.go(detail ?? "home", performance.now(), true);
     },
     view(shape: Shape) {
       morph.set(shape, performance.now());
       if (reduced.matches) morph.settle();
     },
     reset() {
-      azimuth = 0.5;
-      elevation = 0.3;
-      zoom = 1;
-      inspection = null;
+      navigation.go("home", performance.now(), true);
       setTimeline(0.34);
       morph.set("woman", performance.now());
       if (reduced.matches) morph.settle();
@@ -257,7 +340,14 @@ export function mountScene(host: HTMLElement) {
         frames: frames.length,
         meanMs: frames.reduce((a, b) => a + b, 0) / Math.max(1, frames.length),
         timeline,
-        camera: [azimuth, elevation, zoom],
+        camera: [
+          navigation.current.azimuth,
+          navigation.current.elevation,
+          navigation.current.distance,
+        ],
+        navigation: navigation.snapshot(),
+        traveling: navigation.moving,
+        cameraPosition: camera.position.toArray(),
         state: physicalState(timeline),
         pose: diorama.moving.map((o) => [
           ...o.position.toArray(),
@@ -280,7 +370,11 @@ export function mountScene(host: HTMLElement) {
       const materials = new Set<T.Material>(),
         textures = new Set<T.Texture>();
       world.traverse((o) => {
-        if (o instanceof T.Mesh || o instanceof T.Points) {
+        if (
+          o instanceof T.Mesh ||
+          o instanceof T.Points ||
+          o instanceof T.Line
+        ) {
           o.geometry.dispose();
           if (o instanceof T.InstancedMesh) o.dispose();
           for (const m of Array.isArray(o.material) ? o.material : [o.material])
