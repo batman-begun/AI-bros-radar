@@ -1,8 +1,10 @@
 # Nếp Gấp
 
-**Current implementation brief · 2026-12-07 ICT:** [Interactive research observatory](intent/EXPERIENCE.md). The owner aligned on satellite/nebula idea waypoints, cross-system visual journeys and full focus-aware rotation/zoom/navigation. Start there, then [current assignment](state/STATUS.md) and [delivery sequence](state/NEXT.md). The spatial prototype is implemented on the review branch; new visual/experience acceptance is pending. See [prototype evidence](verification/INTERACTIVE.md).
-
 A Vietnamese AI research atlas explored through a miniature observatory. Open a finding directly or rewind its trail to the evidence.
+
+## Project status
+
+**Current implementation brief · 2026-12-07 ICT:** [Interactive research observatory](intent/EXPERIENCE.md). The owner aligned on satellite/nebula idea waypoints, cross-system visual journeys and full focus-aware rotation/zoom/navigation. Start there, then [current assignment](state/STATUS.md) and [delivery sequence](state/NEXT.md). The spatial prototype is implemented on the review branch; new visual/experience acceptance is pending. See [prototype evidence](verification/INTERACTIVE.md).
 
 The current scene follows the owner-approved fantasy observatory reference: fractured ceramic, amethyst and aged copper above layered earth, moss and quiet ceramic witnesses, beneath procedural planets and a luminous sky. All visual assets are generated from deterministic source code.
 
@@ -50,4 +52,4 @@ npm run record:journey    # uninterrupted cross-region recording; requires ffmpe
 
 On a machine with Google Chrome already installed, use `NEPGAP_BROWSER=chrome npm run verify:browser` (likewise for all browser/capture/record scripts). These optional browser checks need a browser binary; the application itself does not. See [evidence and limits](verification/REPORT.md).
 
-All scene meshes, materials, surface maps, glyphs and motion come from deterministic code. The private owner reference in `workspace/` is never copied to `public/` or `dist/`; the dev server also denies access to it. [Internal comparison](verification/comparison.html) uses relative local paths and belongs only in this private development repository.
+All scene meshes, materials, surface maps, glyphs and motion come from deterministic code. The private owner reference in `workspace/` is never copied to `public/` or `dist/`; the dev server also denies access to it. [The development comparison](verification/comparison.html) uses local paths and is separate from the deployable build.

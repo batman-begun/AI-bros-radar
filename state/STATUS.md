@@ -22,6 +22,12 @@ The owner requested a single-variable CI check on PR #3 before merge: pin `runs-
 
 A separate research agent is auditing original Radar provenance and preparing agent/media editorial material in its own checkout. It may prepare research documents and drafts; new code depending on the prototype waits for PR #3 to pass CI. No merge or release is authorized by this follow-up.
 
+## Main synchronization · 2026-12-09
+
+Merged main `5a5c8aa` into the PR branch after PR #4 changed the README introduction. The resolved README retains main's description-first structure and Project status section, together with PR #3's implemented-prototype status and commands. Runtime/content/lockfile inputs are unchanged by this merge.
+
+The Ubuntu 24.04 follow-up installed Chromium successfully, then `verify:browser` failed waiting for fresh deterministic-render pages to finish their first frames (30s timeout, job `146743558097`). Six preceding browser scenarios passed; `verify:journey` did not run. This is a distinct failure from the old Ubuntu 26.04 dependency error. Browser verification is being corrected and rerun before dependent implementation or merge; see [CI-RUNNER.md](../verification/CI-RUNNER.md).
+
 ## Previous implementation evidence · accepted first slice
 
 FIRST SLICE COMPLETE; OWNER APPROVED ALL VISUALS INCLUDING THE RECEIVER ON 2026-12-06 AND EXPLICITLY REQUESTED MERGE. [PR #1](https://github.com/batman-begun/AI-bros-radar/pull/1) carries the implementation and approval record. Production deployment and public repository/reference distribution remain separate decisions.
