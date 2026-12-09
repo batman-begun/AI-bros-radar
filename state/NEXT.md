@@ -16,12 +16,12 @@ Done: reviewable source/build, cross-region interaction recording, home/local/re
 
 ## 2. Research-backed journeys
 
-- Reconcile historical Radar records before a small reviewable import. Preserve distinct source timestamps, including same-day runs and unlogged records.
-- Establish stable run/finding/source/relation/journey identities, evidence status and provenance. One finding can belong to several journeys/runs; explain each published relationship.
-- Demonstrate one agent and one media-related journey using supported material. Only connect them where evidence supports a bridge; isolated findings are valid.
-- Keep demo fixtures separate, imports idempotent and wider publication subject to editorial review. Generate content routes/counts instead of retaining hard-coded two-entry assumptions.
+- Done · Reconcile the 10 reports available in the owner-provided Drive folder. Preserve the two distinct 31 October timestamps, use exact Drive IDs, and keep the 4 December digest `NOT_LOGGED` rather than inventing an eleventh run. See [source reconciliation](../workspace/research/2026-12-09/RADAR-RECONCILIATION.md).
+- Done for this slice · Existing finding IDs stay stable; report IDs preserve each distinct run; one occurrence per agent finding is linked; media membership remains unknown. The Remotion→FFmpeg edge explains its conditions and lacks any claim that the tools were tested together.
+- Done · The agent and media-documentation routes use supported material and remain separate. No cross-domain relation was added.
+- Done for this slice · Demo fixtures remain separate, new articles/routes are source-driven, and build output generates all four real article routes. Owner editorial review remains pending before publication.
 
-Done: the small batch has validated references and sources; both journeys and their text equivalents work; direct articles remain readable without JavaScript/WebGL.
+Done: one occurrence for each of the two agent findings is recorded; both Remotion/FFmpeg articles are imported as new documentation research with historical Radar membership unknown; their conditional relation has an explicit reason. Demo fixtures remain separate. Both journeys and their text equivalents work; direct articles remain readable without JavaScript/WebGL. The ten-report dated archive has not been imported into runtime content because the available source index is partial and public Drive visibility is unverified.
 
 ## 3. Archive, discovery and distribution
 

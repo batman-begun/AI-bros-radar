@@ -1,0 +1,288 @@
+{
+  "working_record_version": 1,
+  "scope": "Private editorial working record outside public runtime; not a Radar import or experiment report.",
+  "source_checked_date_ict": "2026-12-07",
+  "normalization": "HTML: remove script/style data, join visible text nodes with spaces, collapse whitespace. Markdown/issue body: collapse whitespace. Offsets are Python character offsets into normalized text, not raw response bytes.",
+  "snapshot_limit": "Only short excerpts and metadata are committed. SHA-256 covers the entire fetched response body. Full bodies were held in a temporary local directory and are not an archival guarantee. Live-page revisions may change; a later hash can differ.",
+  "sources": [
+    {
+      "requested_url": "https://api.github.com/repos/agentskills/agentskills/issues/640",
+      "resolved_url": "https://api.github.com/repos/agentskills/agentskills/issues/640",
+      "checked_at_utc": "2026-12-07T15:18:21.573042+00:00",
+      "http_status": 200,
+      "sha256": "df6e8ecbd17dc4481de1b3b1613a37e385bc15a734dcd1351b500393e2c782ef",
+      "body_bytes": 9661,
+      "content_type": "application/json; charset=utf-8",
+      "number": 640,
+      "html_url": "https://github.com/agentskills/agentskills/issues/640",
+      "title": "evaluating-skills: add a placebo baseline, per-model runs, a correctness check and a catalog test",
+      "created_at": "2026-11-01T05:16:32Z",
+      "updated_at": "2026-11-01T05:16:32Z",
+      "source_id": 6143552879,
+      "id": "agent-issue",
+      "source_url": "https://github.com/agentskills/agentskills/issues/640",
+      "revision": null,
+      "evidence_status": "primary_source_read; no experiment executed",
+      "radar_provenance": "unknown; not established by public-source access",
+      "excerpts": [
+        {
+          "locator": "body / Proposal / item 1",
+          "text": "a placebo baseline;",
+          "normalized_text_offset": 2351
+        },
+        {
+          "locator": "body / Method",
+          "text": "paired runs per probe and per task, with arms no-skill / `SKILL.md` only / full skill / same-length placebo / shuffled.",
+          "normalized_text_offset": 1453
+        },
+        {
+          "locator": "body / Limits",
+          "text": "one collection, from one domain. Absolute levels rest on an LLM judge, with no human gold review yet.",
+          "normalized_text_offset": 1865
+        },
+        {
+          "locator": "body / Limits / unresolved count",
+          "text": "The planted-value test is 52 cells (20 values × 3 models).",
+          "normalized_text_offset": 2033
+        },
+        {
+          "locator": "body / Placebo / unresolved count",
+          "text": "Irrelevant text of the same length dropped two of five models far below no-skill (0.10 vs 0.35, 0.13 vs 0.34) and left the other two about level.",
+          "normalized_text_offset": 439
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-readme",
+      "requested_url": "https://raw.githubusercontent.com/promptfoo/promptfoo/67bafc486aaaf4d4aadacd0e036a1d3e598163c7/README.md",
+      "resolved_url": "https://raw.githubusercontent.com/promptfoo/promptfoo/67bafc486aaaf4d4aadacd0e036a1d3e598163c7/README.md",
+      "checked_at_utc": "2026-12-07T15:18:21.573294+00:00",
+      "http_status": 200,
+      "sha256": "7fd57809624e22da73bf6b6feb027c9e09aec74e0099bdea711fe2e276e87c4a",
+      "body_bytes": 4599,
+      "content_type": "text/plain; charset=utf-8",
+      "source_url": "https://github.com/promptfoo/promptfoo/blob/67bafc486aaaf4d4aadacd0e036a1d3e598163c7/README.md",
+      "revision": "67bafc486aaaf4d4aadacd0e036a1d3e598163c7",
+      "evidence_status": "primary_source_read; no experiment executed",
+      "radar_provenance": "unknown; not established by public-source access",
+      "excerpts": [
+        {
+          "locator": "README / introduction",
+          "text": "is a CLI and library for evaluating and red-teaming LLM-based apps.",
+          "normalized_text_offset": 839
+        },
+        {
+          "locator": "README / What can you do with Promptfoo?",
+          "text": "**Compare models** side-by-side",
+          "normalized_text_offset": 2371
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-assertions",
+      "requested_url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+      "resolved_url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+      "checked_at_utc": "2026-12-07T15:18:21.573391+00:00",
+      "http_status": 200,
+      "sha256": "bf8ac3a23384a90d1a96eabd8739d84c9c187bcad842c3c8c540e5da0243d58a",
+      "body_bytes": 184681,
+      "content_type": "text/html; charset=utf-8",
+      "source_url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+      "revision": null,
+      "evidence_status": "primary_source_read; no experiment executed",
+      "radar_provenance": "unknown; not established by public-source access",
+      "excerpts": [
+        {
+          "locator": "Assertions & metrics / introduction",
+          "text": "Assertions are used to compare the LLM output against expected values or conditions.",
+          "normalized_text_offset": 1717
+        },
+        {
+          "locator": "Assertions & metrics / introduction",
+          "text": "Different types of assertions can be used to validate the output in various ways, such as checking for equality, JSON structure, similarity, or custom functions.",
+          "normalized_text_offset": 1901
+        },
+        {
+          "locator": "Assertion types / is-json",
+          "text": "is-json output is valid json (optional json schema validation)",
+          "normalized_text_offset": 7107
+        }
+      ]
+    },
+    {
+      "id": "remotion-composition",
+      "requested_url": "https://www.remotion.dev/docs/composition",
+      "resolved_url": "https://www.remotion.dev/docs/composition",
+      "checked_at_utc": "2026-12-07T15:18:21.573457+00:00",
+      "http_status": 200,
+      "sha256": "9ff4f560103b6f9b42ca1fc9bdec6afd6c34ae124ecb7eb4b2bb0ec36282982d",
+      "body_bytes": 116595,
+      "content_type": "text/html; charset=utf-8",
+      "source_url": "https://www.remotion.dev/docs/composition",
+      "revision": null,
+      "evidence_status": "primary_source_read; no experiment executed",
+      "radar_provenance": "unknown; not established by public-source access",
+      "excerpts": [
+        {
+          "locator": "API / fps, durationInFrames, height, width",
+          "text": "fps ​ At how many frames the composition should be rendered. durationInFrames ​ How many frames the composition should be long. height ​ Height of the composition in pixels. width ​ Width of the composition in pixels.",
+          "normalized_text_offset": 3350
+        }
+      ]
+    },
+    {
+      "id": "remotion-render",
+      "requested_url": "https://www.remotion.dev/docs/renderer/render-media",
+      "resolved_url": "https://www.remotion.dev/docs/renderer/render-media",
+      "checked_at_utc": "2026-12-07T15:18:21.573510+00:00",
+      "http_status": 200,
+      "sha256": "fb828b1c38416e1d7d415549bf054a14be538b1d19be27ac3d17a5629387301c",
+      "body_bytes": 241744,
+      "content_type": "text/html; charset=utf-8",
+      "source_url": "https://www.remotion.dev/docs/renderer/render-media",
+      "revision": null,
+      "evidence_status": "primary_source_read; no experiment executed",
+      "radar_provenance": "unknown; not established by public-source access",
+      "excerpts": [
+        {
+          "locator": "Arguments / composition",
+          "text": "composition ​ VideoConfig An object describing a composition using id , width , height , fps and durationInFrames , defaultProps and props .",
+          "normalized_text_offset": 2375
+        },
+        {
+          "locator": "Arguments / codec",
+          "text": "codec ​ string Codec Choose a suitable codec for your output media.",
+          "normalized_text_offset": 2599
+        },
+        {
+          "locator": "Arguments / outputLocation",
+          "text": "outputLocation? ​ string Where to save the output artifact to. Either an absolute path or a relative path that will be resolved relative to the current working directory. Must be a file path (not a folder).",
+          "normalized_text_offset": 2737
+        }
+      ]
+    },
+    {
+      "id": "ffmpeg-concat",
+      "requested_url": "https://ffmpeg.org/ffmpeg-formats.html#concat",
+      "resolved_url": "https://ffmpeg.org/ffmpeg-formats.html#concat",
+      "checked_at_utc": "2026-12-07T15:18:21.573562+00:00",
+      "http_status": 200,
+      "sha256": "2e1d7bc968a4718e0f97a90d13a154bb184736f263ec6452a8dca2bc8eb8937e",
+      "body_bytes": 362330,
+      "content_type": "text/html; charset=UTF-8",
+      "source_url": "https://ffmpeg.org/ffmpeg-formats.html#concat",
+      "revision": null,
+      "evidence_status": "primary_source_read; no experiment executed",
+      "radar_provenance": "unknown; not established by public-source access",
+      "excerpts": [
+        {
+          "locator": "3.6 concat / introduction",
+          "text": "This demuxer reads a list of files and other directives from a text file and demuxes them one after the other, as if all their packets had been muxed together.",
+          "normalized_text_offset": 15467
+        },
+        {
+          "locator": "3.6 concat / stream requirements",
+          "text": "All files must have the same streams (same codecs, same time base, etc.).",
+          "normalized_text_offset": 15863
+        },
+        {
+          "locator": "3.6 concat / duration warning",
+          "text": "The duration of each file is used to adjust the timestamps of the next file: if the duration is incorrect (because it was computed using the bit-rate or because the file is truncated, for example), it can cause artifacts.",
+          "normalized_text_offset": 15937
+        }
+      ]
+    }
+  ],
+  "finding_provenance": [
+    {
+      "finding_id": "skill-co-thuc-su-giup-agent",
+      "origin": "existing editorial finding",
+      "existing_article_url": "/bai/skill-co-thuc-su-giup-agent/",
+      "source_ids": ["agent-issue"],
+      "previous_source_checked_date_recorded_in_repo": "2026-12-05",
+      "source_rechecked_date_ict": "2026-12-07",
+      "radar_run_id": "TOPGIT_RADAR:report-20261105",
+      "radar_report_timestamp": "2026-11-05T00:28:00+07:00",
+      "radar_source_url": "https://docs.google.com/document/d/1RcpcCaqRfVMIYkiKJGpI9AHYVTaqozjSKeS3wz7YZJg/edit",
+      "run_occurrences": [
+        {
+          "run_id": "TOPGIT_RADAR:report-20261105",
+          "report_title": "TOPGIT_2026-11-05_0028_ICT",
+          "timestamp": "2026-11-05T00:28:00+07:00",
+          "kind": "selected_finding"
+        }
+      ],
+      "reconciliation_status": "verified_in_10_shared_reports_on_2026-12-09",
+      "reproduced": false
+    },
+    {
+      "finding_id": "cham-hai-luot-chay",
+      "origin": "existing editorial finding",
+      "existing_article_url": "/bai/cham-hai-luot-chay/",
+      "source_ids": ["promptfoo-readme", "promptfoo-assertions"],
+      "previous_source_checked_date_recorded_in_repo": "2026-12-05",
+      "source_rechecked_date_ict": "2026-12-07",
+      "radar_run_id": "TOPGIT_RADAR:report-20261103",
+      "radar_report_timestamp": "2026-11-03T03:30:00+07:00",
+      "radar_source_url": "https://docs.google.com/document/d/1cueMMGXlG3zp5WHn29hgMCUaLbucYInR_UMB-NFiwIg/edit",
+      "run_occurrences": [
+        {
+          "run_id": "TOPGIT_RADAR:report-20261103",
+          "report_title": "TOPGIT_2026-11-03_0330_ICT",
+          "timestamp": "2026-11-03T03:30:00+07:00",
+          "kind": "selected_finding"
+        }
+      ],
+      "reconciliation_status": "verified_in_10_shared_reports_on_2026-12-09",
+      "reproduced": false
+    },
+    {
+      "finding_id": "draft-media-remotion-composition",
+      "origin": "new primary-documentation candidate; historical Radar membership unknown",
+      "existing_article_url": null,
+      "source_ids": ["remotion-composition", "remotion-render"],
+      "source_checked_date_ict": "2026-12-07",
+      "radar_run_id": null,
+      "radar_report_timestamp": null,
+      "radar_source_url": null,
+      "run_occurrences": [],
+      "reconciliation_status": "not_found_in_10_shared_reports; membership_outside_scope_unknown",
+      "reproduced": false
+    },
+    {
+      "finding_id": "draft-media-ffmpeg-concat",
+      "origin": "new primary-documentation candidate; historical Radar membership unknown",
+      "existing_article_url": null,
+      "source_ids": ["ffmpeg-concat"],
+      "source_checked_date_ict": "2026-12-07",
+      "radar_run_id": null,
+      "radar_report_timestamp": null,
+      "radar_source_url": null,
+      "run_occurrences": [],
+      "reconciliation_status": "not_found_in_10_shared_reports; membership_outside_scope_unknown",
+      "reproduced": false
+    }
+  ],
+  "relationships": [
+    {
+      "id": "draft-skill-scoring-method",
+      "from": "skill-co-thuc-su-giup-agent",
+      "to": "cham-hai-luot-chay",
+      "type": "verification-method",
+      "reason": "Áp dụng assertions đã định nghĩa để chấm cùng task/rubric cho các nhánh placebo/skill/no-skill.",
+      "source_ids": ["agent-issue", "promptfoo-assertions"],
+      "status": "editorial method proposal; not evidence of skill efficacy or use of promptfoo by the issue author"
+    },
+    {
+      "id": "draft-render-to-concat",
+      "from": "draft-media-remotion-composition",
+      "to": "draft-media-ffmpeg-concat",
+      "type": "workflow-succession",
+      "reason": "File xuất qua renderMedia.outputLocation là đầu vào có thể đem kiểm tra theo concat stream contract trước khi thử nối.",
+      "source_ids": ["remotion-render", "ffmpeg-concat"],
+      "status": "conditional editorial workflow; compatibility and integration not tested"
+    }
+  ],
+  "experiment_results": null,
+  "runtime_imported": true
+}
