@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "92851e7f72f101363142e66ec358de1dfd15a806",
-  "sourceDigest": "81a3d730be4e5020aa31f31eb2c0b4a560807815ad58ef868af65d50a45cea7d",
+  "sourceCommit": "8b89a075c2a93df78f231cac36e4b710747ef8bb",
+  "sourceDigest": "550629332270cb7bc253be1c6ba1862529f9991d7a1ebea21275ab5c4379a771",
   "sourceFiles": [
     "content/demo-findings.json",
     "content/entries.json",
@@ -50,13 +50,13 @@
       1920
     ]
   ],
-  "startupMs": 4616,
+  "startupMs": 4685,
   "timingMethod": "180 rAF intervals after 30 warm-up frames per view; renderer diagnostics recorded separately. Desktop emulation, not physical-device measurements.",
   "timings": [
     {
       "label": "mobile home sustained",
       "frames": {
-        "meanMs": 16.666111111111114,
+        "meanMs": 16.66611111111111,
         "p50": 16.699999999999818,
         "p95": 16.800000000000182,
         "samples": 180
@@ -69,7 +69,7 @@
         ],
         "pixelRatio": 1,
         "frames": 180,
-        "meanMs": 16.666111111111114,
+        "meanMs": 16.66611111111111,
         "timeline": 0.34,
         "camera": [
           0.5,
@@ -301,13 +301,23 @@
               -0.3422258761541854,
               7.769405622717032,
               0.7344414618419556
+            ],
+            "mars-remotion-composition": [
+              -2.997380959843432,
+              5.599031282068356,
+              2.0430221512652995
+            ],
+            "nebula-ffmpeg-streams": [
+              2.1551440242257356,
+              5.793393708958722,
+              -2.757543194153653
             ]
           }
         },
         "renderer": {
           "frame": 4314,
-          "calls": 300,
-          "triangles": 1368150,
+          "calls": 310,
+          "triangles": 1373454,
           "points": 7100,
           "lines": 0
         }
@@ -316,7 +326,7 @@
     {
       "label": "mobile nebula sustained orbit",
       "frames": {
-        "meanMs": 16.665555555555553,
+        "meanMs": 16.66611111111111,
         "p50": 16.69999999999891,
         "p95": 16.700000000000728,
         "samples": 180
@@ -329,7 +339,7 @@
         ],
         "pixelRatio": 1,
         "frames": 180,
-        "meanMs": 16.665555555555553,
+        "meanMs": 16.66611111111111,
         "timeline": 0.34,
         "camera": [
           0.5003774473451995,
@@ -561,11 +571,21 @@
               -0.3422258761541854,
               7.769405622717032,
               0.7344414618419556
+            ],
+            "mars-remotion-composition": [
+              -2.997380959843432,
+              5.599031282068356,
+              2.0430221512652995
+            ],
+            "nebula-ffmpeg-streams": [
+              2.1551440242257356,
+              5.793393708958722,
+              -2.757543194153653
             ]
           }
         },
         "renderer": {
-          "frame": 8189,
+          "frame": 8194,
           "calls": 42,
           "triangles": 282054,
           "points": 2600,
@@ -576,7 +596,7 @@
     {
       "label": "desktop home sustained",
       "frames": {
-        "meanMs": 21.20277777777778,
+        "meanMs": 21.110555555555553,
         "p50": 16.700000000000728,
         "p95": 33.399999999999636,
         "samples": 180
@@ -589,7 +609,7 @@
         ],
         "pixelRatio": 1,
         "frames": 180,
-        "meanMs": 21.20277777777778,
+        "meanMs": 21.110555555555553,
         "timeline": 0.34,
         "camera": [
           0.5,
@@ -821,13 +841,23 @@
               -0.3422258761541854,
               7.769405622717032,
               0.7344414618419556
+            ],
+            "mars-remotion-composition": [
+              -2.997380959843432,
+              5.599031282068356,
+              2.0430221512652995
+            ],
+            "nebula-ffmpeg-streams": [
+              2.1551440242257356,
+              5.793393708958722,
+              -2.757543194153653
             ]
           }
         },
         "renderer": {
-          "frame": 12619,
-          "calls": 300,
-          "triangles": 1368150,
+          "frame": 12849,
+          "calls": 310,
+          "triangles": 1373454,
           "points": 7100,
           "lines": 0
         }
@@ -836,7 +866,7 @@
     {
       "label": "desktop Mars sustained orbit",
       "frames": {
-        "meanMs": 16.665555555555553,
+        "meanMs": 16.666111111111118,
         "p50": 16.69999999999709,
         "p95": 16.700000000000728,
         "samples": 180
@@ -869,9 +899,9 @@
         },
         "traveling": false,
         "cameraPosition": [
-          -0.445539795654905,
-          6.199943221669709,
-          3.9110053993020126
+          -0.4460818501342607,
+          6.1964432432823955,
+          3.9125418923845494
         ],
         "state": {
           "t": 0.34,
@@ -1081,13 +1111,23 @@
               -0.3422258761541854,
               7.769405622717032,
               0.7344414618419556
+            ],
+            "mars-remotion-composition": [
+              -2.997380959843432,
+              5.599031282068356,
+              2.0430221512652995
+            ],
+            "nebula-ffmpeg-streams": [
+              2.1551440242257356,
+              5.793393708958722,
+              -2.757543194153653
             ]
           }
         },
         "renderer": {
-          "frame": 16234,
-          "calls": 129,
-          "triangles": 813198,
+          "frame": 16384,
+          "calls": 132,
+          "triangles": 814774,
           "points": 1000,
           "lines": 64
         }
