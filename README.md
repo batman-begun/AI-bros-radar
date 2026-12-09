@@ -1,8 +1,10 @@
 # Nếp Gấp
 
-**Current implementation brief · 2026-12-07 ICT:** [Interactive research observatory](intent/EXPERIENCE.md). The owner aligned on satellite/nebula idea waypoints, cross-system visual journeys and full focus-aware rotation/zoom/navigation. Start there, then [current assignment](state/STATUS.md) and [delivery sequence](state/NEXT.md). The spatial prototype is implemented on the review branch; new visual/experience acceptance is pending. See [prototype evidence](verification/INTERACTIVE.md).
-
 A Vietnamese AI research atlas explored through a miniature observatory. Open a finding directly or rewind its trail to the evidence.
+
+## Project status
+
+**Current implementation brief · 2026-12-07 ICT:** [Interactive research observatory](intent/EXPERIENCE.md). The owner aligned on satellite/nebula idea waypoints, cross-system visual journeys and full focus-aware rotation/zoom/navigation. Start there, then [current assignment](state/STATUS.md) and [delivery sequence](state/NEXT.md). The spatial prototype is implemented on the review branch; new visual/experience acceptance is pending. See [prototype evidence](verification/INTERACTIVE.md).
 
 The current scene follows the owner-approved fantasy observatory reference: fractured ceramic, amethyst and aged copper above layered earth, moss and quiet ceramic witnesses, beneath procedural planets and a luminous sky. All visual assets are generated from deterministic source code.
 
