@@ -2,7 +2,7 @@
 
 ## Current assignment for T3code
 
-Continuation · 2026-12-09 ICT: PR #3 was merged by the owner as `227d217`. PR #5 fixes render readiness; its first hosted run passed `verify:browser` but the `verify:journey` process reached the workflow's 20-minute maximum and was cancelled. Raise the timeout on `fix/browser-ci-readiness`, then confirm both hosted browser steps before returning to the research-backed sequence in [NEXT.md](NEXT.md). Prototype-dependent implementation remains on hold until hosted CI passes. Details and failure excerpts: [CI-RUNNER.md](../verification/CI-RUNNER.md).
+Continuation · 2026-12-09 ICT: the owner merged PR #3 as `227d217` and PR #5 as `fb486cd`. PR #5 fixes render readiness and raises the job limit to 45 minutes. Its latest PR run passed all 10 `verify:browser` scenarios, then failed the mobile reading-sheet scroll assertion in `verify:journey`. Follow-up branch `fix/journey-scroll-readiness` targets the visible sheet with locator hover and waits for actual scrolling instead of 180 milliseconds. Confirm both hosted browser steps before returning to the research-backed sequence in [NEXT.md](NEXT.md). Prototype-dependent implementation remains on hold until hosted CI passes. Details and failure excerpts: [CI-RUNNER.md](../verification/CI-RUNNER.md).
 
 The owner aligned on the [interactive research observatory](../intent/EXPERIENCE.md) and requested this repository handoff. Build the next reviewable prototype: selected satellites of all three planetary systems and selected nebula dust clusters become idea waypoints; the full environment supports focus-aware rotation, zoom and navigation. Demonstrate observatory → satellite → nebula cluster → satellite of another system, with readable content and explicit return controls.
 
