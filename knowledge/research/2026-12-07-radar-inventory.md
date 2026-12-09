@@ -6,13 +6,13 @@ Kết quả: **chưa lấy được bản ghi Radar gốc**. Đây là inventory
 
 Nguồn mô tả lịch sử duy nhất tìm thấy trong repo là [intent/CONTEXT.md](../../intent/CONTEXT.md), đã có từ commit `ad5400fa326c810ce5648d77481050ff1fda3e2d` (2026-12-05 ICT). Đây là lời mô tả của handoff, không phải bản xuất Drive hoặc danh mục từng run.
 
-| Đối tượng được handoff nhắc đến | Thông tin có | Thông tin chưa có |
-| --- | --- | --- |
-| Nhóm bản ghi Drive | 10 bản ghi trong khoảng 2026-10-31–2026-11-20 | ID, URL, tiêu đề và nội dung của cả 10; danh sách ngày riêng của 8 bản ngoài 10-31 |
-| Hai bản ghi ngày 2026-10-31 | Hai thời điểm khác nhau theo assignment; phải giữ hai run | Cả hai timestamp gốc, timezone, report/run ID, Drive ID; chưa biết thứ tự |
-| Digest 2026-12-04 | Handoff ghi `NOT_LOGGED` | Bản digest, timestamp, ID, URL, ý nghĩa vận hành chính xác của trạng thái |
-| Hai entry agent đang có | Slug, claim, nguồn và ngày `checked: 2026-12-05` trong [entries.json](../../content/entries.json) | Run gốc nào chứa từng finding; có xuất hiện lặp lại hay không |
-| Nội dung media của prototype | Bốn fixture đều mang ID `demo-*`; ba fixture thuộc tuyến media | Không có nguồn lịch sử đi kèm; không dùng chúng làm bằng chứng Radar |
+| Đối tượng được handoff nhắc đến | Thông tin có                                                                                      | Thông tin chưa có                                                                  |
+| ------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Nhóm bản ghi Drive              | 10 bản ghi trong khoảng 2026-10-31–2026-11-20                                                     | ID, URL, tiêu đề và nội dung của cả 10; danh sách ngày riêng của 8 bản ngoài 10-31 |
+| Hai bản ghi ngày 2026-10-31     | Hai thời điểm khác nhau theo assignment; phải giữ hai run                                         | Cả hai timestamp gốc, timezone, report/run ID, Drive ID; chưa biết thứ tự          |
+| Digest 2026-12-04               | Handoff ghi `NOT_LOGGED`                                                                          | Bản digest, timestamp, ID, URL, ý nghĩa vận hành chính xác của trạng thái          |
+| Hai entry agent đang có         | Slug, claim, nguồn và ngày `checked: 2026-12-05` trong [entries.json](../../content/entries.json) | Run gốc nào chứa từng finding; có xuất hiện lặp lại hay không                      |
+| Nội dung media của prototype    | Bốn fixture đều mang ID `demo-*`; ba fixture thuộc tuyến media                                    | Không có nguồn lịch sử đi kèm; không dùng chúng làm bằng chứng Radar               |
 
 `NOT_LOGGED` được giữ nguyên như thông tin handoff. Chưa coi digest là run thứ 11, cũng chưa coi nó thuộc 10 bản ghi trên. Không tạo ID/timestamp giả để lấp bảng.
 
@@ -20,15 +20,15 @@ Nguồn mô tả lịch sử duy nhất tìm thấy trong repo là [intent/CONTE
 
 Thực hiện trong phiên 2026-12-07, khoảng 15:15–15:20 UTC (22:15–22:20 ICT). Các kết quả dưới đây chỉ áp dụng cho phạm vi được ghi, không chứng minh dữ liệu không tồn tại ở nơi khác.
 
-| Nơi / cách tìm | Kết quả và giới hạn |
-| --- | --- |
-| Checkout hiện tại, `rg --files` và `rg -n -i` với `drive.google`, `docs.google`, các ngày mốc, `NOT_LOGGED`, `TopGit`, `AAIF`, `Radar` | Chỉ có mô tả tổng hợp trong CONTEXT và định hướng/handoff. Không có URL Drive, report ID, export hay raw corpus. Các URL nội dung thật là issue Agent Skills và promptfoo. |
-| Git: `git ls-tree -r ad5400f`; tên file qua `git log --all --name-only`; lịch sử các đường dẫn intent/content/knowledge/workspace | Tree ban đầu chỉ có canon/handoff/reference; không thấy tên file corpus trong các ref local đang có. Không fetch thêm nhánh, không tìm dangling objects. |
-| Checkout chính `/Users/batman/AI-bros-radar`, xác định qua `git worktree list --porcelain` | Danh sách file gồm cùng corpus hai seed và demo; không có bản xuất Radar. Chỉ đọc, không sửa checkout của agent cha. |
-| Công cụ/kết nối được phiên cung cấp | Có T3/GitHub workflow và terminal; không có Drive connector hay công cụ tìm kiếm Drive. Không có folder/file URL để thử một bản ghi cụ thể. Chưa thực hiện được truy vấn Drive có xác thực. |
-| T3 search trong project: `TopGit`, `NOT_LOGGED`, `Radar` | Hai truy vấn đầu không có kết quả; `Radar` trả bốn thread dự án. Đã đọc các message hiển thị của cả bốn; không tìm thấy ID/URL/nội dung báo cáo gốc. Search không bảo đảm đầy đủ; không quét database/log nội bộ. |
-| Spotlight theo tên `*TopGit*`, `*AAIF*`, `*Radar*` trong `/Users/batman/Documents`, `/Users/batman/Downloads`, `/Users/batman/Desktop` | Không có kết quả. Kiểm tra thêm tên con trực tiếp với `topgit|aaif|radar|ai[ _-]?bros` cũng không có. Không đọc nội dung các tài liệu không liên quan; Spotlight có thể bỏ sót file chưa index. |
-| `/Users/batman/Library/CloudStorage` | Chỉ kiểm tra tên thư mục mount `GoogleDrive*`: không có. Không tìm nội dung các cloud store khác. |
+| Nơi / cách tìm                                                                                                                         | Kết quả và giới hạn                                                                                                                                                                                               |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ----- | ---------------------------------------------------------------------------------------------------------------------- |
+| Checkout hiện tại, `rg --files` và `rg -n -i` với `drive.google`, `docs.google`, các ngày mốc, `NOT_LOGGED`, `TopGit`, `AAIF`, `Radar` | Chỉ có mô tả tổng hợp trong CONTEXT và định hướng/handoff. Không có URL Drive, report ID, export hay raw corpus. Các URL nội dung thật là issue Agent Skills và promptfoo.                                        |
+| Git: `git ls-tree -r ad5400f`; tên file qua `git log --all --name-only`; lịch sử các đường dẫn intent/content/knowledge/workspace      | Tree ban đầu chỉ có canon/handoff/reference; không thấy tên file corpus trong các ref local đang có. Không fetch thêm nhánh, không tìm dangling objects.                                                          |
+| Checkout chính `/Users/batman/AI-bros-radar`, xác định qua `git worktree list --porcelain`                                             | Danh sách file gồm cùng corpus hai seed và demo; không có bản xuất Radar. Chỉ đọc, không sửa checkout của agent cha.                                                                                              |
+| Công cụ/kết nối được phiên cung cấp                                                                                                    | Có T3/GitHub workflow và terminal; không có Drive connector hay công cụ tìm kiếm Drive. Không có folder/file URL để thử một bản ghi cụ thể. Chưa thực hiện được truy vấn Drive có xác thực.                       |
+| T3 search trong project: `TopGit`, `NOT_LOGGED`, `Radar`                                                                               | Hai truy vấn đầu không có kết quả; `Radar` trả bốn thread dự án. Đã đọc các message hiển thị của cả bốn; không tìm thấy ID/URL/nội dung báo cáo gốc. Search không bảo đảm đầy đủ; không quét database/log nội bộ. |
+| Spotlight theo tên `*TopGit*`, `*AAIF*`, `*Radar*` trong `/Users/batman/Documents`, `/Users/batman/Downloads`, `/Users/batman/Desktop` | Không có kết quả. Kiểm tra thêm tên con trực tiếp với `topgit                                                                                                                                                     | aaif | radar | ai[ _-]?bros` cũng không có. Không đọc nội dung các tài liệu không liên quan; Spotlight có thể bỏ sót file chưa index. |
+| `/Users/batman/Library/CloudStorage`                                                                                                   | Chỉ kiểm tra tên thư mục mount `GoogleDrive*`: không có. Không tìm nội dung các cloud store khác.                                                                                                                 |
 
 Các thread đã đọc: [Build Mobile Probe Chamber](t3-thread://v2/794368bb-7d2f-42ed-90e5-02d420a4c0e0/56bba28b-3e30-4e3a-a632-d2d99bfc3d56), [R-002](t3-thread://v2/794368bb-7d2f-42ed-90e5-02d420a4c0e0/59edbd6d-1d2b-4a57-91e9-76b247a319e4), [R-003 | sync-consolidate](t3-thread://v2/794368bb-7d2f-42ed-90e5-02d420a4c0e0/a1e5b69f-fef6-4c02-8912-1e6bd6d99486), [Continue Work With New Guidance](t3-thread://v2/794368bb-7d2f-42ed-90e5-02d420a4c0e0/d8f344b4-1c12-451e-8dc5-010ca58acd3c). Đây là ngữ cảnh bàn giao, không thay thế nguồn Radar.
 

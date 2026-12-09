@@ -198,9 +198,7 @@
       "finding_id": "skill-co-thuc-su-giup-agent",
       "origin": "existing editorial finding",
       "existing_article_url": "/bai/skill-co-thuc-su-giup-agent/",
-      "source_ids": [
-        "agent-issue"
-      ],
+      "source_ids": ["agent-issue"],
       "previous_source_checked_date_recorded_in_repo": "2026-12-05",
       "source_rechecked_date_ict": "2026-12-07",
       "radar_run_id": null,
@@ -213,10 +211,7 @@
       "finding_id": "cham-hai-luot-chay",
       "origin": "existing editorial finding",
       "existing_article_url": "/bai/cham-hai-luot-chay/",
-      "source_ids": [
-        "promptfoo-readme",
-        "promptfoo-assertions"
-      ],
+      "source_ids": ["promptfoo-readme", "promptfoo-assertions"],
       "previous_source_checked_date_recorded_in_repo": "2026-12-05",
       "source_rechecked_date_ict": "2026-12-07",
       "radar_run_id": null,
@@ -229,10 +224,7 @@
       "finding_id": "draft-media-remotion-composition",
       "origin": "new primary-documentation candidate; historical Radar membership unknown",
       "existing_article_url": null,
-      "source_ids": [
-        "remotion-composition",
-        "remotion-render"
-      ],
+      "source_ids": ["remotion-composition", "remotion-render"],
       "source_checked_date_ict": "2026-12-07",
       "radar_run_id": null,
       "radar_report_timestamp": null,
@@ -244,9 +236,7 @@
       "finding_id": "draft-media-ffmpeg-concat",
       "origin": "new primary-documentation candidate; historical Radar membership unknown",
       "existing_article_url": null,
-      "source_ids": [
-        "ffmpeg-concat"
-      ],
+      "source_ids": ["ffmpeg-concat"],
       "source_checked_date_ict": "2026-12-07",
       "radar_run_id": null,
       "radar_report_timestamp": null,
@@ -262,10 +252,7 @@
       "to": "cham-hai-luot-chay",
       "type": "verification-method",
       "reason": "Áp dụng assertions đã định nghĩa để chấm cùng task/rubric cho các nhánh placebo/skill/no-skill.",
-      "source_ids": [
-        "agent-issue",
-        "promptfoo-assertions"
-      ],
+      "source_ids": ["agent-issue", "promptfoo-assertions"],
       "status": "editorial method proposal; not evidence of skill efficacy or use of promptfoo by the issue author"
     },
     {
@@ -274,10 +261,7 @@
       "to": "draft-media-ffmpeg-concat",
       "type": "workflow-succession",
       "reason": "File xuất qua renderMedia.outputLocation là đầu vào có thể đem kiểm tra theo concat stream contract trước khi thử nối.",
-      "source_ids": [
-        "remotion-render",
-        "ffmpeg-concat"
-      ],
+      "source_ids": ["remotion-render", "ffmpeg-concat"],
       "status": "conditional editorial workflow; compatibility and integration not tested"
     }
   ],

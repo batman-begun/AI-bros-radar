@@ -4,6 +4,10 @@
 
 The owner aligned on [EXPERIENCE.md](../intent/EXPERIENCE.md): selected satellites across all three planetary systems and selected nebula dust clusters become idea anchors in a fully navigable environment. Guided cross-region journeys and free focus-aware orbit/zoom coexist. Findings can belong to several goal/question journeys; do not restrict the broad Radar corpus to agent systems or permanently bind each planet to an industry. This newer direction supersedes older frozen celestial/camera restrictions and the CI-first proposal. Preserve the approved observatory geometry/materials and home-view quality; use EXPERIENCE.md for current scope and acceptance. The historical notes below remain evidence of previous visual decisions, not a prohibition on this new interaction work.
 
+## Agent/media research preparation · 2026-12-09 ICT
+
+The [agent/media batch](research/2026-12-07-agent-media-draft.md) contains four draft findings and two explained reading routes from six public source checks on 2026-12-07. The [inventory and intake checklist](research/2026-12-07-radar-inventory.md) records the missing original Radar reports; [working evidence](../workspace/research/2026-12-07/HANDOFF.md) preserves source metadata and limits. These drafts await editorial review and original-run reconciliation. They do not replace the prototype's demo fixtures or establish historical Radar membership.
+
 ## Owner visual approval · 2026-12-06
 
 The owner explicitly approved the implemented visuals, including the refined receiver, and requested PR #1 be merged. The current scene is the accepted visual baseline. The quality requirements below remain design constraints for future changes; their owner-review gate is now satisfied for this implementation. This approval does not authorize production deployment, public reference distribution or additional feature implementation. Proposed next steps are in state/NEXT.md.

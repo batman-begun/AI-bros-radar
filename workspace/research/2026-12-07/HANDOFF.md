@@ -32,3 +32,9 @@ Chỉ commit metadata/trích đoạn công khai và ghi chú an toàn; không c�
 Thiếu manifest/export hoặc kênh đọc 10 bản ghi gốc: file/report IDs, timestamps/timezone, URLs và nội dung; thiếu bản digest 12-04 và ngữ nghĩa logging. Phiên không có Drive connector, cũng chưa tìm thấy URL cụ thể để truy cập. Tìm được repo/docs công khai không giải quyết khoảng trống này.
 
 Khi có nguồn: bắt đầu tại checklist inventory, đối soát từng run (giữ riêng hai run 10-31), nối occurrences vào finding đã dedupe và review lại các quan hệ. Trước đó, batch hiện tại chỉ sẵn sàng để lead review biên tập. Import hoặc code mới dựa vào prototype tiếp tục chờ điều kiện CI/review của nhánh cha và assignment tiếp theo; không tự mở rộng scope.
+
+## Tích hợp để review · 2026-12-09 ICT
+
+Agent cha cherry-pick riêng commit `8d67ba1` lên `docs/radar-agent-media-review`, base main `e437942` sau khi owner merge PR #6. [Live assignment](../../../state/STATUS.md) và [knowledge index](../../../knowledge/INDEX.md) cùng trỏ tới batch này. Đây là PR tài liệu, chưa đưa finding hay run vào sản phẩm; dữ liệu và thời điểm đọc nguồn của phiên 12-07 được giữ nguyên.
+
+Kiểm tra tích hợp: JSON parse, ID/tham chiếu và các trường provenance còn thiếu; link file tương đối; định dạng; build và kiểm tra artifact không chứa bản nháp/source-checks. Các kiểm tra này xác minh cấu trúc bàn giao, không tái đọc hay tái tạo response/hash của phiên 12-07. CI của main đã qua baseline browser nhưng journey còn đang chạy khi tích hợp; kết quả hosted cuối cùng và đối soát bản gốc vẫn là bước tiếp theo.
