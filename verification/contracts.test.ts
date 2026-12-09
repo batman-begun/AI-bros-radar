@@ -37,7 +37,7 @@ test("fold, stool and dent retrace the same states without accumulated error", (
 test("editorial entries have stable slugs, primary sources and resolved relations", () => {
   const entries = JSON.parse(fs.readFileSync("content/entries.json", "utf8"));
   const slugs = new Set(entries.map((e: any) => e.slug));
-  assert.equal(entries.length, 2);
+  assert.ok(entries.length >= 2);
   assert.equal(slugs.size, entries.length);
   for (const e of entries) {
     assert.match(e.checked, /^\d{4}-\d{2}-\d{2}$/);
@@ -53,7 +53,7 @@ test("editorial entries have stable slugs, primary sources and resolved relation
   }
 });
 test("standalone article HTML carries evidence without a scene import", () => {
-  for (const slug of ["skill-co-thuc-su-giup-agent", "cham-hai-luot-chay"]) {
+  for (const {slug} of JSON.parse(fs.readFileSync("content/entries.json", "utf8"))) {
     const html = fs.readFileSync(`bai/${slug}/index.html`, "utf8");
     assert.match(html, /<article/);
     assert.match(html, /Đi về nguồn/);

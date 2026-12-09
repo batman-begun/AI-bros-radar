@@ -6,7 +6,21 @@ The owner aligned on the [interactive research observatory](../intent/EXPERIENCE
 
 Preserve the accepted observatory craft/home view. World-space celestial layout, camera/focus architecture and content navigation may evolve to deliver this direction. No permanent planet-per-industry mapping is approved; research spans media/video pipelines and other fields as well as agents. Full requirements, content distinctions, gesture rules and acceptance are in EXPERIENCE.md. The two existing entries are the only implemented editorial content; cross-domain prototype examples are not verified historical findings.
 
-Status: direction and documentation complete; next-slice implementation has not started in this handoff. PR #1 is merged into main (`aaf3225`). The previous CI-first recommendation is superseded by the experience prototype sequence in [NEXT.md](NEXT.md); retain verification/CI work alongside implementation. Deployment remains separate.
+Status · 2026-12-07 ICT: the interactive spatial prototype is implemented on `feature/interactive-research-journey` in [PR #3](https://github.com/batman-begun/AI-bros-radar/pull/3); owner visual/experience review is pending. World-space systems, six stable finding anchors (four satellites and two nebula clusters), focus-aware camera travel/orbit/zoom, previous/home, compact reading, static routes and native article Back restoration are implemented. The agent pilot includes one explicit demo waypoint; the media pilot is entirely DEMO. Two real editorial findings are reused across journeys without duplicates. No historical Radar corpus has been imported.
+
+Camera interruption follow-up: freeze the last rendered pose rather than advancing to a new interpolation between frames; this removes the measurable jump discovered by the animated-travel browser assertion.
+
+Mobile composition follow-up: lift the selected waypoint above the reading sheet using a camera projection offset, keeping the actual world focus/orbit unchanged.
+
+Gesture follow-up: projected labels use the same pointer ownership as the canvas, so dragging from a label cannot trigger its native click; keyboard activation stays native. This correction is included in the journey regression check.
+
+Local verification: 20 source/data/geometry/material tests, all 10 existing browser scenarios and 23 journey browser scenarios pass on runtime commit `92851e7`. A clean clone (`npm ci`, `npm run build --offline`, Node 24) produces byte-identical `dist` to the local Node 26 build. Current screenshots, sustained timing and a continuous cross-region video are in [prototype evidence and limits](../verification/INTERACTIVE.md) / [review gallery](../verification/journey-review.html). GitHub Actions runs source/build and both browser suites; hosted checks are tracked on PR #3 and remain separate from the completed local verification. PR #1 remains the approved observatory baseline. Physical phones, Safari and assistive technology remain unverified; new visual/experience acceptance and deployment remain separate owner decisions.
+
+## CI runner follow-up · 2026-12-07 ICT
+
+The owner requested a single-variable CI check on PR #3 before merge: pin `runs-on` to `ubuntu-24.04`, retaining Node 22, Playwright 1.57.0, the lockfile and all test commands. The preceding hosted run passed all 20 source tests, then failed installing Chromium on the Ubuntu 26.04 runner; neither browser suite ran. The failure excerpt and new-run verification record are in [CI-RUNNER.md](../verification/CI-RUNNER.md). Hosted confirmation of both `verify:browser` and `verify:journey` is pending the runner-only push.
+
+A separate research agent is auditing original Radar provenance and preparing agent/media editorial material in its own checkout. It may prepare research documents and drafts; new code depending on the prototype waits for PR #3 to pass CI. No merge or release is authorized by this follow-up.
 
 ## Previous implementation evidence · accepted first slice
 

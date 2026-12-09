@@ -1,7 +1,8 @@
 import * as T from "three";
 import { random, noise } from "./sculpt";
+import { atlas, anchorFor } from "./research";
 
-/** The new reference's sky is a procedural stage; planets and rings remain real 3D meshes. */
+/** Deterministic world-space celestial regions; only the distant sky follows the camera. */
 function planetMap(kind: "giant" | "saturn" | "mars") {
   const width = 1024,
     height = 512,
@@ -64,8 +65,9 @@ function planetMap(kind: "giant" | "saturn" | "mars") {
 }
 export function buildCosmos(world: T.Scene, camera: T.PerspectiveCamera) {
   const stage = new T.Group();
-  camera.add(stage);
-  world.add(camera);
+  world.add(stage, camera);
+  const backdrop = new T.Group();
+  camera.add(backdrop);
   // Sky scattering, sunlight and long, broken wisps. No photo or image input.
   const sky = new T.Mesh(
     new T.PlaneGeometry(2, 2),
@@ -87,7 +89,7 @@ gl_FragColor=vec4(sky,1.);}`,
   );
   sky.position.z = -60;
   sky.renderOrder = -1000;
-  stage.add(sky);
+  backdrop.add(sky);
   const saturn = new T.Group(),
     giant = new T.Group(),
     mars = new T.Group();
@@ -114,7 +116,7 @@ gl_FragColor=vec4(sky,1.);}`,
   };
   makePlanet("saturn", 0.78, saturn);
   makePlanet("giant", 1.12, giant);
-  makePlanet("mars", 0.28, mars);
+  makePlanet("mars", 0.38, mars);
   const ringGeometry = new T.RingGeometry(1.03, 1.64, 256, 1);
   const p = ringGeometry.attributes.position,
     uv = ringGeometry.attributes.uv;
@@ -152,14 +154,26 @@ gl_FragColor=vec4(sky,1.);}`,
   saturn.rotation.z = 0.36;
   const rand = random(806);
   const moonMat = new T.MeshStandardMaterial({
-    color: "#d6c7ad",
+    vertexColors: true,
     roughness: 0.96,
   });
   for (let i = 0; i < 6; i++) {
-    const moon = new T.Mesh(
-      new T.IcosahedronGeometry(0.065 + i * 0.008, 3),
-      moonMat,
-    );
+    const moonGeometry = new T.IcosahedronGeometry(0.065 + i * 0.008, 3);
+    const vertices = moonGeometry.attributes.position,
+      shades = [];
+    for (let j = 0; j < vertices.count; j++) {
+      const x = vertices.getX(j),
+        y = vertices.getY(j),
+        z = vertices.getZ(j);
+      const grain = noise(x * 160 + y * 70, z * 170 - y * 33);
+      const scale = 1 + (grain - 0.5) * 0.1;
+      vertices.setXYZ(j, x * scale, y * scale, z * scale);
+      const c = new T.Color("#a39885").multiplyScalar(0.45 + grain * 0.55);
+      shades.push(c.r, c.g, c.b);
+    }
+    moonGeometry.setAttribute("color", new T.Float32BufferAttribute(shades, 3));
+    moonGeometry.computeVertexNormals();
+    const moon = new T.Mesh(moonGeometry, moonMat);
     moon.position.set(1.2 + i * 0.2, -0.35 + i * 0.24, 0.05);
     giant.add(moon);
   }
@@ -177,7 +191,7 @@ gl_FragColor=vec4(sky,1.);}`,
     positions.push(
       Math.cos(a) * r,
       Math.sin(a) * r * 0.31 + (rand() - 0.5) * 0.09,
-      -26 + (rand() - 0.5) * 0.1,
+      (rand() - 0.5) * 0.22,
     );
     const c = new T.Color().setRGB(
       1,
@@ -211,19 +225,46 @@ gl_FragColor=vec4(sky,1.);}`,
       fragmentShader: `varying vec2 vUv;void main(){vec2 p=(vUv-.5)*2.;float r=length(p);float arms=pow(.5+.5*cos(atan(p.y,p.x)*3.-r*14.),7.);float a=exp(-r*r*9.)*.4+arms*exp(-r*2.8)*(1.-smoothstep(.6,1.,r))*.5;float core=exp(-r*r*150.);gl_FragColor=vec4(mix(vec3(1.,.45,.27),vec3(1.,.88,.65),core),a+core*.7);}`,
     }),
   );
-  core.position.z = -25.9;
+  core.position.z = 0.1;
   galaxy.add(core);
-  const nebula = new T.Mesh(
-    new T.PlaneGeometry(1.65, 1.65),
-    new T.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      blending: T.AdditiveBlending,
-      vertexShader: `varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader: `varying vec2 vUv;void main(){vec2 p=(vUv-.5)*2.;float r=length(p);float core=exp(-r*r*150.);float ray=exp(-abs(p.x+p.y*.23)*85.)*exp(-r*9.);float mist=exp(-r*r*5.)*(.5+.5*sin(atan(p.y,p.x)*5.+r*23.))*.1;gl_FragColor=vec4(mix(vec3(.7,.27,.5),vec3(1.,.93,.87),core),core+ray*.6+mist);}`,
-    }),
-  );
+  // Several intersecting clouds plus a 3D particle volume remain deep under orbit.
+  const nebula = new T.Group();
   stage.add(nebula);
+  const cloudPositions = [],
+    cloudColors = [];
+  for (let i = 0; i < 1600; i++) {
+    const a = rand() * Math.PI * 2,
+      r = Math.pow(rand(), 0.6) * 1.3;
+    cloudPositions.push(
+      Math.cos(a) * r,
+      Math.sin(a) * r * 0.7,
+      (rand() - 0.5) * (1.4 - r * 0.5),
+    );
+    const c = new T.Color().setHSL(0.06 + rand() * 0.68, 0.55, 0.65);
+    cloudColors.push(c.r, c.g, c.b);
+  }
+  const cloudGeometry = new T.BufferGeometry();
+  cloudGeometry.setAttribute(
+    "position",
+    new T.Float32BufferAttribute(cloudPositions, 3),
+  );
+  cloudGeometry.setAttribute(
+    "color",
+    new T.Float32BufferAttribute(cloudColors, 3),
+  );
+  nebula.add(
+    new T.Points(
+      cloudGeometry,
+      new T.ShaderMaterial({
+        vertexColors: true,
+        transparent: true,
+        depthWrite: false,
+        blending: T.AdditiveBlending,
+        vertexShader: `varying vec3 vColor;void main(){vColor=color;vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=clamp(30./-p.z,1.,28.);}`,
+        fragmentShader: `varying vec3 vColor;void main(){vec2 p=gl_PointCoord*2.-1.;float r=dot(p,p);if(r>1.)discard;gl_FragColor=vec4(vColor,exp(-r*5.)*.5);}`,
+      }),
+    ),
+  );
   // Sparse mineral dust satellites sit along two orbital arcs, not a uniform starfield.
   const orbitPos = [];
   for (let i = 0; i < 1000; i++) {
@@ -248,35 +289,166 @@ gl_FragColor=vec4(sky,1.);}`,
   const otherDust = new T.Points(orbitG, orbitMat);
   otherDust.scale.setScalar(0.9);
   giant.add(otherDust);
+  // Freeze the accepted portrait staging into world coordinates once. Resize never
+  // relocates regions/anchors, so a journey changes emphasis rather than geography.
+  const reference = new T.PerspectiveCamera(33, 1080 / 1920, 0.1, 100);
+  reference.position.set(
+    Math.sin(0.5) * Math.cos(0.3) * 26,
+    5.8 + Math.sin(0.3) * 26,
+    Math.cos(0.5) * Math.cos(0.3) * 26,
+  );
+  reference.lookAt(0, 5.8, 0);
+  reference.updateMatrixWorld();
+  const place = (object: T.Object3D, x: number, y: number, z: number) =>
+    object.position.copy(
+      new T.Vector3(x, y, z).applyMatrix4(reference.matrixWorld),
+    );
+  place(saturn, -1.9, 2.03, -26);
+  place(giant, 1.86, 2.42, -26);
+  place(mars, -2.7, -0.65, -26);
+  place(nebula, 2.9, 0.25, -28);
+  nebula.scale.setScalar(0.72);
+  place(galaxy, -0.12, 5.55, -26);
+  galaxy.quaternion.premultiply(reference.quaternion);
+  const regions: Record<string, T.Group> = {
+    jupiter: giant,
+    saturn,
+    mars,
+    nebula,
+  };
+  const anchors = new Map<string, T.Object3D>();
+  for (const a of atlas.anchors) {
+    const cloud = a.region === "nebula";
+    const shape = new T.IcosahedronGeometry(cloud ? 0.12 : 0.13, 4);
+    const positions = shape.attributes.position,
+      tones = [];
+    for (let i = 0; i < positions.count; i++) {
+      const x = positions.getX(i),
+        y = positions.getY(i),
+        z = positions.getZ(i);
+      const n = noise(x * 93 + y * 31, z * 87 - y * 43),
+        grain = noise(x * 211, z * 233);
+      const scale = 1 + (n - 0.5) * 0.11;
+      positions.setXYZ(i, x * scale, y * scale, z * scale);
+      const c = new T.Color(cloud ? "#ffcf9d" : "#b7aa95").multiplyScalar(
+        0.48 + n * 0.35 + grain * 0.17,
+      );
+      tones.push(c.r, c.g, c.b);
+    }
+    shape.setAttribute("color", new T.Float32BufferAttribute(tones, 3));
+    shape.computeVertexNormals();
+    const marker = new T.Mesh(
+      shape,
+      new T.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.94,
+        emissive: cloud ? "#b76c3e" : "#000000",
+        emissiveIntensity: cloud ? 0.5 : 0,
+      }),
+    );
+    marker.position.fromArray(a.offset);
+    regions[a.region].add(marker);
+    const halo = new T.Mesh(
+      new T.TorusGeometry(cloud ? 0.29 : 0.23, 0.012, 6, 48),
+      new T.MeshBasicMaterial({
+        color: cloud ? "#ffe4b1" : "#d4e7f3",
+        transparent: true,
+        opacity: 0.7,
+        depthWrite: false,
+      }),
+    );
+    halo.rotation.x = 0.5;
+    marker.add(halo);
+    anchors.set(a.id, marker);
+  }
+  stage.updateMatrixWorld(true);
+  const position = (id: string) =>
+    (anchors.get(id) ?? regions[id])?.getWorldPosition(new T.Vector3());
+  const paths = new T.Group();
+  stage.add(paths);
+  function clearPaths() {
+    for (const child of [...paths.children]) {
+      const line = child as T.Line;
+      line.geometry.dispose();
+      (line.material as T.Material).dispose();
+      paths.remove(child);
+    }
+  }
   return {
+    position,
+    destination(id: string) {
+      const p = position(id);
+      if (!p) return;
+      const anchor = anchorFor(id);
+      const region = anchor?.region ?? id;
+      const distance =
+        region === "jupiter"
+          ? 5.8
+          : region === "saturn"
+            ? 6.3
+            : region === "mars"
+              ? 3.2
+              : 4.2;
+      const framing = anchor ? 1 : Math.max(1, 0.85 / camera.aspect);
+      return {
+        target: p.toArray() as [number, number, number],
+        distance: anchor ? distance * 0.82 : distance * framing,
+        min: anchor ? 1.2 : region === "mars" ? 1.5 : 2.7,
+        max: Math.max(12, distance * framing * 1.6),
+      };
+    },
+    highlight(ids: string[]) {
+      clearPaths();
+      for (let i = 0; i < ids.length - 1; i++) {
+        const from = position(ids[i]),
+          to = position(ids[i + 1]);
+        if (!from || !to) continue;
+        const middle = from
+          .clone()
+          .lerp(to, 0.5)
+          .add(new T.Vector3(0, 0.6, 0));
+        const curve = new T.QuadraticBezierCurve3(from, middle, to);
+        const line = new T.Line(
+          new T.BufferGeometry().setFromPoints(curve.getPoints(64)),
+          new T.LineDashedMaterial({
+            color: 0xffe8b4,
+            transparent: true,
+            opacity: 0.7,
+            dashSize: 0.12,
+            gapSize: 0.09,
+            depthWrite: false,
+          }),
+        );
+        line.computeLineDistances();
+        paths.add(line);
+      }
+    },
     resize(aspect: number) {
-      const halfH = Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * 26,
-        halfW = halfH * aspect;
-      const portrait = aspect < 0.85;
-      const size = portrait ? Math.min(1, halfW / 4.1) : 0.85;
-      saturn.position.set(-halfW * (portrait ? 0.46 : 0.36), halfH * 0.26, -26);
-      saturn.scale.setScalar(size);
-      giant.position.set(halfW * (portrait ? 0.45 : 0.32), halfH * 0.31, -26);
-      giant.scale.setScalar(size);
-      mars.position.set(-halfW * 0.68, halfH * -0.12, -26);
-      nebula.position.set(halfW * 0.49, -halfH * 0.08, -26);
-      nebula.scale.setScalar(size);
-      mars.scale.setScalar(size);
-      galaxy.position.set(-halfW * 0.03, halfH * 0.72, 0);
-      galaxy.scale.setScalar(portrait ? size : 1.1);
-      sky.scale.set((halfW * 60) / 26, (halfH * 60) / 26, 1);
+      const halfH = Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * 60;
+      sky.scale.set(halfH * aspect, halfH, 1);
       (sky.material as T.ShaderMaterial).uniforms.aspect.value = aspect;
     },
-    setVisible(value: boolean) {
-      saturn.visible =
-        giant.visible =
-        mars.visible =
-        galaxy.visible =
-        nebula.visible =
-          value;
-    },
     diagnostics() {
-      return { planets: 3, moons: 6, galaxyPoints: 3500, source: "procedural" };
+      return {
+        planets: 3,
+        moons: 10,
+        galaxyPoints: 3500,
+        nebulaPoints: 1600,
+        source: "procedural",
+        worldSpace: true,
+        regions: Object.fromEntries(
+          Object.entries(regions).map(([id, o]) => [
+            id,
+            o.getWorldPosition(new T.Vector3()).toArray(),
+          ]),
+        ),
+        anchors: Object.fromEntries(
+          [...anchors].map(([id, o]) => [
+            id,
+            o.getWorldPosition(new T.Vector3()).toArray(),
+          ]),
+        ),
+      };
     },
   };
 }

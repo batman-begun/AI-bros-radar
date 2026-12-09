@@ -1,0 +1,42 @@
+[
+  {
+    "id": "demo-evidence-ledger",
+    "slug": "so-thu-nghiem",
+    "title": "Giữ lại gì để đọc lại một phép thử?",
+    "claim": "Một sổ thử nghiệm mẫu giữ đầu vào, cấu hình và đầu ra cạnh nhau trước khi áp dụng rubric.",
+    "status": "DEMO điều hướng · không phải phát hiện Radar hay kết quả tái lập",
+    "why": "Điểm dừng giả lập giúp thử cách đi từ câu hỏi về skill đến phương pháp chấm. Chưa có bộ dữ liệu hay thí nghiệm được chạy.",
+    "experiment": "Bài tập minh họa: đặt ba đầu ra giả vào cùng một bảng, ghi rõ nhánh và phiên bản; không suy ra hiệu quả của skill.",
+    "region": "nebula"
+  },
+  {
+    "id": "demo-video-plan",
+    "slug": "ban-ve-video",
+    "title": "Một video ngắn cần những đầu vào nào?",
+    "claim": "Bản vẽ mẫu chia một video thành lời dẫn, cảnh và thời lượng dự kiến.",
+    "status": "DEMO media · không phải nghiên cứu đã xác minh",
+    "why": "Thử một hành trình ngoài chủ đề agent mà không gán cố định ngành nghề cho hành tinh. Chưa có pipeline sản xuất được kiểm nghiệm.",
+    "experiment": "Bài tập minh họa: viết một cảnh 10 giây, kèm lời dẫn và thời lượng. Không có video nào được tạo trong prototype.",
+    "region": "mars"
+  },
+  {
+    "id": "demo-video-contract",
+    "slug": "hop-dong-canh",
+    "title": "Các cảnh cần thống nhất điều gì?",
+    "claim": "Một hợp đồng cảnh mẫu ghi định dạng khung hình, thời lượng và tên tệp để thử bước bàn giao.",
+    "status": "DEMO media · chưa có nguồn nghiên cứu hoặc kết quả thực nghiệm",
+    "why": "Đây là tình huống thiết kế để thử nhánh tinh vân; không khẳng định một công cụ hay phương pháp đã thành công.",
+    "experiment": "Bài tập minh họa: mô tả hai cảnh giả có cùng tỉ lệ khung hình và kiểm tra tên tệp bằng tay.",
+    "region": "nebula"
+  },
+  {
+    "id": "demo-video-assembly",
+    "slug": "lap-ban-nhap",
+    "title": "Ghép các cảnh thành một bản nháp ra sao?",
+    "claim": "Một danh sách dựng mẫu sắp thứ tự cảnh và đánh dấu các đầu vào còn thiếu.",
+    "status": "DEMO media · chưa dựng hoặc đo chất lượng video",
+    "why": "Điểm đến thứ ba chứng minh điều hướng sang một hệ khác. Nội dung cần được thay bằng nghiên cứu gốc ở slice tiếp theo.",
+    "experiment": "Bài tập minh họa: xếp hai cảnh trên giấy và ghi tổng thời lượng dự kiến; không có benchmark hay khuyến nghị công cụ.",
+    "region": "saturn"
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "browser": "159.0.8154.59",
+  "viewport": [
+    390,
+    844
+  ],
+  "continuous": true,
+  "actions": [
+    {
+      "name": "home ready",
+      "elapsedMs": 4705
+    },
+    {
+      "name": "Jupiter satellite",
+      "elapsedMs": 5809
+    },
+    {
+      "name": "nebula cluster",
+      "elapsedMs": 7618
+    },
+    {
+      "name": "local orbit",
+      "elapsedMs": 9776
+    },
+    {
+      "name": "Saturn satellite",
+      "elapsedMs": 10315
+    },
+    {
+      "name": "previous restores cluster",
+      "elapsedMs": 12163
+    },
+    {
+      "name": "home return",
+      "elapsedMs": 12898
+    },
+    {
+      "name": "media demo on Mars",
+      "elapsedMs": 14760
+    },
+    {
+      "name": "media demo in nebula",
+      "elapsedMs": 16502
+    },
+    {
+      "name": "media demo on Saturn",
+      "elapsedMs": 18248
+    }
+  ]
+}

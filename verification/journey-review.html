@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Nếp Gấp · interactive journey review</title
+  ><style>
+    body {
+      font: 15px/1.6 system-ui;
+      margin: 0;
+      background: #e9ece3;
+      color: #263e3b;
+    }
+    main {
+      max-width: 1400px;
+      margin: auto;
+      padding: 24px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 500;
+    }
+    h2 {
+      font-size: 22px;
+      font-weight: 500;
+      margin-top: 42px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .portrait img {
+      max-height: 760px;
+      width: auto;
+      max-width: 100%;
+    }
+    figure {
+      margin: 0;
+    }
+    figcaption {
+      margin: 10px 0;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+    video {
+      display: block;
+      max-width: 100%;
+      max-height: 800px;
+    }
+    a {
+      color: inherit;
+    }
+    p {
+      max-width: 850px;
+    }
+    .notice {
+      border-left: 3px solid #8b5636;
+      padding-left: 16px;
+    }
+  </style>
+  <main>
+    <h1>Đài quan sát · prototype hành trình</h1>
+    <p class="notice">
+      Đang chờ owner duyệt trải nghiệm và hình ảnh. Hai ghi chép có nguồn vẫn
+      chưa có kết quả tự tái lập. Bốn điểm DEMO không phải phát hiện Radar.
+      Không có production deployment.
+    </p>
+    <p>
+      <a href="INTERACTIVE.md">Verification, source identity & device limits</a>
+      · <a href="captures/journey/capture-info.json">Capture metadata</a> ·
+      <a href="captures/journey/recording.json">Recording actions</a>
+    </p>
+    <h2>Home · accepted baseline và prototype</h2>
+    <div class="grid portrait">
+      <figure>
+        <img
+          src="captures/sample-match.png"
+          alt="Home portrait của baseline đã được owner duyệt"
+        />
+        <figcaption>Accepted first slice · 1080×1920</figcaption>
+      </figure>
+      <figure>
+        <img
+          src="captures/journey/home-portrait.png"
+          alt="Home portrait của prototype giữ nguyên craft đài quan sát"
+        />
+        <figcaption>Prototype · 1080×1920 · celestial world-space</figcaption>
+      </figure>
+    </div>
+    <h2>Một chuyến đi liên tục</h2>
+    <p>
+      Observatory → Jupiter satellite → nebula cluster → Saturn satellite →
+      previous → home; sau đó tuyến media DEMO qua Mars, nebula và Saturn. Video
+      là ghi lại cảnh chạy bằng code, không cắt ghép.
+    </p>
+    <video
+      src="captures/journey/cross-region.mp4"
+      controls
+      preload="metadata"
+    ></video>
+    <h2>Mobile · vệ tinh, tinh vân và bảng đọc</h2>
+    <div class="grid">
+      <figure>
+        <img
+          src="captures/journey/satellite-mobile.png"
+          alt="Jupiter satellite với bảng đọc skill"
+        />
+        <figcaption>
+          Jupiter · source-backed finding, untested proposal
+        </figcaption>
+      </figure>
+      <figure>
+        <img
+          src="captures/journey/nebula-mobile.png"
+          alt="Cụm tinh vân và sổ thử nghiệm DEMO"
+        />
+        <figcaption>Nebula · explicit DEMO</figcaption>
+      </figure>
+      <figure>
+        <img
+          src="captures/journey/saturn-mobile.png"
+          alt="Saturn satellite với phương pháp chấm"
+        />
+        <figcaption>Saturn · source-backed method, not benchmarked</figcaption>
+      </figure>
+      <figure>
+        <img
+          src="captures/journey/reading-mobile.png"
+          alt="Bảng đọc mở phần nguồn và phép thử"
+        />
+        <figcaption>Expanded native reading sheet</figcaption>
+      </figure>
+    </div>
+    <h2>Desktop · không gian chung và cận cảnh</h2>
+    <figure>
+      <img
+        src="captures/journey/home-desktop.png"
+        alt="Desktop home với cả ba hệ hành tinh, thiên hà và tinh vân"
+      />
+    </figure>
+    <div class="grid">
+      <figure>
+        <img
+          src="captures/journey/mars-desktop.png"
+          alt="Mars satellite trong tuyến media DEMO"
+        />
+        <figcaption>Mars · media DEMO</figcaption>
+      </figure>
+      <figure>
+        <img
+          src="captures/journey/nebula-desktop.png"
+          alt="Tinh vân có chiều sâu và điểm hợp đồng cảnh DEMO"
+        />
+        <figcaption>Nebula · volumetric particles</figcaption>
+      </figure>
+    </div>
+  </main>
+</html>

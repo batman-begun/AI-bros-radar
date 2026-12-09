@@ -14,7 +14,10 @@
     "capture": "node scripts/capture.mjs",
     "verify:browser": "node verification/browser.mjs",
     "record": "node scripts/record.mjs",
-    "pretest": "npm run build"
+    "pretest": "npm run build",
+    "verify:journey": "node verification/journey.mjs",
+    "capture:journey": "node scripts/journey-capture.mjs",
+    "record:journey": "node scripts/journey-capture.mjs --record"
   },
   "dependencies": {
     "three": "0.181.2"

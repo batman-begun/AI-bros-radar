@@ -91,7 +91,8 @@ export function cinematic(
     invalidate() {
       shadowTimeline = NaN;
     },
-    render(timeline: number) {
+    render(timeline: number, local = false) {
+      ao.enabled = !local;
       renderer.shadowMap.needsUpdate = timeline !== shadowTimeline;
       composer.render(0);
       shadowTimeline = timeline;
