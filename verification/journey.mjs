@@ -227,14 +227,20 @@ try {
       `${label}: native text scrolling leaves the camera and page position alone`,
       async () => {
         const before = await nav(p),
-          scrollY = await p.evaluate(() => window.scrollY);
-        await p.locator("#idea-sheet summary").click();
-        const rect = await p.locator("#idea-sheet").boundingBox();
-        await p.mouse.move(rect.x + rect.width / 2, rect.y + rect.height * 0.6);
+          sheet = p.locator("#idea-sheet");
+        await sheet.locator("summary").click();
+        const rect = await sheet.boundingBox();
+        // Hover brings the reading surface into view before trusted wheel input.
+        // Raw coordinates can target the page behind a partially clipped sheet.
+        await sheet.hover({
+          position: { x: rect.width / 2, y: rect.height * 0.6 },
+        });
+        const scrollY = await p.evaluate(() => window.scrollY);
         await p.mouse.wheel(0, 350);
-        await p.waitForTimeout(180);
-        assert.ok(
-          await p.locator("#idea-sheet").evaluate((el) => el.scrollTop > 0),
+        await p.waitForFunction(
+          () => document.querySelector("#idea-sheet").scrollTop > 0,
+          null,
+          { timeout: 120_000 },
         );
         assert.deepEqual(await nav(p), before);
         assert.equal(await p.evaluate(() => window.scrollY), scrollY);

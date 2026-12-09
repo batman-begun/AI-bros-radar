@@ -57,3 +57,20 @@ Both browser suites used Chrome 159.0.8154.59. The cached Playwright Chromium wa
 Hosted Ubuntu 24.04 / Node 22 installed Playwright Chromium 143, passed `npm test`, and passed all 10 `verify:browser` scenarios in both the [PR job](https://github.com/batman-begun/AI-bros-radar/actions/runs/48235307352/job/148068799886) and the [push job](https://github.com/batman-begun/AI-bros-radar/actions/runs/48235300364/job/148068775961). Baseline browser verification took 8m22s in the PR job and 11m39s in the push job. Both jobs were cancelled during `verify:journey` at the workflow's 20-minute limit; their check annotations explicitly state `The job has exceeded the maximum execution time of 20m0s`. No journey assertion had failed at cancellation. The PR log records all mobile checks and the first two desktop scenarios passing before cancellation. The follow-up raises `timeout-minutes` from 20 to 45 without changing runner, browser, Node or dependency versions.
 
 Hosted confirmation of both suites remains pending the next push; Node 22, Chromium 143 and Ubuntu 24.04 are verified by the hosted run. Prototype-dependent implementation waits for both hosted steps to succeed. Owner visual acceptance and production release remain separate decisions.
+
+## PR #5 merge and reading-sheet scroll follow-up · 2026-12-09 ICT
+
+The owner merged PR #5 as `fb486cd`. Increasing the job limit exposed a different failure: the [latest PR job on `ec56267`](https://github.com/batman-begun/AI-bros-radar/actions/runs/48239697868/job/148083428234) passed source tests, browser installation and all 10 baseline browser scenarios, then failed the journey scrolling assertion. The [preceding push job on `d4290d6`](https://github.com/batman-begun/AI-bros-radar/actions/runs/48239446858/job/148082602721) failed at the same assertion. This was not a workflow timeout:
+
+```text
+2026-12-09T06:09:18.9571266Z PASS mobile: canvas tap selects a moon while drag never selects it
+2026-12-09T06:09:21.9491564Z PASS mobile: selected waypoint stays above the open mobile reading sheet
+2026-12-09T06:09:27.7897705Z AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+2026-12-09T06:09:27.7898684Z     at file:///home/runner/work/AI-bros-radar/AI-bros-radar/verification/journey.mjs:236:16
+```
+
+That assertion sampled `#idea-sheet.scrollTop` 180 milliseconds after a raw-coordinate wheel action. A local Chrome 159 SwiftShader probe reproduced zero scrolling; event capture showed the trusted wheel arriving at the surrounding `SECTION` instead of the reading sheet and scrolling the page. In that probe the expanded sheet extended below the viewport. Waiting longer alone did not make the sheet scroll. Bringing the sheet into view with locator hover before the wheel action scrolled it by 350 pixels in three independent probes.
+
+Branch `fix/journey-scroll-readiness` replaces the raw mouse move with locator hover, which scrolls the sheet into view and checks the input target before wheel delivery. It records the page-scroll baseline after that setup and waits up to 120 seconds for a positive sheet scroll offset. The trusted wheel action, camera invariance and page-scroll invariance assertions remain. A prevented or misdirected wheel still fails; there is no synthetic scroll, retry, skipped scenario or runtime change. Ubuntu 24.04, Node 22, Playwright 1.57.0 and the 45-minute workflow limit stay unchanged.
+
+Local validation on Node 26.14.0 / Chrome 159.0.8154.59: `npm test` passed the production build and all 21 source tests; `NEPGAP_BROWSER=chrome npm run verify:journey` passed all 23 scenarios. A second full-suite run passed all 23 with `--use-angle=swiftshader`, supplied through an in-memory launch wrapper without changing the committed harness or dependencies. Prettier and `git diff --check` passed. The installed Chromium 143 cache still cannot launch because its macOS framework is missing; the next hosted result remains pending. No new visual captures are needed for this verification-only change.
