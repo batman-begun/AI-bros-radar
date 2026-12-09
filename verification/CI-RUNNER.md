@@ -50,4 +50,10 @@ Local verification passed on Node 26.14.0 / npm 11.21.3:
 - `NEPGAP_BROWSER=chrome npm run verify:journey`: all 23 scenarios passed, including mobile/desktop waypoint visibility after the selection-wait fix.
 - Prettier checks for the changed scripts/tests and `git diff --check` passed.
 
-Both browser suites used Chrome 159.0.8154.59. The cached Playwright Chromium was incomplete (missing the macOS framework); a separate temporary installation stalled after reporting 100% downloaded and was stopped after four minutes. Local browser results therefore use installed Chrome, not the hosted Chromium 143 build. Hosted confirmation of both suites remains pending the follow-up push; Node 22, Chromium 143 and Ubuntu 24.04 are verified by that run, not by local result files. Prototype-dependent implementation waits for both hosted steps to succeed. Owner visual acceptance and production release remain separate decisions.
+Both browser suites used Chrome 159.0.8154.59. The cached Playwright Chromium was incomplete (missing the macOS framework); a separate temporary installation stalled after reporting 100% downloaded and was stopped after four minutes. Local browser results therefore use installed Chrome, not the hosted Chromium 143 build.
+
+### First hosted run · 526aec0
+
+Hosted Ubuntu 24.04 / Node 22 installed Playwright Chromium 143, passed `npm test`, and passed all 10 `verify:browser` scenarios. `verify:journey` was still running at the workflow's 20-minute job limit and was cancelled by the runner; no journey assertion had failed at cancellation. In the log, two desktop journey scenarios passed after all mobile scenarios and three earlier desktop scenarios passed. The full test job exceeded its configured maximum, so the follow-up raises `timeout-minutes` from 20 to 45 without changing runner, browser, Node or dependency versions.
+
+Hosted confirmation of both suites remains pending the next push; Node 22, Chromium 143 and Ubuntu 24.04 are verified by the hosted run. Prototype-dependent implementation waits for both hosted steps to succeed. Owner visual acceptance and production release remain separate decisions.
