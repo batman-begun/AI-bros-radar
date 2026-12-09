@@ -11,7 +11,7 @@
     "native trail drag advances then reverses without releasing",
     "pointer cancellation and two-finger transitions preserve timeline and never navigate",
     "reduced motion uses explicit end states and portal interruption preserves digit field",
-    "the fixed-seed scene renders identically in fresh reduced-motion pages",
+    "the fixed-seed scene renders identically across fresh reduced-motion documents",
     "native history restores originating article",
     "WebGL context loss retains the readable research",
     "no remote media requests, JS exceptions or mobile overflow"

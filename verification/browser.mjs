@@ -16,6 +16,15 @@ async function check(name, fn) {
   results.push(name);
   console.log("PASS", name);
 }
+async function ready(page) {
+  await page.locator("#scene").scrollIntoViewIfNeeded();
+  // Allow slow first frames on software-rendered CI before sending input.
+  await page.waitForFunction(
+    () => window.nepGap?.scene.diagnostics().frames > 2,
+    null,
+    { timeout: 120_000 },
+  );
+}
 try {
   await check("all direct article URLs work without JavaScript", async () => {
     const ctx = await browser.newContext({
@@ -58,6 +67,7 @@ try {
     viewport: { width: 390, height: 844 },
     reducedMotion: "reduce",
   });
+  p.setDefaultTimeout(120_000);
   const network = [];
   p.on("request", (r) => network.push(r.url()));
   const errors = [];
@@ -70,8 +80,7 @@ try {
       errors.push(m.text());
   });
   await p.goto(base);
-  await p.waitForFunction(() => !!window.nepGap);
-  await p.waitForTimeout(300);
+  await ready(p);
   await check(
     "mobile scene and keyboard timeline reverse continuously",
     async () => {
@@ -81,18 +90,35 @@ try {
       assert.equal(await p.evaluate(() => window.nepGap.scene.timeline), 1);
       await p.keyboard.press("ArrowLeft");
       assert.ok((await p.evaluate(() => window.nepGap.scene.timeline)) < 1);
-      await p.locator("#timeline").fill("650");
-      await p.locator("#timeline").dispatchEvent("input");
-      await p.waitForTimeout(60);
+      const renderAt = (value) =>
+        p.evaluate(
+          (value) =>
+            new Promise((resolve, reject) => {
+              const host = document.querySelector("#scene");
+              const onFrame = () => {
+                clearTimeout(timeout);
+                resolve();
+              };
+              const timeout = setTimeout(() => {
+                host.removeEventListener("scene-frame", onFrame);
+                reject(
+                  new Error("Timeline render did not complete within 120s"),
+                );
+              }, 120_000);
+              host.addEventListener("scene-frame", onFrame, { once: true });
+              const slider = document.querySelector("#timeline");
+              slider.value = String(value);
+              slider.dispatchEvent(new Event("input", { bubbles: true }));
+            }),
+          value,
+        );
+      await renderAt(650);
       const forward = await p.evaluate(() => {
         const d = window.nepGap.scene.diagnostics();
         return { state: d.state, pose: d.pose };
       });
-      await p.locator("#timeline").fill("900");
-      await p.locator("#timeline").dispatchEvent("input");
-      await p.locator("#timeline").fill("650");
-      await p.locator("#timeline").dispatchEvent("input");
-      await p.waitForTimeout(60);
+      await renderAt(900);
+      await renderAt(650);
       assert.deepEqual(
         await p.evaluate(() => {
           const d = window.nepGap.scene.diagnostics();
@@ -173,24 +199,17 @@ try {
     },
   );
   await check(
-    "the fixed-seed scene renders identically in fresh reduced-motion pages",
+    "the fixed-seed scene renders identically across fresh reduced-motion documents",
     async () => {
       const snapshots = [];
       for (let i = 0; i < 2; i++) {
-        const ctx = await browser.newContext({
-          viewport: { width: 390, height: 844 },
-          reducedMotion: "reduce",
-          deviceScaleFactor: 1,
-        });
-        const page = await ctx.newPage();
-        await page.goto(base);
-        await page.waitForFunction(
-          () => window.nepGap?.scene.diagnostics().frames > 4,
-        );
+        await p.evaluate(() => sessionStorage.clear());
+        // Rebuild the whole scene without leaving another WebGL page rendering.
+        await p.goto(base);
+        await ready(p);
         snapshots.push(
-          await page.locator("canvas").evaluate((el) => el.toDataURL()),
+          await p.locator("canvas").evaluate((el) => el.toDataURL()),
         );
-        await ctx.close();
       }
       assert.equal(snapshots[0], snapshots[1]);
     },
@@ -205,7 +224,7 @@ try {
   });
   await check("WebGL context loss retains the readable research", async () => {
     await p.goto(base);
-    await p.waitForFunction(() => !!window.nepGap);
+    await ready(p);
     await p.evaluate(() =>
       document
         .querySelector("canvas")

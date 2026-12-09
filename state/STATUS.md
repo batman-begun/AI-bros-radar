@@ -2,6 +2,8 @@
 
 ## Current assignment for T3code
 
+Continuation · 2026-12-09 ICT: PR #3 was merged by the owner as `227d217`. The merged-main CI run still fails in `verify:browser`; `verify:journey` is skipped. Finish the verification-only follow-up on `fix/browser-ci-readiness`, confirm both hosted browser steps, then return to the research-backed sequence in [NEXT.md](NEXT.md). Prototype-dependent implementation remains on hold until hosted CI passes. Details and failure excerpts: [CI-RUNNER.md](../verification/CI-RUNNER.md).
+
 The owner aligned on the [interactive research observatory](../intent/EXPERIENCE.md) and requested this repository handoff. Build the next reviewable prototype: selected satellites of all three planetary systems and selected nebula dust clusters become idea waypoints; the full environment supports focus-aware rotation, zoom and navigation. Demonstrate observatory → satellite → nebula cluster → satellite of another system, with readable content and explicit return controls.
 
 Preserve the accepted observatory craft/home view. World-space celestial layout, camera/focus architecture and content navigation may evolve to deliver this direction. No permanent planet-per-industry mapping is approved; research spans media/video pipelines and other fields as well as agents. Full requirements, content distinctions, gesture rules and acceptance are in EXPERIENCE.md. The two existing entries are the only implemented editorial content; cross-domain prototype examples are not verified historical findings.
@@ -20,13 +22,19 @@ Local verification: 20 source/data/geometry/material tests, all 10 existing brow
 
 The owner requested a single-variable CI check on PR #3 before merge: pin `runs-on` to `ubuntu-24.04`, retaining Node 22, Playwright 1.57.0, the lockfile and all test commands. The preceding hosted run passed all 20 source tests, then failed installing Chromium on the Ubuntu 26.04 runner; neither browser suite ran. The failure excerpt and new-run verification record are in [CI-RUNNER.md](../verification/CI-RUNNER.md). Hosted confirmation of both `verify:browser` and `verify:journey` is pending the runner-only push.
 
-A separate research agent is auditing original Radar provenance and preparing agent/media editorial material in its own checkout. It may prepare research documents and drafts; new code depending on the prototype waits for PR #3 to pass CI. No merge or release is authorized by this follow-up.
+The separate research agent completed draft agent/media findings and an inventory in commit `8d67ba1` on `t3/radar-source-research`. Original Radar Drive reports and the `NOT_LOGGED` digest remain unavailable, so these are research drafts, not verified Radar history. No corpus has been imported. Prototype-dependent implementation waits for hosted CI; production release remains a separate decision.
 
 ## Main synchronization · 2026-12-09
 
 Merged main `5a5c8aa` into the PR branch after PR #4 changed the README introduction. The resolved README retains main's description-first structure and Project status section, together with PR #3's implemented-prototype status and commands. Runtime/content/lockfile inputs are unchanged by this merge.
 
 The Ubuntu 24.04 follow-up installed Chromium successfully, then `verify:browser` failed waiting for fresh deterministic-render pages to finish their first frames (30s timeout, job `146743558097`). Six preceding browser scenarios passed; `verify:journey` did not run. This is a distinct failure from the old Ubuntu 26.04 dependency error. Browser verification is being corrected and rerun before dependent implementation or merge; see [CI-RUNNER.md](../verification/CI-RUNNER.md).
+
+## Post-merge CI follow-up · 2026-12-09 ICT
+
+PR #3 is merged as `227d217`; its README conflict resolution is already in main. The [merged-main run](https://github.com/batman-begun/AI-bros-radar/actions/runs/48226792621/job/148040392074) passed source tests and browser installation, then timed out at `locator.focus` before the third baseline scenario finished. This is in addition to the earlier fresh-page frame timeout, not proof that the old browser fix reached hosted CI.
+
+The follow-up waits for actual rendered frames before input, with a bounded 120-second software-rendering allowance in both browser harnesses. Timeline reversal waits for a frame instead of a fixed delay; journey selection also waits for the camera/reader projection before measuring waypoint visibility. Deterministic pixel coverage still rebuilds the whole scene in two fresh documents, now sequentially in one tab so another WebGL scene is not left rendering. A source test also compares independently rebuilt celestial geometry, indices, colors, transforms, texture data and diagnostics. Runtime, content, workflow runner, Node and Playwright versions are unchanged. Current verification and the next hosted run are recorded in [CI-RUNNER.md](../verification/CI-RUNNER.md).
 
 ## Previous implementation evidence · accepted first slice
 

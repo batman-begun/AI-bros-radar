@@ -1,4 +1,4 @@
-# PR #3 · pinned runner verification
+# PR #3 and post-merge browser verification
 
 Requested 2026-12-07 ICT: change only the workflow runner from `ubuntu-latest` to `ubuntu-24.04`. Keep Node 22, Playwright 1.57.0, the lockfile, test source and commands unchanged. Documentation records this controlled change; runtime/capture inputs remain unchanged.
 
@@ -17,8 +17,37 @@ All 20 source tests passed. The next command, `npx playwright install --with-dep
 2026-12-07T11:20:00.2803093Z ##[error]Process completed with exit code 1.
 ```
 
-## Runner-only follow-up
+## Pinned-runner failure
 
-The workflow diff is one line: `runs-on: ubuntu-24.04`. Node stays 22; `@playwright/test`, `playwright` and `playwright-core` remain locked to 1.57.0. Test commands are still `npm test`, `npm run verify:browser` and `npm run verify:journey`.
+Commit `d1cb542` changed only the workflow runner to `ubuntu-24.04`; Node stayed 22 and `@playwright/test`, `playwright` and `playwright-core` stayed at 1.57.0. Chromium 143 installed successfully. The [runner-only job](https://github.com/batman-begun/AI-bros-radar/actions/runs/47852207135/job/146743558097) then timed out waiting for a new reduced-motion page to exceed four recorded frames. Six preceding browser scenarios passed; `verify:journey` did not run.
 
-New hosted results are pending the push. Confirm both browser steps executed successfully using the new job's step conclusions and logs, rather than treating committed local result JSON files as proof of a hosted run. Prototype-dependent implementation remains on hold until this CI check passes. Owner visual/experience acceptance and merge remain separate.
+## Merged-main failure · 2026-12-09 ICT
+
+PR #3 was merged by the owner as `227d217`. Both its [last branch job](https://github.com/batman-begun/AI-bros-radar/actions/runs/48226047199/job/148037886002) and the [merged-main job](https://github.com/batman-begun/AI-bros-radar/actions/runs/48226792621/job/148040392074) passed source tests and Chromium installation, then failed earlier in the browser suite. The merged-main excerpt is:
+
+```text
+2026-12-09T04:13:59.2104652Z PASS all direct article URLs work without JavaScript
+2026-12-09T04:13:59.4487625Z PASS WebGL unavailable preserves home content and direct articles
+2026-12-09T04:14:37.2399654Z locator.focus: Timeout 30000ms exceeded.
+  - waiting for locator('#timeline')
+  - locator resolved to <input ... id="timeline" .../>
+  at verification/browser.mjs:78:36
+2026-12-09T04:14:37.2584812Z ##[error]Process completed with exit code 1.
+```
+
+The `verify:browser` step failed; `verify:journey` was skipped. Uploading the committed result JSON files at the end of a failed job does not prove those suites ran successfully.
+
+## Verification-only follow-up
+
+Branch: `fix/browser-ci-readiness`. Both harnesses bring the scene into view and wait for rendered frames before interaction, rather than treating `window.nepGap` plus a fixed delay as rendering readiness. Startup and actions have a bounded 120-second allowance for software rendering. The focus timeout is consistent with the first render still occupying the page; hosted confirmation is required before attributing it conclusively to shader compilation.
+
+Timeline pose comparisons now wait for a scene frame rather than 60 milliseconds. Journey selection waits for the camera/reader projection to render before measuring waypoint visibility; the first rerun exposed that the selection ID alone could become ready before the projection. Pixel determinism still compares two independently rebuilt scenes in fresh reduced-motion documents. Navigating sequentially in one tab releases the preceding document instead of leaving a separate scene rendering during each rebuild. A source test additionally compares repeated celestial geometry, indices, colors, transforms, texture data and diagnostics. No runtime, editorial content, workflow, lockfile or dependency version changes are included.
+
+Local verification passed on Node 26.14.0 / npm 11.21.3:
+
+- `npm test`: production build and all 21 source tests passed.
+- `NEPGAP_BROWSER=chrome npm run verify:browser`: all 10 scenarios passed.
+- `NEPGAP_BROWSER=chrome npm run verify:journey`: all 23 scenarios passed, including mobile/desktop waypoint visibility after the selection-wait fix.
+- Prettier checks for the changed scripts/tests and `git diff --check` passed.
+
+Both browser suites used Chrome 159.0.8154.59. The cached Playwright Chromium was incomplete (missing the macOS framework); a separate temporary installation stalled after reporting 100% downloaded and was stopped after four minutes. Local browser results therefore use installed Chrome, not the hosted Chromium 143 build. Hosted confirmation of both suites remains pending the follow-up push; Node 22, Chromium 143 and Ubuntu 24.04 are verified by that run, not by local result files. Prototype-dependent implementation waits for both hosted steps to succeed. Owner visual acceptance and production release remain separate decisions.

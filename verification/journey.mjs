@@ -21,10 +21,23 @@ async function check(name, fn) {
   console.log("PASS", name);
 }
 async function ready(p) {
-  await p.waitForFunction(() => window.nepGap?.scene.diagnostics().frames > 2);
+  p.setDefaultTimeout(120_000);
+  await p.locator("#scene").scrollIntoViewIfNeeded();
+  await p.waitForFunction(
+    () => window.nepGap?.scene.diagnostics().frames > 2,
+    null,
+    { timeout: 120_000 },
+  );
 }
 async function selected(p, id) {
   await p.waitForFunction((id) => window.nepGap.exploration.focus === id, id);
+  // Selection changes immediately; camera projection and reader framing update on render.
+  await p.evaluate(
+    () =>
+      new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      ),
+  );
 }
 const nav = (p) => p.evaluate(() => window.nepGap.scene.snapshot());
 const selection = (p) =>
@@ -38,12 +51,6 @@ async function point(p, id, journey = null) {
     { id, journey },
   );
   await selected(p, id);
-  await p.evaluate(
-    () =>
-      new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve)),
-      ),
-  );
 }
 async function position(p, id) {
   const r = await p.locator("#scene").boundingBox(),

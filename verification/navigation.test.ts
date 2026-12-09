@@ -93,6 +93,43 @@ test("all regions and nebula depth stay in world space while camera and viewport
     "nebula must remain a volume when viewed from the side",
   );
 });
+
+test("independently rebuilt celestial scenes have byte-identical seeded geometry and textures", () => {
+  function buildFingerprint() {
+    const world = new T.Scene();
+    const camera = new T.PerspectiveCamera(33, 390 / 702, 0.1, 100);
+    const cosmos = buildCosmos(world, camera);
+    const fingerprint: unknown[] = [];
+    world.updateMatrixWorld(true);
+    world.traverse((object) => {
+      if (object instanceof T.Mesh || object instanceof T.Points) {
+        const material = Array.isArray(object.material)
+          ? object.material
+          : [object.material];
+        fingerprint.push({
+          kind: object.type,
+          position: Array.from(object.geometry.attributes.position.array),
+          index: object.geometry.index
+            ? Array.from(object.geometry.index.array)
+            : null,
+          colors: object.geometry.attributes.color
+            ? Array.from(object.geometry.attributes.color.array)
+            : null,
+          world: object.matrixWorld.toArray(),
+          maps: material.map((entry) => {
+            const map = (entry as T.Material & { map?: T.Texture }).map;
+            const image = map?.image as
+              | { data?: ArrayLike<number> }
+              | undefined;
+            return image?.data ? Array.from(image.data) : null;
+          }),
+        });
+      }
+    });
+    return { diagnostics: cosmos.diagnostics(), fingerprint };
+  }
+  assert.deepEqual(buildFingerprint(), buildFingerprint());
+});
 test("journeys reuse findings, retain explicit relation endpoints and isolate demo provenance", () => {
   validateAtlas(atlas, entries, demos);
   const unique = new Set(atlas.anchors.map((a: any) => a.findingId));
