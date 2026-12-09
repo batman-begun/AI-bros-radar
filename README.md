@@ -52,4 +52,4 @@ npm run record:journey    # uninterrupted cross-region recording; requires ffmpe
 
 On a machine with Google Chrome already installed, use `NEPGAP_BROWSER=chrome npm run verify:browser` (likewise for all browser/capture/record scripts). These optional browser checks need a browser binary; the application itself does not. See [evidence and limits](verification/REPORT.md).
 
-All scene meshes, materials, surface maps, glyphs and motion come from deterministic code. The private owner reference in `workspace/` is never copied to `public/` or `dist/`; the dev server also denies access to it. [The development comparison](verification/comparison.html) uses local paths and is separate from the deployable build.
+All scene meshes, materials, surface maps, glyphs and motion come from deterministic code. The private owner reference in `workspace/` is never copied to `public/` or `dist/`; the dev server also denies access to it. [Internal comparison](verification/comparison.html) uses relative local paths and belongs only in this private development repository.
