@@ -201,10 +201,18 @@
       "source_ids": ["agent-issue"],
       "previous_source_checked_date_recorded_in_repo": "2026-12-05",
       "source_rechecked_date_ict": "2026-12-07",
-      "radar_run_id": null,
-      "radar_report_timestamp": null,
-      "radar_source_url": null,
-      "run_occurrences": null,
+      "radar_run_id": "TOPGIT_RADAR:report-20261105",
+      "radar_report_timestamp": "2026-11-05T00:28:00+07:00",
+      "radar_source_url": "https://docs.google.com/document/d/1RcpcCaqRfVMIYkiKJGpI9AHYVTaqozjSKeS3wz7YZJg/edit",
+      "run_occurrences": [
+        {
+          "run_id": "TOPGIT_RADAR:report-20261105",
+          "report_title": "TOPGIT_2026-11-05_0028_ICT",
+          "timestamp": "2026-11-05T00:28:00+07:00",
+          "kind": "selected_finding"
+        }
+      ],
+      "reconciliation_status": "verified_in_10_shared_reports_on_2026-12-09",
       "reproduced": false
     },
     {
@@ -214,10 +222,18 @@
       "source_ids": ["promptfoo-readme", "promptfoo-assertions"],
       "previous_source_checked_date_recorded_in_repo": "2026-12-05",
       "source_rechecked_date_ict": "2026-12-07",
-      "radar_run_id": null,
-      "radar_report_timestamp": null,
-      "radar_source_url": null,
-      "run_occurrences": null,
+      "radar_run_id": "TOPGIT_RADAR:report-20261103",
+      "radar_report_timestamp": "2026-11-03T03:30:00+07:00",
+      "radar_source_url": "https://docs.google.com/document/d/1cueMMGXlG3zp5WHn29hgMCUaLbucYInR_UMB-NFiwIg/edit",
+      "run_occurrences": [
+        {
+          "run_id": "TOPGIT_RADAR:report-20261103",
+          "report_title": "TOPGIT_2026-11-03_0330_ICT",
+          "timestamp": "2026-11-03T03:30:00+07:00",
+          "kind": "selected_finding"
+        }
+      ],
+      "reconciliation_status": "verified_in_10_shared_reports_on_2026-12-09",
       "reproduced": false
     },
     {
@@ -229,7 +245,8 @@
       "radar_run_id": null,
       "radar_report_timestamp": null,
       "radar_source_url": null,
-      "run_occurrences": null,
+      "run_occurrences": [],
+      "reconciliation_status": "not_found_in_10_shared_reports; membership_outside_scope_unknown",
       "reproduced": false
     },
     {
@@ -241,7 +258,8 @@
       "radar_run_id": null,
       "radar_report_timestamp": null,
       "radar_source_url": null,
-      "run_occurrences": null,
+      "run_occurrences": [],
+      "reconciliation_status": "not_found_in_10_shared_reports; membership_outside_scope_unknown",
       "reproduced": false
     }
   ],
@@ -266,5 +284,5 @@
     }
   ],
   "experiment_results": null,
-  "runtime_imported": false
+  "runtime_imported": true
 }

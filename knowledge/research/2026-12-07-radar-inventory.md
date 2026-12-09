@@ -1,5 +1,7 @@
 # Đối soát nguồn Radar · 2026-12-07 ICT
 
+> **Cập nhật 2026-12-09:** Phần dưới đây giữ nguyên kết quả khảo sát trước khi có Drive connector. Owner sau đó cung cấp thư mục gốc; đã đọc và đối soát 10 báo cáo, giữ hai run 31/10 tách biệt, và xác nhận một occurrence cho mỗi finding agent. Xem [reconciliation mới](../../workspace/research/2026-12-09/RADAR-RECONCILIATION.md) và [trạng thái batch](2026-12-07-agent-media-draft.md). Digest 04/12 vẫn `NOT_LOGGED`; hai finding media không có lịch sử Radar xác nhận.
+
 Kết quả: **chưa lấy được bản ghi Radar gốc**. Đây là inventory và khoảng trống provenance, không phải corpus đã đối soát. Batch [agent/media](2026-12-07-agent-media-draft.md) chỉ là nháp biên tập dựa trên nguồn công khai được đọc lại. Không có run nào được nhập vào sản phẩm.
 
 ## Những gì thực sự biết
@@ -44,7 +46,7 @@ Các thread đã đọc: [Build Mobile Probe Chamber](t3-thread://v2/794368bb-7d
 - [ ] Giữ `NOT_LOGGED` của digest; chỉ thay trạng thái sau khi có bằng chứng về việc ghi log. Không tự sửa lịch sử vì đã tìm được nguồn công khai.
 - [ ] Review quan hệ theo endpoints/type/reason và nguồn hỗ trợ; để finding đứng riêng nếu thiếu căn cứ. Review riêng nội dung trước mọi import/publication.
 
-Hiện `radar_run_id`, `radar_report_timestamp`, `radar_source_url` và `run_occurrences` của cả bốn finding nháp đều **chưa biết**. Trong dữ liệu working record dùng `null` cho điều chưa biết; mảng occurrence rỗng không được hiểu là bằng chứng finding chưa từng xuất hiện.
+Ở thời điểm snapshot 07/12, `radar_run_id`, `radar_report_timestamp`, `radar_source_url` và `run_occurrences` của cả bốn finding nháp đều **chưa biết**. Bản reconciliation ngày 09/12 đã xác nhận occurrence cho hai finding agent; hai finding media vẫn không có occurrence trong 10 report và có membership ngoài phạm vi đó là chưa biết. Trong working record, `null` là chưa đối soát; mảng occurrence rỗng nghĩa là không tìm thấy trong tập report đã rà soát, không chứng minh finding chưa từng xuất hiện ở nơi khác.
 
 ## Phần đã kiểm tra được
 

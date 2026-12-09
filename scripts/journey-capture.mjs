@@ -192,6 +192,11 @@ try {
     await p.locator("#next-waypoint").click();
     await settle(p);
     await p.screenshot({ path: `${out}/saturn-mobile.png` });
+    await select(p, "mars-remotion-composition", "media-docs");
+    await p.screenshot({ path: `${out}/media-remotion-mobile.png` });
+    await p.locator("#next-waypoint").click();
+    await settle(p);
+    await p.screenshot({ path: `${out}/media-ffmpeg-mobile.png` });
     await p.setViewportSize({ width: 1440, height: 1000 });
     await select(p, "home");
     await p
@@ -204,6 +209,10 @@ try {
     timings.push(await sample(p, "desktop Mars sustained orbit", true));
     await select(p, "nebula-contract", "media");
     await p.screenshot({ path: `${out}/nebula-desktop.png` });
+    await select(p, "mars-remotion-composition", "media-docs");
+    await p.screenshot({ path: `${out}/media-remotion-desktop.png` });
+    await select(p, "nebula-ffmpeg-streams", "media-docs");
+    await p.screenshot({ path: `${out}/media-ffmpeg-desktop.png` });
     await select(p, "home");
     await p.setViewportSize({ width: 1080, height: 1920 });
     await p.locator("#scene").evaluate((el) => {

@@ -47,6 +47,20 @@
       "findingId": "demo-video-assembly",
       "label": "03 · Bản dựng nháp · demo",
       "offset": [1.52, -0.54, 0.35]
+    },
+    {
+      "id": "mars-remotion-composition",
+      "region": "mars",
+      "findingId": "remotion-composition-thong-so-canh",
+      "label": "04 · Thông số cảnh",
+      "offset": [-0.72, 0.42, 0.58]
+    },
+    {
+      "id": "nebula-ffmpeg-streams",
+      "region": "nebula",
+      "findingId": "ffmpeg-concat-hop-dong-stream",
+      "label": "05 · Hợp đồng stream",
+      "offset": [0.78, 0.48, 0.52]
     }
   ],
   "relationships": [
@@ -89,6 +103,14 @@
       "type": "prototype",
       "demo": true,
       "reason": "Bước demo: dùng quy ước cảnh để thử một danh sách dựng. Chưa có pipeline hoặc video được kiểm nghiệm."
+    },
+    {
+      "id": "remotion-to-ffmpeg",
+      "from": "remotion-composition-thong-so-canh",
+      "to": "ffmpeg-concat-hop-dong-stream",
+      "type": "workflow-succession",
+      "demo": false,
+      "reason": "Tệp render có thể được kiểm tra theo yêu cầu streams và duration của concat demuxer trước khi thử ghép; tính tương thích và tích hợp chưa được kiểm nghiệm."
     }
   ],
   "journeys": [
@@ -112,6 +134,13 @@
       "scope": "Hai ghi chép đã kiểm tra nguồn, cùng ý tưởng với hành trình skill; chưa chạy benchmark.",
       "steps": ["saturn-rubric", "jupiter-skill"],
       "relationships": ["rubric-skill"]
+    },
+    {
+      "id": "media-docs",
+      "title": "Từ thông số cảnh đến kiểm tra tệp video",
+      "scope": "Nghiên cứu tài liệu mới từ Remotion và FFmpeg; chưa kiểm thử render/concat và chưa xác minh thuộc Radar run lịch sử.",
+      "steps": ["mars-remotion-composition", "nebula-ffmpeg-streams"],
+      "relationships": ["remotion-to-ffmpeg"]
     }
   ]
 }

@@ -152,6 +152,26 @@ try {
       },
     );
     await check(
+      `${label}: media documentation journey links both research articles without implying Radar history`,
+      async () => {
+        await p.locator("[data-journey=media-docs]").click();
+        await selected(p, "mars-remotion-composition");
+        assert.match(await p.locator("#idea-status").textContent(), /chưa render/);
+        assert.equal(
+          await p.locator("#idea-article").getAttribute("href"),
+          "/bai/remotion-composition-thong-so-canh/",
+        );
+        await p.locator("#next-waypoint").click();
+        await selected(p, "nebula-ffmpeg-streams");
+        assert.match(await p.locator("#idea-status").textContent(), /chưa chạy FFmpeg/);
+        assert.match(await p.locator("#idea-status").textContent(), /chưa xác minh lịch sử Radar/);
+        assert.equal(
+          await p.locator("#idea-article").getAttribute("href"),
+          "/bai/ffmpeg-concat-hop-dong-stream/",
+        );
+      },
+    );
+    await check(
       `${label}: all systems and both nebula anchors support local focus, orbit and bounded zoom`,
       async () => {
         const initial = await p.evaluate(
