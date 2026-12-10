@@ -1,0 +1,16 @@
+{
+  "sourceRevision": "cc2c278c25edaa7bc70b73b0d34a794a02d6f339",
+  "node": "v26.15.0",
+  "npm": "11.21.3",
+  "commands": [
+    "git clone --no-hardlinks --branch feature/full-radar-sites <local-repo> <fresh-directory>",
+    "npm ci",
+    "npm run build --offline",
+    "npm run verify:sites",
+    "git diff --exit-code"
+  ],
+  "generatedSourceUnchanged": true,
+  "distByteIdentical": true,
+  "distFileCount": 30,
+  "distManifestSha256": "bcd8438c8dee183680c151ce7a9d07ce0e108bbee92fa414f5ad525f646ff34c"
+}

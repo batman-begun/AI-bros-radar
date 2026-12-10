@@ -33,8 +33,12 @@ Official Sites documentation was read directly on 2026-12-10. [harness/SITES.md]
 - `npm run verify:sites`: all three strict static-host/project-contract checks pass.
 - `NEPGAP_BROWSER=chrome npm run verify:browser`: all 10 baseline scenarios pass.
 - `NEPGAP_BROWSER=chrome npm run verify:journey`: all 25 journey scenarios pass.
-- Clean-clone/offline artifact identity is recorded in the final handoff before PR delivery.
+- Fresh clone of `cc2c278c25edaa7bc70b73b0d34a794a02d6f339`: `npm ci`, `npm run build --offline`, `npm run verify:sites` and `git diff --exit-code` pass. All 30 artifact files match the verified local build byte for byte. [Clean-build record](captures/archive-clean-build.json) carries the revision, tool versions and artifact digest.
 
 The workflow now also runs `verify:sites`; `verify:discovery` covers the complete archive. Hosted checks are separate from local results. The accepted observatory geometry/material/camera/gesture source is unchanged. Source-generated startup/rendering remains expensive and the existing ~651 kB scene-chunk warning remains; this archive slice adds no new 3D performance claim. Physical phones, Safari and assistive technology remain unverified.
 
 No hosted project, Sites saved version or production deployment was created here. Canonical/share metadata and feeds should use the real origin assigned by Sites after the owner imports the project; no domain is invented.
+
+## Final source identity
+
+Runtime/content/build inputs in source commit `cc2c278c25edaa7bc70b73b0d34a794a02d6f339` match the captures' combined SHA-256 `420badd1644b2c7120793b6eed3486ded102552c08d4a5dc39643b6a4ecec773`. The capture JSON lists every hashed path; its baseRevision is pre-implementation main. Later evidence-only commits do not change those inputs. The first clean-clone attempt exposed an omitted Vite config commit (only two report routes were built); the config was committed and the fresh-clone verification above rerun successfully before PR delivery.
