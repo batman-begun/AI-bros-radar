@@ -15,7 +15,7 @@ export const findings = [
     sources: e.sources,
     url: `/bai/${e.slug}/`,
     demo: false,
-    history: `Kiểm tra nguồn ${e.checked}. Chưa nhập Radar gốc hoặc cập nhật tiếp theo.`,
+    history: e.updates.map((u) => `${u.date}: ${u.note}`).join(" "),
   })),
   ...demos.map((e) => ({
     ...e,

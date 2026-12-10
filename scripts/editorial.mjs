@@ -1,3 +1,16 @@
+import { collectRuns } from "./discovery.mjs";
+const validDate = (date) =>
+  typeof date === "string" &&
+  /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+  Number.isFinite(Date.parse(date)) &&
+  new Date(date).toISOString().slice(0, 10) === date;
+const https = (url) => {
+  try {
+    return new URL(url).protocol === "https:";
+  } catch {
+    return false;
+  }
+};
 export function validate(data) {
   const slugs = new Set(data.map((e) => e.slug));
   if (slugs.size !== data.length) throw Error("Duplicate slug");
@@ -6,7 +19,7 @@ export function validate(data) {
       !/^[a-z0-9-]+$/.test(e.slug) ||
       !e.title ||
       !e.claim ||
-      !/^\d{4}-\d{2}-\d{2}$/.test(e.checked) ||
+      !validDate(e.checked) ||
       !e.status ||
       !e.sources.length
     )
@@ -16,7 +29,24 @@ export function validate(data) {
     for (const r of e.relations)
       if (!slugs.has(r.slug) || !r.reason)
         throw Error("Missing relation target");
+    for (const run of e.radarRuns ?? [])
+      if (
+        !/^[a-zA-Z0-9:_-]+$/.test(run.id) ||
+        !validDate(run.date) ||
+        !run.title ||
+        !https(run.url)
+      )
+        throw Error("Invalid Radar run");
+    if (!e.updates?.length) throw Error("Missing update history");
+    for (const [i, update] of e.updates.entries())
+      if (
+        !validDate(update.date) ||
+        !update.note ||
+        (i > 0 && update.date < e.updates[i - 1].date)
+      )
+        throw Error("Invalid update history");
   }
+  collectRuns(data);
 }
 
 export function validateAtlas(atlas, entries, demos) {

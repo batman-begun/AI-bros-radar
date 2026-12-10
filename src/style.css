@@ -18,7 +18,8 @@ a {
   text-underline-offset: 4px;
 }
 button,
-input {
+input,
+select {
   font: inherit;
 }
 button,
@@ -34,7 +35,8 @@ button {
 }
 a:focus-visible,
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible {
   outline: 3px solid #9b3e22;
   outline-offset: 5px;
 }
@@ -862,5 +864,218 @@ footer .wordmark {
   #waypoint-index {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+}
+
+.site-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 14px;
+}
+.site-links a {
+  text-decoration: none;
+}
+.discovery {
+  padding-top: 48px;
+}
+.discovery-intro h1,
+.run-intro h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 500;
+  letter-spacing: -1.4px;
+  line-height: 1.15;
+  margin: 18px 0 22px;
+  overflow-wrap: anywhere;
+}
+.discovery-intro > p,
+.run-intro > p,
+.dated-runs > p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.discovery .back {
+  display: inline-block;
+  margin-bottom: 25px;
+}
+.discovery-intro {
+  margin-bottom: 30px;
+}
+#research-search {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 22px;
+  background: #e8eae0;
+}
+#research-search label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+#research-search input,
+#research-search select {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #829386;
+  border-radius: 3px;
+  background: #fcfaf2;
+  color: var(--ink);
+  padding: 10px;
+  font-size: 14px;
+}
+#research-search > div {
+  min-width: 0;
+}
+#research-search button {
+  min-height: 44px;
+  border: 1px solid #829386;
+  border-radius: 3px;
+  background: #284e62;
+  color: #fff5df;
+}
+#research-search #search-reset {
+  background: transparent;
+  color: var(--ink);
+}
+#search-help {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.catalog-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 26px;
+}
+.catalog-heading h2,
+.dated-runs h2 {
+  font-weight: 500;
+  font-size: 27px;
+  letter-spacing: -0.6px;
+}
+#search-count {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.finding-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.finding-card {
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.finding-card > .eyebrow {
+  margin: 0;
+}
+.finding-card h2 {
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 12px 0;
+}
+.finding-card h2 a {
+  text-decoration: none;
+}
+.finding-card h2 a:hover {
+  text-decoration: underline;
+}
+.finding-card > p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.finding-card .evidence {
+  display: inline-block;
+  margin: 4px 0;
+  font-size: 12px;
+}
+.finding-card .run-membership {
+  font-size: 12px;
+}
+.finding-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.dated-runs {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 25px;
+}
+.dated-runs ol {
+  list-style: none;
+  padding: 0;
+}
+.dated-runs li {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.dated-runs li p {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+.run-intro {
+  margin-bottom: 40px;
+}
+.run-id {
+  font-family: monospace;
+  overflow-wrap: anywhere;
+}
+.update-history {
+  scroll-margin-top: 24px;
+}
+.update-history ol {
+  padding-left: 20px;
+}
+.update-history li {
+  padding: 10px 0;
+}
+.update-history time {
+  font-size: 12px;
+  color: #455c51;
+}
+.entry .update-history li p {
+  margin: 6px 0 0;
+}
+@media (max-width: 600px) {
+  .site-links {
+    gap: 15px;
+    font-size: 12px;
+  }
+  .site-links .read-link {
+    font-size: 12px;
+  }
+  .site-links .read-link span {
+    display: none;
+  }
+  .discovery {
+    padding-top: 25px;
+  }
+  #research-search {
+    padding: 17px;
+    gap: 14px;
+    grid-template-columns: 1fr;
+  }
+  .catalog-heading {
+    display: block;
+  }
+  .catalog-heading h2 {
+    margin-bottom: 10px;
+  }
+  .finding-card h2 {
+    font-size: 23px;
   }
 }

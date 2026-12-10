@@ -17,7 +17,9 @@
     "pretest": "npm run build",
     "verify:journey": "node verification/journey.mjs",
     "capture:journey": "node scripts/journey-capture.mjs",
-    "record:journey": "node scripts/journey-capture.mjs --record"
+    "record:journey": "node scripts/journey-capture.mjs --record",
+    "verify:discovery": "node verification/discovery.mjs",
+    "capture:discovery": "node verification/discovery.mjs --capture"
   },
   "dependencies": {
     "three": "0.181.2"
