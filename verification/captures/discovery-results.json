@@ -1,0 +1,40 @@
+{
+  "browser": "159.0.8154.59",
+  "node": "v26.15.0",
+  "platform": "darwin/arm64",
+  "baseRevision": "9aac7eba4b9e4d100b45da23352f2f4b3295c15c",
+  "sourceSha256": "710461ab81b4f3c50a7f97e9526c8894e71b6d4124116d016416968effe70a99",
+  "sources": [
+    "content/entries.json",
+    "content/exploration.json",
+    "scripts/pages.mjs",
+    "scripts/editorial.mjs",
+    "scripts/discovery.mjs",
+    "src/style.css",
+    "src/research.ts",
+    "src/discovery.ts",
+    "src/discovery-model.ts",
+    "vite.config.ts"
+  ],
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      1440,
+      1000
+    ]
+  ],
+  "errors": [],
+  "results": [
+    "no JavaScript: complete discovery, run pages and dated article history remain readable",
+    "mobile: labelled keyboard search, unaccented query, share URL and empty/reset states",
+    "mobile: filters distinguish verified runs and unknown research; native Back/Forward restores both",
+    "mobile: run deep link, article history and narrow layout",
+    "desktop: labelled keyboard search, unaccented query, share URL and empty/reset states",
+    "desktop: filters distinguish verified runs and unknown research; native Back/Forward restores both",
+    "desktop: run deep link, article history and narrow layout",
+    "discovery requests no scene, remote assets or backend; no browser exceptions"
+  ]
+}

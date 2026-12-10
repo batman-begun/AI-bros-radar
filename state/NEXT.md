@@ -1,10 +1,10 @@
-# Next implementation sequence · 2026-12-07 ICT
+# Next implementation sequence · 2026-12-10 ICT
 
 The owner aligned on the full [interactive research observatory](../intent/EXPERIENCE.md) and requested this handoff for T3code. This supersedes the earlier CI-first recommendation. The accepted observatory remains the home-view craft baseline; celestial layout, camera and navigation are now allowed to evolve.
 
 ## 1. Interactive spatial prototype
 
-Implemented on the review branch; owner visual/experience acceptance is pending. See [STATUS.md](STATUS.md) and [prototype evidence](../verification/INTERACTIVE.md). Source, captures and verification handoff are complete for review. Await owner review before starting the research-backed batch below.
+Merged in PR #3; owner visual/experience acceptance is pending. See [STATUS.md](STATUS.md) and [prototype evidence](../verification/INTERACTIVE.md). Source, captures and verification handoff are complete for review. The reconciled agent/media slice below is also merged in PR #7. Merge status does not establish owner visual/editorial acceptance.
 
 - Put explorable celestial regions in world space; keep three planetary systems, galaxy, nebula and daylight composition. Nebula needs approachable spatial depth; procedural particles/layers are acceptable.
 - Make selected satellites in all three systems and selected nebula dust clusters labelled/selectable idea anchors. Do not assign permanent industry categories to planets or make every decorative speck interactive.
@@ -25,7 +25,13 @@ Done: one occurrence for each of the two agent findings is recorded; both Remoti
 
 ## 3. Archive, discovery and distribution
 
-Add dated run navigation and finding update history, accessible list/search, then canonical/share metadata, sitemap and RSS from the same content source. Retain native browser history and selected journey/finding/camera when returning from reading. Evolve existing glyph modes only where they support this experience.
+Implemented on `feature/research-discovery`: accessible `/tra-cuu/` list/search with accent-insensitive Vietnamese, shareable query/run filters and native Back/Forward; two dated run pages derived from the existing verified finding occurrences; article update histories and matching 3D sheet history. No-JS readers retain all findings, run links and dated updates. No additional report or demo was promoted. Evidence: [DISCOVERY.md](../verification/DISCOVERY.md).
+
+Remaining, in the approved sequence:
+
+1. Expand the run archive through reviewed, idempotent intake. Start with [the ten-report reconciliation](../workspace/research/2026-12-09/RADAR-RECONCILIATION.md); verify each finding occurrence and source-sharing status before adding it. Preserve both 31 October timestamps and stable IDs. Do not infer missing findings or import the NOT_LOGGED digest.
+2. Add canonical/share metadata, sitemap and RSS from the same editorial source once the public site origin is chosen. Keep dated runs separate from source-check/update dates; do not publish fake absolute URLs.
+3. Continue owner experience/editorial review and physical mobile/Safari/accessibility checks; use the documented desktop-emulation gaps as the test starting point. Preserve native history and selected journey/finding/camera when returning from reading. Evolve glyph modes only if they support this experience.
 
 ## Publication
 

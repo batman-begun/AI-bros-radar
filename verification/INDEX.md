@@ -20,3 +20,7 @@ The current art benchmark is the owner-approved observatory reference (2026-12-0
 7. Current quality gate: compare with `workspace/reference/celestial-observatory.png` at matched 1080×1920 framing and inspect receiver/terrain close-ups. Sculptural detail, colour, surface detail and perceived physical roughness must be equivalent to the sample, not merely share its subject. Examine real edges/cavities, ceramic pores/crazing, copper reflectance/corrosion, crystalline facets, mineral relief and botanical volume. The owner decides equivalence; source/browser test passes cannot mark this gate accepted.
 
 8. Receiver correction (accepted by the owner on 2026-12-06): inspect actual normal wall thickness, the cupped profile, rough exposed core versus smoother inner glaze, and both frontal/oblique views in receiver-review.html. Preserve the accepted geometry outside the receiver and the crystal/coil world pose. All three moving sectors must remain closed during fold/reversal.
+
+## Discovery slice · 2026-12-10
+
+Searchable real-finding list, verified-run navigation and dated article history: [DISCOVERY.md](DISCOVERY.md), [desktop/mobile review gallery](discovery-review.html), [browser/source identity](captures/discovery-results.json). The list, run links and article history remain HTML without JavaScript; enhanced search filters use share URLs and native browser history. The current run pages represent only the two verified finding occurrences, not all ten reconciled reports. Owner UI/content acceptance and real-device checks remain open.

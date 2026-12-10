@@ -69,3 +69,11 @@ The current quality floor is the attached portrait sample in workspace/INDEX.md.
 `content/entries.json` remains the two real editorial findings. `content/demo-findings.json` is a separate, explicitly labelled prototype corpus. `content/exploration.json` maps stable finding IDs to anchors and curates journeys with explicit relationship endpoints/reasons; no planet is an industry taxonomy. `scripts/editorial.mjs` rejects missing/duplicate identities, unsupported research links and unmarked demo bridges before generating HTML. Vite inputs and counts derive from content, including static `/thu-nghiem/` demo pages. Run dates have not been inferred from source-check dates; archive import is a later slice.
 
 `npm run verify:journey`, `capture:journey` and `record:journey` add navigation checks/evidence without replacing first-slice geometry/material checks or its captures. Both browser suites target built `dist`. GitHub Actions performs a clean dependency install, build/tests and both Chromium suites. See verification/INTERACTIVE.md for actual results and device gaps.
+
+## Research discovery · 2026-12-10
+
+`/tra-cuu/` is a standalone static research list with optional `src/discovery.ts` search/filter enhancement. It has no scene import. Query/run filters are URL state; submitted changes and native Back/Forward restore the visible list. Without JavaScript all findings remain readable. `src/discovery-model.ts` normalizes Vietnamese search text.
+
+`scripts/discovery.mjs` derives run records/paths and article update-history HTML from `content/entries.json`. Both page generation and Vite use those run identities. `scripts/editorial.mjs` checks dates, update ordering, run metadata consistency, repeated occurrences and route collisions before emitting pages. A finding can belong to several runs without duplicate articles; dates do not define run identity. The current two run pages use only occurrence metadata already reviewed in PR #7, not a full archive import.
+
+Run `npm run verify:discovery` against built dist, or `npm run capture:discovery` to run those checks and write desktop/mobile PNGs. Add `NEPGAP_BROWSER=chrome` for an installed Chrome channel. See verification/DISCOVERY.md and verification/discovery-review.html. GitHub Actions includes this suite alongside existing browser and journey checks.

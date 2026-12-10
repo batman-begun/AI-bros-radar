@@ -1,10 +1,18 @@
-# Live handoff · interactive research journey · 2026-12-07 ICT
+# Live handoff · research discovery · 2026-12-10 ICT
 
 ## Current assignment for T3code
 
-Continuation · 2026-12-09 ICT: PR #3 (`227d217`), PR #5 (`fb486cd`) and PR #6 (`e437942`) are merged. PR #6 and merged-main Actions run 19 both pass, including `verify:journey`. Details and CI evidence: [CI-RUNNER.md](../verification/CI-RUNNER.md).
+Latest remote progress: PR #7 is merged into main as `9aac7eb`; its hosted `verify` check passed. PRs #3, #5 and #6 are also merged. The ten-report reconciliation, four real article routes and source-backed agent/media routes are now on main. Owner visual/experience/editorial acceptance and publication remain separate from merge status.
 
-Current branch `docs/radar-agent-media-review` carries the research draft and reconciles the owner-provided Drive folder. Ten reports are indexed in the [source reconciliation](../workspace/research/2026-12-09/RADAR-RECONCILIATION.md), preserving both 31 October runs. The two agent findings each have one verified historical occurrence; later references are not counted as new runs. Remotion Composition and FFmpeg concat remain new documentation research, with Radar membership unknown. Digest 04/12 remains `NOT_LOGGED`. Two media articles and an explained media route are included; the full dated archive is not imported. The LUMOS maps cover only the first seven reports. No demo fixture was promoted.
+Current branch: `feature/research-discovery`, based on `origin/main` at `9aac7eb`. This continuation implements the archive/discovery slice from [NEXT.md](NEXT.md): `/tra-cuu/` lists all real findings, searches Vietnamese with or without accents, filters verified Radar occurrences versus unknown membership, and shares filters in the URL with native Back/Forward. Two generated `/radar/` pages link the existing verified occurrences to articles and original reports. Four articles and the 3D reading sheet now expose dated editorial/source-check history.
+
+Scope: the two run records are derived from metadata already in `content/entries.json`; the other eight reconciled reports are not imported. Run identity remains independent of date, with checks for same-day runs, shared findings, conflicting metadata and route collisions. Remotion/FFmpeg membership remains unknown; demos stay outside the research list; digest 04/12 remains `NOT_LOGGED`. Update notes describe source checks and editorial reconciliation, not new experiments or fresh source verification.
+
+Verification: `npm test` passes 25 tests; discovery capture/check command passes 8 scenarios at 390×844 and 1440×1000; baseline browser suite passes 10 scenarios. All 25 journey regression scenarios also pass. A fresh clone of source commit `153d949` passes `npm ci` and offline build; its 22 dist files match the locally verified artifact byte for byte. Source, screenshots, clean-build evidence and handoff are ready for owner review. Hosted checks on this branch are separate from these local results; no deployment occurred. [Discovery evidence](../verification/DISCOVERY.md) and [review gallery](../verification/discovery-review.html) carry source identity, results and device gaps. The CI workflow now also runs `verify:discovery`.
+
+Next: complete the remaining archive/distribution work in [NEXT.md](NEXT.md), beginning with reviewed run/finding intake for the remaining reports. Canonical/share metadata, sitemap and RSS need the chosen public origin. Owner experience/content review, physical-device checks and release are still open.
+
+## Prior prototype and research handoff · 2026-12-07–09
 
 The owner aligned on the [interactive research observatory](../intent/EXPERIENCE.md) and requested this repository handoff. The reviewable prototype is implemented: selected satellites of all three planetary systems and selected nebula dust clusters are idea waypoints; the environment supports focus-aware rotation, zoom and navigation. Demonstrate observatory → satellite → nebula cluster → satellite of another system, with readable content and explicit return controls.
 

@@ -4,7 +4,7 @@ A Vietnamese AI research atlas explored through a miniature observatory. Open a 
 
 ## Project status
 
-**Current implementation brief · 2026-12-07 ICT:** [Interactive research observatory](intent/EXPERIENCE.md). The owner aligned on satellite/nebula idea waypoints, cross-system visual journeys and full focus-aware rotation/zoom/navigation. Start there, then [current assignment](state/STATUS.md) and [delivery sequence](state/NEXT.md). The spatial prototype is implemented on the review branch; new visual/experience acceptance is pending. See [prototype evidence](verification/INTERACTIVE.md).
+**Current implementation brief · 2026-12-07 ICT:** [Interactive research observatory](intent/EXPERIENCE.md). The owner aligned on satellite/nebula idea waypoints, cross-system visual journeys and full focus-aware rotation/zoom/navigation. Start there, then [current assignment](state/STATUS.md) and [delivery sequence](state/NEXT.md). The spatial prototype and reconciled agent/media research are merged through PR #7 (`9aac7eb`); new visual/experience/editorial acceptance is pending. The current `feature/research-discovery` slice adds search, verified-run navigation and dated article history. See [prototype evidence](verification/INTERACTIVE.md).
 
 The current scene follows the owner-approved fantasy observatory reference: fractured ceramic, amethyst and aged copper above layered earth, moss and quiet ceramic witnesses, beneath procedural planets and a luminous sky. All visual assets are generated from deterministic source code.
 
@@ -33,6 +33,10 @@ Stable HTML routes (readable with JavaScript disabled):
 
 - `/bai/skill-co-thuc-su-giup-agent/`
 - `/bai/cham-hai-luot-chay/`
+- `/bai/remotion-composition-thong-so-canh/`
+- `/bai/ffmpeg-concat-hop-dong-stream/`
+- `/tra-cuu/` — complete research list; JavaScript adds accent-insensitive search and shareable filters
+- `/radar/topgit-radar-report-20261105/` and `/radar/topgit-radar-report-20261103/` — the two currently verified finding occurrences
 
 Choose a suggested question, select a planetary system or use the named idea list. Satellites and nebula waypoints open a reading sheet with an explained next step, evidence and a static article. `?point=nebula-contract&journey=media` shares a selected destination; native Back from an article restores its camera and journey. Four prototype findings have explicit DEMO labels and separate `/thu-nghiem/` routes; they are not Radar research.
 
@@ -48,6 +52,8 @@ npm run record            # existing physical gesture video; requires ffmpeg on 
 npm run verify:journey    # spatial navigation, touch, reading and history
 npm run capture:journey   # current prototype screenshots + sustained timing
 npm run record:journey    # uninterrupted cross-region recording; requires ffmpeg
+npm run verify:discovery  # search, run routes, update history, native Back and no-JS
+npm run capture:discovery # same discovery checks plus mobile/desktop screenshots
 ```
 
 On a machine with Google Chrome already installed, use `NEPGAP_BROWSER=chrome npm run verify:browser` (likewise for all browser/capture/record scripts). These optional browser checks need a browser binary; the application itself does not. See [evidence and limits](verification/REPORT.md).

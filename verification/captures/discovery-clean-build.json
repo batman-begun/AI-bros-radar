@@ -1,0 +1,15 @@
+{
+  "sourceRevision": "153d94970f837761fbac789ca1bb4672e3aa36ad",
+  "node": "v26.15.0",
+  "npm": "11.21.3",
+  "commands": [
+    "git clone --no-hardlinks --branch feature/research-discovery <local-repository> <fresh-directory>",
+    "npm ci",
+    "npm run build --offline",
+    "git diff --exit-code"
+  ],
+  "generatedSourceUnchanged": true,
+  "distByteIdentical": true,
+  "distFileCount": 22,
+  "distManifestSha256": "830e1a20ea7d7f84cce6379379571f912dd2b2d4a349de270b35be2daad497bf"
+}
