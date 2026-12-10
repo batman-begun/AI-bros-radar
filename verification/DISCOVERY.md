@@ -31,7 +31,9 @@ Environment: macOS arm64, Node 26.15.0, installed Chrome 159.0.8154.59. Browser 
 
 Discovery browser coverage includes JavaScript disabled, keyboard form submission, Vietnamese normalization, query sharing/reload, empty/reset states, run versus unknown membership, native Back/Forward and article return, invalid run parameters, static run/article history links, overflow and no remote/scene requests or browser exceptions. The GitHub workflow now also runs `verify:discovery` and uploads its result JSON with the existing browser evidence.
 
-Clean-clone/offline build verification and exact source commit are recorded in the final handoff below before PR delivery.
+Clean clone verified from source commit `153d94970f837761fbac789ca1bb4672e3aa36ad`: `npm ci` installed 33 packages (audit: zero vulnerabilities), `npm run build --offline` passed, and `git diff --exit-code` confirmed generated tracked source stayed unchanged. All 22 files in dist are byte-identical to the locally verified build. [Clean-build evidence](captures/discovery-clean-build.json) records Node/npm and the artifact manifest digest.
+
+The runtime/content/build inputs used by these captures are in source commit `153d94970f837761fbac789ca1bb4672e3aa36ad`. Their combined SHA-256 is `710461ab81b4f3c50a7f97e9526c8894e71b6d4124116d016416968effe70a99`; the capture metadata lists the hashed paths. Its `baseRevision` is the pre-implementation main revision from which the captures were made. Subsequent evidence/handoff commits do not alter those inputs. Local verification is complete; hosted results are tracked separately on the review PR.
 
 ## Remaining acceptance and next
 
