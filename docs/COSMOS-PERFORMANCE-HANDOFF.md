@@ -2,6 +2,10 @@
 
 The owner approved the current Cosmos 3D composition, floating panels, responsive layout, gestures and navigation. Preserve that interaction and visual baseline. Cosmos is a standalone UI/UX showcase; TopGit & AAIF Radar runs as a separate editorial site.
 
+## Current baseline
+
+The deployed [owner-only Cosmos Site](https://cosmos.batmanbegun.chatgpt.site) contains the full standalone version at Sites source revision `fdda5894df24b8c369a214c4b26d5963cf5ab5fa`. Open that existing Site in the owner's Sites workspace and use its source checkout for profiling. The GitHub handoff branch contains this brief. If needed, export the Sites source through the owner workspace for T3Code instead of benchmarking the older Radar-coupled GitHub tree. The current build reports a scene chunk of about 651 kB minified (176 kB gzip); treat size as a lead and establish its impact through traces.
+
 ## Reproduce and attribute
 
 - Owner observation: approximately five seconds before the first visible 3D frame and noticeable lag during zoom. This is a report, not a controlled measurement.
