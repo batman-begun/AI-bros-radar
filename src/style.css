@@ -1079,3 +1079,49 @@ footer .wordmark {
     font-size: 23px;
   }
 }
+
+.report-card h3 {
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 10px 0;
+}
+.report-card > a {
+  font-size: 13px;
+}
+.report-card .eyebrow {
+  margin: 0;
+  font-size: 11px;
+}
+.report-card[hidden] {
+  display: none;
+}
+.report-source {
+  margin: 45px 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 25px;
+}
+.report-source h2 {
+  font-size: 28px;
+  font-weight: 500;
+}
+.report-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.85;
+  margin-top: 25px;
+}
+.report-source .evidence,
+.uncurated {
+  font-size: 13px;
+  line-height: 1.8;
+}
+#search-count {
+  white-space: normal;
+}
+#findings-empty {
+  font-size: 14px;
+  line-height: 1.8;
+}

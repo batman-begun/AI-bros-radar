@@ -1,0 +1,2 @@
+# Preserve exact Google Docs export bytes, including CRLF, for checksum validation.
+content/reports/*.txt -text whitespace=cr-at-eol

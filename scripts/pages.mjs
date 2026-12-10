@@ -8,6 +8,7 @@ import {
 } from "./discovery.mjs";
 import fs from "node:fs";
 import path from "node:path";
+import { loadReports } from "./reports.mjs";
 export const entries = JSON.parse(
   fs.readFileSync(new URL("../content/entries.json", import.meta.url), "utf8"),
 );
@@ -15,7 +16,8 @@ validate(entries);
 const demos = JSON.parse(fs.readFileSync("content/demo-findings.json", "utf8"));
 const atlas = JSON.parse(fs.readFileSync("content/exploration.json", "utf8"));
 validateAtlas(atlas, entries, demos);
-const runs = collectRuns(entries);
+const archive = loadReports();
+const runs = collectRuns(entries, archive.reports);
 const esc = (s) =>
   s.replace(
     /[&<>"']/g,
@@ -63,7 +65,7 @@ const textRoutes = `<section class="text-routes"><h2>Điểm đến & đường 
   )
   .join(
     "",
-  )}<section id="runs"><h3>Radar theo ngày</h3><p>Đã đối soát 10 báo cáo gốc từ 31.10 đến 20.11.2026; hai ghi chép agent bên dưới có mỗi một finding lịch sử được xác nhận. Hai ghi chép media là nghiên cứu tài liệu mới, chưa xác minh thuộc Radar run. Mở <a href="/tra-cuu/#dated-runs">các lượt Radar đã liên kết</a> hoặc <a href="/tra-cuu/">tìm trong ghi chép</a>. Toàn bộ nhật ký ngày chưa được nhập; digest 04.12 vẫn là NOT_LOGGED. Nội dung DEMO được giữ riêng.</p></section></section>`;
+  )}<section id="runs"><h3>Radar theo ngày</h3><p>Đã nhập toàn văn ${runs.length} báo cáo gốc từ 31.10 đến 20.11.2026; hai ghi chép agent bên dưới có mỗi một finding lịch sử được xác nhận. Hai ghi chép media là nghiên cứu tài liệu mới, chưa xác minh thuộc Radar run. Mở <a href="/tra-cuu/#dated-runs">toàn bộ báo cáo Radar</a> hoặc <a href="/tra-cuu/">tìm trong ghi chép</a>. Bản báo cáo đọc được ngay trong trang, kể cả khi tắt JavaScript. Digest 04.12 vẫn là NOT_LOGGED. Nội dung DEMO được giữ riêng.</p></section></section>`;
 const chamber = `<section class="instrument" aria-labelledby="instrument-title"><div class="scene-heading"><span>01 — Đài quan sát</span><span>Hành trình tương tác · Prototype</span></div>${discovery}<div class="sky-view">${controls}<div id="scene" role="group" aria-label="Vũ trụ nghiên cứu. Kéo để xoay quanh điểm đang xem; chụm hoặc dùng cộng trừ để zoom. Các điểm cũng có trong danh sách đọc."><p class="scene-fallback">Khám phá các ý tưởng qua danh sách và ghi chép bên dưới, kể cả khi cảnh 3D chưa mở được.</p><div class="scene-caption"><h1 id="instrument-title">Lần theo một ý tưởng.</h1><p>Chọn một hệ hành tinh. Theo dấu một câu hỏi.</p></div><span class="scene-hint">Kéo nền để xoay · Chụm để xem gần · Kéo vệt hạt để tua</span><button class="reset" type="button" aria-label="Đặt lại góc nhìn">↺</button>${labels}</div>${reader}</div><div class="scrubber"><div class="scrub-label"><label for="timeline">Hạt đi qua, góc nhìn mở ra.</label><output for="timeline" id="time-label">34%</output></div><input id="timeline" type="range" min="0" max="1000" value="340" aria-label="Tiến trình hạt và nếp gấp"><div class="scrub-ends"><span>← Lần ngược</span><button type="button" id="replay">Chạy một lượt ↗</button><span>Mở nếp gấp →</span></div></div><div class="portal" role="group" aria-label="Hình trong cửa kính"><span>Trong cửa kính</span><button data-shape="woman" aria-pressed="true">WOMAN</button><button data-shape="ocean" aria-pressed="false">OCEAN</button><button data-shape="brain" aria-pressed="false">BRAIN</button></div><p id="portal-note">WOMAN — Một hình người đang thở giữa các chữ số.</p><p class="status" role="status" aria-live="polite"></p></section>`;
 function shell({ title, description, body, script = "" }) {
   return `<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#cbd7d1"><title>${title ? esc(title) + " — " : ""}Nếp Gấp</title><link rel="stylesheet" href="/src/style.css"></head><body><a class="skip" href="#reading">Đến phần đọc</a><header><a class="wordmark" href="/" aria-label="Nếp Gấp — trang chủ"><span class="mark" aria-hidden="true">⌁</span> nếp gấp</a><nav class="site-links" aria-label="Đọc nghiên cứu"><a href="/tra-cuu/">Tra cứu</a><a class="read-link" href="/#reading">${entries.length} ghi chép <span>↘</span></a></nav></header><main>${body}</main><footer><a class="wordmark" href="/">nếp gấp</a><p>Nghiên cứu mở. Kết luận có điều kiện.</p><span>Bản thử nghiệm 01 · 2026</span></footer>${script}</body></html>`;
@@ -97,7 +99,8 @@ for (const run of runs) {
     path.join(dir, "index.html"),
     shell({
       title: run.title,
-      description: "Các ghi chép nghiên cứu đã đối soát với lượt Radar này.",
+      description:
+        "Toàn văn báo cáo Radar, nguồn và các ghi chép biên tập liên quan.",
       body: `<div id="reading" class="reading discovery">${runHTML(run, atlas)}</div>`,
     }),
   );

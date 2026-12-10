@@ -2,6 +2,20 @@
 
 ## Current assignment for T3code
 
+Latest remote progress: PR #8 is merged into main as `45323cc`. This continuation is on `feature/full-radar-sites`, based on that merged revision. The owner explicitly requested all research reports in the supplied Drive folder and chose **ChatGPT Sites** for deployment.
+
+Delivered in this slice: all ten complete Radar reports are versioned in `content/reports/` with source ID, original timestamp, export-byte checksum and retrieval time in `content/radar-reports.json`. A live recursive public-Drive inventory scanned four folders and 61 items: ten daily/weekly research reports; remaining items are supporting indexes/state/UAT, not new Radar discoveries. The two 31 October runs remain separate, the seven known G1 aliases are retained, and the three later reports use exact Drive identities. Existing article and run URLs stay stable. Full report text is readable without JavaScript/WebGL and searchable alongside the four curated findings at `/tra-cuu/`.
+
+Source completeness is at report level. This does not claim every historical finding has been rewritten into an article or independently reproduced. Media documentation retains unknown Radar membership; demo fixtures remain separate. No 4 December digest was found, so `NOT_LOGGED` is preserved. `npm run sync:radar` is a separate source-maintenance command; offline build never fetches Drive. Repeating the live sync with unchanged sources produces byte-identical manifests, inventory and exports.
+
+Sites preparation: `.openai/hosting.json` has no fake project ID, database/object-storage bindings or secrets. `npm ci` → `npm run build` produces the full static `dist/` tree. `npm run verify:sites` checks all routes, internal links, JS/CSS bytes and content types on a static host with no SPA fallback. [Sites handoff](../harness/SITES.md) provides the project contract and an import/save-version prompt based on official Sites documentation. Sites provisioning, saved-version acceptance and production deployment are performed in the owner's ChatGPT account; none has been claimed here.
+
+Local verification: build and all 29 source/data/geometry/material/navigation tests pass; all 10 archive/discovery, 10 baseline and 25 journey browser scenarios pass at 390×844 and 1440×1000. All three strict static-host checks pass (20 routes, 30 artifact files). Final clean-clone evidence is being completed before the review PR. See [archive/Sites evidence](../verification/ARCHIVE.md), [review gallery](../verification/archive-review.html) and [live inventory](../workspace/research/2026-12-10/drive-inventory.json).
+
+Next: owner imports this branch/project in Sites, checks compatibility, saves a version and reviews that version before deploying. After Sites assigns the real origin, complete canonical/share metadata and feeds against that origin. Optional further editorial work can extract additional evidence-backed findings from the imported reports; the requested report import itself is complete. Real phones, Safari and assistive technology remain unverified.
+
+## Previous discovery handoff · 2026-12-10
+
 Latest remote progress: PR #7 is merged into main as `9aac7eb`; its hosted `verify` check passed. PRs #3, #5 and #6 are also merged. The ten-report reconciliation, four real article routes and source-backed agent/media routes are now on main. Owner visual/experience/editorial acceptance and publication remain separate from merge status.
 
 Current branch: `feature/research-discovery`, based on `origin/main` at `9aac7eb`. This continuation implements the archive/discovery slice from [NEXT.md](NEXT.md): `/tra-cuu/` lists all real findings, searches Vietnamese with or without accents, filters verified Radar occurrences versus unknown membership, and shares filters in the URL with native Back/Forward. Two generated `/radar/` pages link the existing verified occurrences to articles and original reports. Four articles and the 3D reading sheet now expose dated editorial/source-check history.

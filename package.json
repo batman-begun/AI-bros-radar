@@ -19,7 +19,9 @@
     "capture:journey": "node scripts/journey-capture.mjs",
     "record:journey": "node scripts/journey-capture.mjs --record",
     "verify:discovery": "node verification/discovery.mjs",
-    "capture:discovery": "node verification/discovery.mjs --capture"
+    "capture:discovery": "node verification/discovery.mjs --capture",
+    "sync:radar": "node scripts/sync-radar.mjs",
+    "verify:sites": "node verification/sites.mjs"
   },
   "dependencies": {
     "three": "0.181.2"

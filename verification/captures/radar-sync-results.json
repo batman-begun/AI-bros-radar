@@ -1,0 +1,10 @@
+{
+  "reportCount": 10,
+  "foldersScanned": 4,
+  "inventorySha256": "cea02ce80801cff9824520647410a55d35c4574b752125cb0953634fb2780f30",
+  "manifestSha256": "84b6b733d2182e3ca61277d6490ec00463eadbf075c4014577e5d00aba5cca53",
+  "repeatLiveSyncVerified": true,
+  "manifestInventoryAndExportBytesUnchanged": true,
+  "command": "npm run sync:radar",
+  "buildInvokesSync": false
+}

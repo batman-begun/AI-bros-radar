@@ -1,0 +1,434 @@
+{
+  "folderId": "1QZSEvM8eyTWkSH6MdpnFUQIc8iGPaBpx",
+  "checkedAt": "2026-12-10T05:37:47.451Z",
+  "inventorySha256": "cea02ce80801cff9824520647410a55d35c4574b752125cb0953634fb2780f30",
+  "items": [
+    {
+      "driveId": "109RYKHbREjDkrSYNjL2oJo4pylgKUVFs",
+      "title": "OMNI_TEST_ONLY_CANONICAL_G1.json",
+      "kind": "document",
+      "parentId": "12BUh1iXbMW6RANhVcMXSxwNz9DUKoJZ3",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "13Pz4zN3KPRGJODoVyCT872pxKkA28ZPF",
+      "title": "OMNI_TEST_ONLY_CANONICAL_REHEARSAL_FINAL_RECEIPT_20261109.json",
+      "kind": "document",
+      "parentId": "12BUh1iXbMW6RANhVcMXSxwNz9DUKoJZ3",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "14hdMOvpbS2RnltJtGyqnnNxpXrIPwOJ6",
+      "title": "OMNI-TEST-CANONICAL-REHEARSAL-20261109-01_STAGE_RECEIPT.json",
+      "kind": "document",
+      "parentId": "12BUh1iXbMW6RANhVcMXSxwNz9DUKoJZ3",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1Clo8end5fhUAbWWfPPOWJAHnCaHvHU2b",
+      "title": "OMNI_TEST_ONLY_BASE.json",
+      "kind": "document",
+      "parentId": "12BUh1iXbMW6RANhVcMXSxwNz9DUKoJZ3",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1oBh891oEw1X5h0VTxzZApG-Ia_5r1dOP",
+      "title": "OMNI_TEST_ONLY_MUTABLE_POINTER.json",
+      "kind": "document",
+      "parentId": "12BUh1iXbMW6RANhVcMXSxwNz9DUKoJZ3",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1wBRmXZ8GfqpXfXj6yWVZdKMxXB6fl4jrwVEoNWWRAoU",
+      "title": "OMNI_V3_CANONICAL_ROUTE_REHEARSAL_FENCE_TEST_ONLY_20261109",
+      "kind": "document",
+      "parentId": "12BUh1iXbMW6RANhVcMXSxwNz9DUKoJZ3",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1yO498hJbs2_FI6IlvbzJ0MQMlRPkIKOh",
+      "title": "OMNI-TEST-CANONICAL-REHEARSAL-20261109-01_EVENT.json",
+      "kind": "document",
+      "parentId": "12BUh1iXbMW6RANhVcMXSxwNz9DUKoJZ3",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "12BUh1iXbMW6RANhVcMXSxwNz9DUKoJZ3",
+      "title": "OMNI_V3_CANONICAL_ROUTE_REHEARSAL_TEST_ONLY_20261109",
+      "kind": "folder",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "16z9MrDx23z7OrzsCWeCajjUULsrfRKIC",
+      "title": "V3_FIX_BRIDGE_PROBE_20261109.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "18cAwY3k54PYn80fAft7DrLnxoUGeb9yC",
+      "title": "V3_GATE_TX_BASE_POINTER.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "19ZT6BLbBycX5uIo04OGM9x2zcGdRiJwU",
+      "title": "V3_STAGE_20261109_GLOBAL_HEAD.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1al8n8CAo6e_HFPcguLRFZtoAhzlmL2Lq",
+      "title": "V3_STAGE_20261109_EVENT.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1BNYhoTWZwfW8YD79JLWu9jQ7tWWE8pC-",
+      "title": "V3_GATE_TX_CHECKPOINT.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1buFKFBVivLLImjEvc5bKQttRInReeidB",
+      "title": "V3_GATE_TX_RECEIPT.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1CbJRweyw4ZVfhXB9pUaR0_fZN8JqfrhP",
+      "title": "TOPGIT_RADAR_MANIFEST_G3_PILOT.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1egOjAaFL74V6zf7xnSvWCgyT6HZfysIu",
+      "title": "V3_GATE_TX_EVENT.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1EkFkGZd-595ReIQWItAsVU0fRAevoIL42ToV3z41cY8",
+      "title": "V3_GATE_WRITER_FENCE_TEST_ONLY_20261109",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1FoOO-DcKhuUZg4cfnekSPwWjmrzopdoA",
+      "title": "SYSTEM_GLOBAL_HEAD_G3_TOPGIT_PILOT.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1hKOjueBqf1WbxexKCrPWT4MmPFDuEg8F",
+      "title": "OMNI_LUMOS_V3_FIX_PROVIDER_UAT_20261109.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1HpF2SYC_lgD931NCYzSLfAyJqzSmsps1",
+      "title": "OMNI-V3-TAKEOVER-20261109-UAT01-POINTER.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1IR19tmwKjwT299_YqnREhQ3Lo7JKExi7",
+      "title": "RCP_TOPGIT_RADAR_20261105_V3_PILOT_01.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1j2-6rY9dfEwHoLK_4RFSL8WneDSnynzt",
+      "title": "OMNI_V3_RAW_UPLOAD_CAPABILITY_PROBE.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1jj7-WOoTSE9YpC_87RVQAmvrI9dYepQU",
+      "title": "TOPGIT_RADAR_HEAD_G3_PILOT.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1jzz7uWmXl_V_q0RnCbERhurgFXm9u8Ev",
+      "title": "TOPGIT_RADAR_CHECKPOINT_G3_PILOT.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1la_7yznn_ksGyP5ZJXfPLNUGgP7v-kdr",
+      "title": "V3_GATE_RAW_JSON_COPY_TEST_20261108.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1MBnW5_7XwR-t2w-jtP8TgqA49HmJuRC3",
+      "title": "OMNI_LUMOS_V3_TAKEOVER_UAT_20261109.md",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1Nsphabu2_s5hYyQe8gpBskZGWoUCwMXXusSCXLKTOIs",
+      "title": "OMNI_LUMOS_V3_COLDSTART_GATE_AUDIT_20261109_BLOCKED",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1nVnM0Uni1pGNQ_RRBMtAUt_3fpUrctFv",
+      "title": "EVT_TOPGIT_RADAR_20261105_V3_SHADOW_PILOT_01_CORRECTED.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1piS8xQWyiuYAfYgYGERBSQohl3k3eqD4",
+      "title": "V3_CUTOVER_FINAL_PILOT_RECEIPT_20261109.md",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1pyLbPW_TJKqT9vae9hze8xmPIQdeEBXo",
+      "title": "V3_STAGE_20261109_MANIFEST.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1qSrnb_kWCVti-ekFEOcsrpc7-FX1f_P2",
+      "title": "V3_STAGE_20261109_CHECKPOINT.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1QY1unuS-Za8wMkMXKNlwNJdqdc4OVHDU",
+      "title": "V3_CANONICAL_UPLOAD_TRANSPORT_TEST_ONLY_20261109.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1rXA3-bjtyFXtZcGmOKHtEoHB_80iKoqs",
+      "title": "TOPGIT_V3_PILOT_SOURCE_RECONCILIATION_20261105.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1ry_IMaHsI3QL0pJYF8jnrcj5TvYW7rmQ",
+      "title": "V3_GATE_TX_PROJECT_HEAD.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1vbAyJK2InJtTjYgrEibIKyt3Rz4Fc9rH",
+      "title": "EVT_TOPGIT_RADAR_20261105_V3_SHADOW_PILOT_01.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1VbZvD-ZVs7s9J-v0aoak1WvheFBeqTsP",
+      "title": "OMNI-V3-TAKEOVER-20261109-UAT01-EVENT.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1w8R84dJIgBMhDXoVbWNNoM4ZFQRX8gID",
+      "title": "V3_STAGE_20261109_PROJECT_HEAD.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1wcKwTCq40v2nxmY2L6pLvFPjue91oree",
+      "title": "V3_GATE_TX_GLOBAL_HEAD.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1wQeGD_DA-o0XhqRRpo16sHUZ5sHJ714B",
+      "title": "V3_STAGE_20261109_RECEIPT.json",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1y5eACD-SUW_hHgwXgVgsIXbDhRAiNFetyy5JAB6xnts",
+      "title": "OMNI_V3_JSON_BRIDGE_TOPGIT_20261105_STAGING",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1yO0mOk5d--XUHlijglA2jROoCx3EwJkLDKPAMB6JQ2s",
+      "title": "V3_CUTOVER_GATE_REPORT_20261105_TOPGIT_PILOT",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1yZzWXtRl-xRHDkD5KPbg34Y6QPCGkyv5",
+      "title": "OMNI_LUMOS_V3_FIX_PROVIDER_UAT_20261109.md",
+      "kind": "document",
+      "parentId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1AzyyEu2uh9joNV_Ki7RTn4ubpCHdnmgc",
+      "title": "LUMOS_PORTFOLIO_G11_20261117185153509_TOPGIT_RADAR_G2_ID_MAP.json",
+      "kind": "document",
+      "parentId": "1IGhV2o12ej_RfZWmjWtupeMXpZbHb6oX",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1Bc0LbxiwFwOxZfF3LKR1i_EzcOzwA-kL",
+      "title": "LUMOS_PORTFOLIO_G11_20261117185153509_TOPGIT_RADAR_G2_MANIFEST.json",
+      "kind": "document",
+      "parentId": "1IGhV2o12ej_RfZWmjWtupeMXpZbHb6oX",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1bPWvhYlydcEiAtF6D0k_pCgQ-hQ83tmn",
+      "title": "LUMOS_TOPGIT_RADAR_INDEX_MANIFEST_G1.json",
+      "kind": "document",
+      "parentId": "1IGhV2o12ej_RfZWmjWtupeMXpZbHb6oX",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1pA9jNXsJJchU2IEgBSd8qYVccS8jNZTu",
+      "title": "LUMOS_TOPGIT_RADAR_QA_G1_20261105.json",
+      "kind": "document",
+      "parentId": "1IGhV2o12ej_RfZWmjWtupeMXpZbHb6oX",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1q9Mrz38J0G39M2yDLZWEbllhSd1eLWb7",
+      "title": "LUMOS_TOPGIT_RADAR_ID_MAP_G1.json",
+      "kind": "document",
+      "parentId": "1IGhV2o12ej_RfZWmjWtupeMXpZbHb6oX",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "17BUXoAZEpuX4LUF2Cxjuqe-ht53ybZs23xb9qnUCPUI",
+      "title": "TOPGIT_2026-11-13_1945_ICT",
+      "kind": "document",
+      "parentId": "1QZSEvM8eyTWkSH6MdpnFUQIc8iGPaBpx",
+      "disposition": "research-report"
+    },
+    {
+      "driveId": "1bXWsgynuhkLR6n8Xy5uW_-uIwVpFp5gJbtZzslm618Q",
+      "title": "TOPGIT_2026-11-01_0328_ICT",
+      "kind": "document",
+      "parentId": "1QZSEvM8eyTWkSH6MdpnFUQIc8iGPaBpx",
+      "disposition": "research-report"
+    },
+    {
+      "driveId": "1cueMMGXlG3zp5WHn29hgMCUaLbucYInR_UMB-NFiwIg",
+      "title": "TOPGIT_2026-11-03_0330_ICT",
+      "kind": "document",
+      "parentId": "1QZSEvM8eyTWkSH6MdpnFUQIc8iGPaBpx",
+      "disposition": "research-report"
+    },
+    {
+      "driveId": "1Fd0MlPuFmuEQ-9SpMX61Nz5Cm8vJZCIc",
+      "title": "V3_CUTOVER_PILOT_20261105",
+      "kind": "folder",
+      "parentId": "1QZSEvM8eyTWkSH6MdpnFUQIc8iGPaBpx",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1g_ara6WbGzZ67ysl2vQQ9lisIq8Qv7OgjBH2LQdMPEE",
+      "title": "TOPGIT_2026-10-31_2203_ICT",
+      "kind": "document",
+      "parentId": "1QZSEvM8eyTWkSH6MdpnFUQIc8iGPaBpx",
+      "disposition": "research-report"
+    },
+    {
+      "driveId": "1IGhV2o12ej_RfZWmjWtupeMXpZbHb6oX",
+      "title": "LUMOS_INDEX",
+      "kind": "folder",
+      "parentId": "1QZSEvM8eyTWkSH6MdpnFUQIc8iGPaBpx",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1jYVEVCRYqJW5h0KGrV6qp1l8TKf0udSb6YhFfH2flXM",
+      "title": "TOPGIT_2026-11-20_1945_ICT",
+      "kind": "document",
+      "parentId": "1QZSEvM8eyTWkSH6MdpnFUQIc8iGPaBpx",
+      "disposition": "research-report"
+    },
+    {
+      "driveId": "1kTZPw2FHvmru_M78FxLQH6hm-YE4uDU84P_IzsrFdVo",
+      "title": "00_START_HERE — TopGit Radar",
+      "kind": "document",
+      "parentId": "1QZSEvM8eyTWkSH6MdpnFUQIc8iGPaBpx",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1l1aIzA3nOu7ADBGVG0KtUVvrF1GhrVKOy-lxxMX-4-o",
+      "title": "TOPGIT_2026-11-04_0335_ICT",
+      "kind": "document",
+      "parentId": "1QZSEvM8eyTWkSH6MdpnFUQIc8iGPaBpx",
+      "disposition": "research-report"
+    },
+    {
+      "driveId": "1QP0YDTT5jt68mzTOwAink6W2Co9r5YirxyFnSqlY1Gk",
+      "title": "STATE_R0001.md",
+      "kind": "document",
+      "parentId": "1QZSEvM8eyTWkSH6MdpnFUQIc8iGPaBpx",
+      "disposition": "supporting-index-state-or-uat"
+    },
+    {
+      "driveId": "1RcpcCaqRfVMIYkiKJGpI9AHYVTaqozjSKeS3wz7YZJg",
+      "title": "TOPGIT_2026-11-05_0028_ICT",
+      "kind": "document",
+      "parentId": "1QZSEvM8eyTWkSH6MdpnFUQIc8iGPaBpx",
+      "disposition": "research-report"
+    },
+    {
+      "driveId": "1T7ZU-h4t6g434AM7yO43Ktq-F2oZkY8ZOsXPjJl_aLk",
+      "title": "TOPGIT_2026-11-06_1945_ICT",
+      "kind": "document",
+      "parentId": "1QZSEvM8eyTWkSH6MdpnFUQIc8iGPaBpx",
+      "disposition": "research-report"
+    },
+    {
+      "driveId": "1WyT7k6FNK4hATbLlwaER0D2M_R7XGzMqnjNPZ_IL2_I",
+      "title": "TOPGIT_2026-10-31_2213_ICT",
+      "kind": "document",
+      "parentId": "1QZSEvM8eyTWkSH6MdpnFUQIc8iGPaBpx",
+      "disposition": "research-report"
+    },
+    {
+      "driveId": "1XvEsvNtcGTPvJtZRGs1TAoQynHQMcEhwZYnAqMBvi3Q",
+      "title": "TOPGIT_2026-11-02_0327_ICT",
+      "kind": "document",
+      "parentId": "1QZSEvM8eyTWkSH6MdpnFUQIc8iGPaBpx",
+      "disposition": "research-report"
+    }
+  ]
+}

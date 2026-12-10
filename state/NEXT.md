@@ -25,14 +25,16 @@ Done: one occurrence for each of the two agent findings is recorded; both Remoti
 
 ## 3. Archive, discovery and distribution
 
-Implemented on `feature/research-discovery`: accessible `/tra-cuu/` list/search with accent-insensitive Vietnamese, shareable query/run filters and native Back/Forward; two dated run pages derived from the existing verified finding occurrences; article update histories and matching 3D sheet history. No-JS readers retain all findings, run links and dated updates. No additional report or demo was promoted. Evidence: [DISCOVERY.md](../verification/DISCOVERY.md).
+Merged in PR #8: accessible `/tra-cuu/` list/search with accent-insensitive Vietnamese, shareable query/run filters and native Back/Forward; two dated run pages derived from the existing verified finding occurrences; article update histories and matching 3D sheet history. No-JS readers retain all findings, run links and dated updates. No additional report or demo was promoted. Evidence: [DISCOVERY.md](../verification/DISCOVERY.md).
 
-Remaining, in the approved sequence:
+Done on `feature/full-radar-sites`: all ten research reports in the original Drive folder, including nested-folder inventory reconciliation, are imported as complete source snapshots and static report pages. Full-text search covers reports and curated findings. A repeat live sync produces no import diff. Existing finding/run identities and the two same-day October reports are preserved. Operational indexes/state/UAT files are inventoried separately. No missing digest or new finding occurrence is invented. See [ARCHIVE.md](../verification/ARCHIVE.md).
 
-1. Expand the run archive through reviewed, idempotent intake. Start with [the ten-report reconciliation](../workspace/research/2026-12-09/RADAR-RECONCILIATION.md); verify each finding occurrence and source-sharing status before adding it. Preserve both 31 October timestamps and stable IDs. Do not infer missing findings or import the NOT_LOGGED digest.
-2. Add canonical/share metadata, sitemap and RSS from the same editorial source once the public site origin is chosen. Keep dated runs separate from source-check/update dates; do not publish fake absolute URLs.
-3. Continue owner experience/editorial review and physical mobile/Safari/accessibility checks; use the documented desktop-emulation gaps as the test starting point. Preserve native history and selected journey/finding/camera when returning from reading. Evolve glyph modes only if they support this experience.
+Remaining:
+
+1. Use the [ChatGPT Sites handoff](../harness/SITES.md) to import/check this existing project and save a version for owner review. The owner selected Sites for the entire deployment workflow; no alternative hosting setup is needed.
+2. When Sites supplies the real public origin, add canonical/share metadata, sitemap and RSS from the same editorial/report sources. Preserve source-check dates, article updates and report timestamps as distinct fields.
+3. Continue owner experience/editorial review and physical mobile/Safari/accessibility checks. Additional article extraction from imported reports is editorial follow-up, not a missing report import. Preserve native history and selected journey/finding/camera when returning from reading.
 
 ## Publication
 
-Prepare static deployment/rollback and smoke-check instructions. Production hosting/domain/deployment remain separate from this handoff. Record revision, live smoke routes and rollback artifact when publication is authorized. No new backend, authentication or generative-media pipeline is required.
+Deployment target: **ChatGPT Sites**, explicitly chosen by the owner on 2026-12-10. The static build, unprovisioned `.openai/hosting.json`, route checks, import prompt and saved-version/deploy/rollback guidance are in harness/SITES.md. The owner provisions/saves/deploys through Sites, selects the audience, then records the source revision, saved version, production URL and smoke results. No new backend, authentication or generative-media pipeline is required.
