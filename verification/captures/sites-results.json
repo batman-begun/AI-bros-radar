@@ -1,0 +1,12 @@
+{
+  "node": "v26.15.0",
+  "mode": "strict static HTTP, no SPA fallback",
+  "routes": 20,
+  "artifactFiles": 30,
+  "results": [
+    "Sites manifest is unprovisioned, requires no database, object storage or secrets",
+    "every generated route and local link resolves on a static host without rewrites",
+    "all JS/CSS chunks and notices have the expected bytes and content type"
+  ],
+  "platformDeploymentVerified": false
+}

@@ -39,3 +39,7 @@ The shared Radar folder listing and a Drive search for `TOPGIT 2026-12-04` did n
 ## Source and import boundaries
 
 Original report links are kept in this workspace research record and are not emitted into the public site content. Drive reported visibility as `access_not_verified`; public sharing was not established. The two media pages added to editorial content cite public Remotion/FFmpeg sources and are explicitly labelled as new documentation research, not Radar history. The ten report records are reconciled here; a full dated run archive and any digest import remain separate work.
+
+## Complete archive follow-up · 2026-12-10
+
+The owner requested all research reports be imported. Public unauthenticated listings/exports were subsequently verified, and all ten full reports are now versioned and rendered. The full recursive inventory and checksum evidence are in [the new intake record](../2026-12-10/INTAKE.md). The source-sharing/import limits above describe the earlier reconciliation snapshot, not the completed report-level archive. No additional finding occurrence or digest was inferred.

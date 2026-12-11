@@ -24,3 +24,7 @@ The current art benchmark is the owner-approved observatory reference (2026-12-0
 ## Discovery slice · 2026-12-10
 
 Searchable real-finding list, verified-run navigation and dated article history: [DISCOVERY.md](DISCOVERY.md), [desktop/mobile review gallery](discovery-review.html), [browser/source identity](captures/discovery-results.json). The list, run links and article history remain HTML without JavaScript; enhanced search filters use share URLs and native browser history. The current run pages represent only the two verified finding occurrences, not all ten reconciled reports. Owner UI/content acceptance and real-device checks remain open.
+
+## Complete archive and Sites preparation · 2026-12-10
+
+Current evidence: [ARCHIVE.md](ARCHIVE.md), [desktop/mobile gallery](archive-review.html), [archive browser results](captures/archive-results.json) and [strict static-host/Sites contract results](captures/sites-results.json). All ten original reports have complete no-JS HTML bodies and full-text search. Earlier DISCOVERY.md records the previous two-occurrence slice and remains historical evidence. Sites preparation and the owner-operated saved-version/deploy flow are documented in [harness/SITES.md](../harness/SITES.md).

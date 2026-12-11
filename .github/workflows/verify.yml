@@ -16,6 +16,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run verify:sites
       - run: npx playwright install --with-deps chromium
       - run: npm run verify:discovery
       - run: npm run verify:browser

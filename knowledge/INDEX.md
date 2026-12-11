@@ -6,7 +6,7 @@ The owner aligned on [EXPERIENCE.md](../intent/EXPERIENCE.md): selected satellit
 
 ## Agent/media research preparation · 2026-12-09 ICT
 
-The [agent/media batch](research/2026-12-07-agent-media-draft.md) contains four draft findings and two explained reading routes from six public source checks on 2026-12-07. The [inventory and intake checklist](research/2026-12-07-radar-inventory.md) records the missing original Radar reports; [working evidence](../workspace/research/2026-12-07/HANDOFF.md) preserves source metadata and limits. These drafts await editorial review and original-run reconciliation. They do not replace the prototype's demo fixtures or establish historical Radar membership.
+The [agent/media batch](research/2026-12-07-agent-media-draft.md) contains four draft findings and two explained reading routes from six public source checks on 2026-12-07. The [inventory and intake checklist](research/2026-12-07-radar-inventory.md) records the missing original Radar reports; [working evidence](../workspace/research/2026-12-07/HANDOFF.md) preserves source metadata and limits. The two agent occurrences were reconciled on 9 December; media history remains unknown. All ten original reports were imported on 10 December (see the current intake below). Owner editorial review remains separate. Demo fixtures are not promoted to research.
 
 ## Owner visual approval · 2026-12-06
 
@@ -43,3 +43,7 @@ Seed entry A: “Gắn skill vào agent rồi, làm sao biết nó thực sự g
 Re-read the live Agent Skills issue #640 and promptfoo README. Both entries distinguish the issue author's claims and proposed experiment from independently replicated results. No scores or experiments are presented as completed. The pinned Hallmark direction informed a compact instrument-first layout; no Hallmark code/assets were copied.
 
 Reused Binary Living Matrix `src/matrix/glyphField.ts` and `motion.ts` unchanged from revision `2a43fbecd51692c49567f725d55ee2cf06b6c373`. MPL headers, complete license, pinned origin and corresponding source are retained in the public artifact. See `public/NOTICE.txt`. Added runtime visual dependency: Three.js 0.181.2, MIT. RoundedBoxGeometry is a Three.js addon. Every visual scene asset is original deterministic code; there are no visual media dependencies.
+
+## Complete source report archive · 2026-12-10
+
+At the owner's request, the public Drive folder was recursively inventoried (four folders, 61 entries) and all ten research reports were exported in full. Original bodies, Drive identities, timestamps and checksums are versioned separately from curated articles. See [current intake record](../workspace/research/2026-12-10/INTAKE.md) and [archive verification](../verification/ARCHIVE.md). Operational indexes/state/UAT records are not promoted to research reports. This extends the earlier small finding import; it does not reclassify historical source claims as reproduced results or give media documentation a new Radar occurrence.

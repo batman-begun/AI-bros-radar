@@ -1,0 +1,54 @@
+{
+  "browser": "159.0.8154.59",
+  "node": "v26.15.0",
+  "platform": "darwin/arm64",
+  "baseRevision": "45323cc7815ba5249534fc8c61fea3b270edad62",
+  "sourceSha256": "420badd1644b2c7120793b6eed3486ded102552c08d4a5dc39643b6a4ecec773",
+  "sources": [
+    "content/entries.json",
+    "content/radar-reports.json",
+    "content/reports/TOPGIT_2026-10-31_2203_ICT.txt",
+    "content/reports/TOPGIT_2026-10-31_2213_ICT.txt",
+    "content/reports/TOPGIT_2026-11-01_0328_ICT.txt",
+    "content/reports/TOPGIT_2026-11-02_0327_ICT.txt",
+    "content/reports/TOPGIT_2026-11-03_0330_ICT.txt",
+    "content/reports/TOPGIT_2026-11-04_0335_ICT.txt",
+    "content/reports/TOPGIT_2026-11-05_0028_ICT.txt",
+    "content/reports/TOPGIT_2026-11-06_1945_ICT.txt",
+    "content/reports/TOPGIT_2026-11-13_1945_ICT.txt",
+    "content/reports/TOPGIT_2026-11-20_1945_ICT.txt",
+    "content/exploration.json",
+    "scripts/pages.mjs",
+    "scripts/editorial.mjs",
+    "scripts/discovery.mjs",
+    "scripts/reports.mjs",
+    "src/style.css",
+    "src/research.ts",
+    "src/discovery.ts",
+    "src/discovery-model.ts",
+    "vite.config.ts"
+  ],
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      1440,
+      1000
+    ]
+  ],
+  "errors": [],
+  "results": [
+    "no JavaScript: complete discovery, run pages and dated article history remain readable",
+    "mobile: labelled keyboard search, unaccented query, share URL and empty/reset states",
+    "mobile: filters distinguish verified runs and unknown research; native Back/Forward restores both",
+    "mobile: run deep link, article history and narrow layout",
+    "mobile: full-report search includes an uncurated run and keeps both October runs distinct",
+    "desktop: labelled keyboard search, unaccented query, share URL and empty/reset states",
+    "desktop: filters distinguish verified runs and unknown research; native Back/Forward restores both",
+    "desktop: run deep link, article history and narrow layout",
+    "desktop: full-report search includes an uncurated run and keeps both October runs distinct",
+    "discovery requests no scene, remote assets or backend; no browser exceptions"
+  ]
+}

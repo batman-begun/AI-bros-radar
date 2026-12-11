@@ -1,0 +1,96 @@
+﻿TOPGIT RADAR — DAILY RESEARCH REPORT
+Run: 2026-11-03 03:30 Asia/Ho_Chi_Minh | UTC: 2026-11-02T20:30:46.849Z
+Project ID: TOPGIT_RADAR
+Workspace: https://drive.google.com/drive/folders/1QZSEvM8eyTWkSH6MdpnFUQIc8iGPaBpx
+Run scope: read-only external research; exactly one append-only Google Doc in project folder; no source/registry/deployment/account mutations or purchases.
+Status: QUALIFIED_DESK_RESEARCH / PILOT_PARTIAL (skill runtime restriction). Log status is conditional on subsequent Drive content+parent readback.
+Authority: user explicitly authorized only this project-folder report.
+Skill availability: skills__list({}) returned []; neither Klein Explorer nor OMNI skill was exposed in this scheduled runtime. Their methodology was applied manually, not claimed as a plugin invocation.
+Drive access: folder listing and 00_START_HERE read succeeded. All FOUR prior TOPGIT reports were read/compared. Prior files were not changed.
+Historical note: 00_START_HERE says PILOT/not registered as of Oct 31, but earlier founder-authorized registry R0074 was reported verified in another run. This run did not re-read or alter registry; registration state is not reasserted from the stale 00_START_HERE.
+
+
+FRAME — decision filter
+Find actionable, licensed tools or transferable patterns for (1) Tiểu Thảo CN→VN raw→TTS-ready QA, (2) Global Systemic Risk Watch, (3) OMNI coding/research cloud-only, and (4) security/governance. No additional subscription; no local host preferred. Evidence types: PRIMARY_DOC_VERIFIED (repo/docs/license), REPORTED_ISSUE (unreproduced), HYPOTHESIS (fit), NOT_TESTED (no execution).
+
+
+EXPAND — discovery lanes and source freshness
+A. TopGit seed: https://topgit.dev/trending/daily and https://topgit.dev/trending/weekly, last updated 2026-11-02 08:16 UTC; https://topgit.dev/trending/monthly shows stale last updated 2026-10-21 13:16 UTC. The rankings are discovery seeds only, not quality indicators. Many top names already logged; excluded.
+B. Original repository documentation, licenses, releases and issues: WorldMonitor, AiSOC, Promptfoo, Larafeed. Original links listed below.
+C. Contrarian independent alternatives: DeepEval vs Promptfoo; FreshRSS vs Larafeed; source-led monitoring vs WorldMonitor's synthesized indicators; OpenSSF Scorecard (previous report) vs AiSOC's runtime telemetry scope.
+D. De-anchored: test-driven QA for Vietnamese audiobook translations and small Cloudflare-native feed ingestion, neither selected because of TopGit stars.
+E. Excluded duplicates from previous logs: Unlighthouse, OpenSSF Scorecard, HyperFrames, Hindsight, Claude SEO, OpenRig, CLI-Anything, agent-infra Sandbox, Agent-Reach, Knowledge Work Plugins, Hanzi Writer, Cloudflare Agents, Puter.js, static-webshot, OmniRoute, Paperclip, Zizmor, Pa11y CI, NVIDIA OpenShell, viet-tts-toolkit. Also excluded previously discussed claude-mem, t3code, Lightpanda, freellmapi and other recurring seed names.
+
+
+INVESTIGATE — 4 findings
+
+
+1) PROMPTFOO — EVALUATION HARNESS FOR TIỂU THẢO STEP 2 [RECOMMEND PATTERN, CONDITIONAL TOOL]
+Repo: https://github.com/promptfoo/promptfoo
+Issues: https://github.com/promptfoo/promptfoo/issues/12004 (opened Oct 27 2026; NBSP-sensitive LLM judge), https://github.com/promptfoo/promptfoo/issues/12061 (opened Oct 31 2026; JSON pretty-print parsing).
+Alternative: https://github.com/confident-ai/deepeval (Apache-2.0, Python-centric evaluation framework).
+License: MIT confirmed on original repo. PRIMARY_DOC_VERIFIED: CLI, declarative tests/assertions, provider comparisons, CI support; README says most live LLM providers require API keys. Repo says Promptfoo is now part of OpenAI but remains MIT; this is author disclosure, not an endorsement of every workflow.
+Relevance: use an offline golden corpus of 30–50 CN/VN chapter excerpts and deterministic assertions for chapter order, paragraph boundaries, residual Hanzi, named entities, punctuation, Unicode normalization, numeric formats, TTS segmentation and forbidden hallucinations. Model-graded rubric only as secondary evidence with a calibrated human sample. Key insight: replace repeated subjective post-editing with regression gates and fail-closed audit. Promptfoo is not itself a Vietnamese proofreader.
+Contrary evidence: Issue #12004 shows LLM judges can confuse normal spaces and NBSP; #12061 reports grader JSON parsing failures. These are reports, not independently reproduced. No automatic guarantee of translation accuracy. DeepEval is a viable competing harness; both need a runner and inference when model grading is used.
+Cloud-only / USD0: POSSIBLE for deterministic tests on permitted free hosted CI; no local machine needed if a suitable hosted runner exists. Not established in current Sites ecosystem, and inference/runner quotas may cost. Do not send copyrighted/private chapters to third-party providers without rights and authorization.
+Confidence: HIGH feature/license, MEDIUM fit, LOW for no-cost end-to-end integration.
+Quick non-execution test: paper-design 20 test cases and expected assertion failures; compare YAML schema with current step-2 SOP before any trial.
+
+
+2) WORLD MONITOR — INDEPENDENT OSINT REFERENCE FOR SYSTEMIC RISK WATCH [RECOMMEND AS READ-ONLY CROSSCHECK]
+Repo: https://github.com/koala73/worldmonitor
+Releases: https://github.com/koala73/worldmonitor/releases (v2.11.7 shown released Nov 1 2026)
+Issue: https://github.com/koala73/worldmonitor/issues/3146 (cloud-server API 403, reported Apr 17 and later closed)
+License: AGPL-3.0-only; source and branding obligations matter. PRIMARY_DOC_VERIFIED: multi-domain OSINT dashboard, infrastructure and finance feeds, public web variants, documented APIs/MCP/SDKs, Node 24 for self-host and optional data-source credentials.
+Relevance: cross-check Global Systemic Risk Watch and Disaster Watch against a second independent feed taxonomy; potentially learn correlation and source provenance display patterns. Never import its instability scores as factual predictions. Existing alerts should retain original primary source verification.
+Contrary evidence: reported API Cloudflare blocking and rate-limit concerns; API may require paid access/credentials. Self-host not zero-cost cloud by default. AGPL and trademark constraints rule out blind integration into Batcave/OMNI proprietary source.
+Cloud-only / USD0: YES for browsing public site as a reference; UNKNOWN/NO for automated API or self-host integration without subscription and credentials. Confidence HIGH for published architecture/license, MEDIUM for source quality, LOW for automation suitability.
+Quick test: read-only compare three publicly documented alerts with USGS, official infrastructure providers and primary finance sources; measure agreement and lag, without using WorldMonitor as sole source.
+
+
+3) LARAFEED — CLOUDFLARE-NATIVE RSS INGESTION [WATCH / PROMISING NO-LOCAL-HOST ARCHITECTURE]
+Repo: https://github.com/angristan/larafeed
+Deployment docs: https://github.com/angristan/larafeed/blob/main/docs/deployment.md
+Independent alternatives: https://github.com/FreshRSS/FreshRSS (AGPL-3.0; established PHP/server-oriented RSS reader); https://github.com/johnwmail/tsrss (Cloudflare Workers+D1).
+Official free-tier evidence: https://developers.cloudflare.com/changelog/post/2026-02-04-queues-free-plan/ and https://developers.cloudflare.com/workers/platform/pricing/
+License: MIT. PRIMARY_DOC_VERIFIED: Workers + D1 + Queues + Cron + passkey-only sign-in, feed filtering, partial Google Reader/Fever API, MCP optional and disabled by default, AI summaries optional. Cloudflare added Queues Free 10,000 operations/day Feb 4 2026, 24h message retention. Workers Free has request/CPU and resource limits.
+Relevance: a centralized source-inbox for TopGit Radar, security feeds, content discovery and bot-friendly site intelligence; avoids full VPS. Could eventually feed OMNI a normalized, deduplicated list of sources.
+Counterevidence: small project, no verified release history from this run, several Cloudflare bindings and setup secrets; AI summaries consume separate quotas; passkey origin must be fixed before enrollment. FreshRSS is more established but needs conventional server; TSRSS is a simpler Cloudflare alternative with its own token/permission requirements. No production reliability benchmark.
+Cloud-only / USD0: CONDITIONAL YES within Workers/D1/Queues free caps; requires account setup, provisioning and credentials (NOT performed). Confidence HIGH for architecture/license, MEDIUM for free-plan feasibility, LOW-MEDIUM for operational maturity.
+Quick test: paper budget for 20 feeds refreshed hourly; check cron, Queue operations, D1 writes and Worker CPU against current official quotas; no account changes.
+
+
+4) AISOC — REPLAYABLE SECURITY-AGENT DECISION LEDGER [ADAPT IDEAS / HOLD INSTALL]
+Repo: https://github.com/beenuar/AiSOC
+Releases: https://github.com/beenuar/AiSOC/releases (v21.0.0 shown released Nov 1 2026)
+Issue: https://github.com/beenuar/AiSOC/issues/131 (May 14 2026, reported image pull failure, later closed)
+License: MIT. PRIMARY_DOC_VERIFIED: telemetry ingestion, threat-rule correlation, AI investigation with prompts/tool calls recorded and human approval before response; local model claimed to work without API keys. Its README explicitly requires Docker Compose, 8GB memory, 20GB disk, ~2GB model download for full stack.
+Relevance: OMNI can borrow event traceability, evidence-linked agent decisions, approval-before-action and replayable receipts; these complement previous Zizmor/Scorecard but do not replace static CI security scanners.
+Contrary evidence: full SOC stack is too heavy for current cloud-only USD0 preference; the absence of API keys does not remove infrastructure costs; past installation bug illustrates fragility. A smaller append-only event ledger is a better fit than importing the full SOC.
+Cloud-only / USD0: NO verified free full-stack hosting; GitHub Codespaces is a cloud runner but quotas/eligibility need checking. Confidence HIGH for license/docs, LOW for direct adoption.
+Quick test: paper-compare AiSOC audit event schema with OMNI receipt/event fields, propose no more than 3 transferable safeguards; no installation.
+
+
+CHALLENGE — disconfirming checks
+- Repo popularity is not reliability; licenses are not cloud hosting budgets.
+- WorldMonitor has third-party source freshness and API gates; read-only independent corroboration only.
+- Promptfoo LLM grading can produce false positives/negatives; deterministic Unicode checks first.
+- Larafeed's Free path is conditional on Cloudflare limits, setup and operator security, not a permanent unlimited promise.
+- AiSOC's local no-key model still needs 8GB RAM/20GB disk; no free full deployment assumed.
+- No repo code executed, no API keys provisioned, no site crawling, no paid model calls, no services deployed.
+- Monthly TopGit snapshot was stale; not treated as a November signal.
+
+
+SYNTHESIZE — minimal OMNI handoff (PROPOSED ONLY)
+Priority A: Define a 30-case deterministic golden QA suite for Tiểu Thảo VN raw→TTS-ready, independent of chosen eval framework.
+Priority B: Add WorldMonitor as optional read-only cross-reference in global risk research; never replace authoritative source checks.
+Priority C: Study Larafeed Cloudflare Free architecture as an optional source inbox, with quotas and security preflight before any setup.
+Priority D: Extract a compact replayable security decision receipt pattern from AiSOC, without deploying the SOC.
+No registry write, task creation, source takeover or code modification is authorized or performed.
+
+
+QUALITY CHECK
+FRAME PASS; EXPAND PASS (trending+independent+de-anchored); INVESTIGATE PASS for original README/license/release/issue and alternatives; CHALLENGE PASS with explicit counterevidence; SYNTHESIZE PASS (four narrow proposals); QUALITY CHECK PARTIAL (desk research, no hands-on validation).
+Evidence classification: repository descriptions and license VERIFIED AS PUBLISHED, user-specific integration PROPOSED/UNKNOWN, runtime success NOT_TESTED.
+Permissions: Drive READ VERIFIED; Drive WRITE/PARENT/READBACK to be verified after report creation; Klein/OMNI skills NOT LOADED (skills__list returned []); no account/project changes.
+END REPORT

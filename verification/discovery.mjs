@@ -5,11 +5,15 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { collectRuns, runPath } from "../scripts/discovery.mjs";
+import { loadReports } from "../scripts/reports.mjs";
 
-const entries = JSON.parse(fs.readFileSync("content/entries.json", "utf8"));
-const runs = collectRuns(entries);
+const entries = JSON.parse(
+  fs.readFileSync("content/entries.json", "utf8"),
+);
+const archive = loadReports();
+const runs = collectRuns(entries, archive.reports);
 const captures = process.argv.includes("--capture");
-const out = "verification/captures/discovery";
+const out = "verification/captures/archive";
 const server = await preview({
   preview: { port: 5182, strictPort: true, host: "127.0.0.1" },
 });
@@ -31,7 +35,10 @@ async function screenshot(page, name) {
       document.activeElement?.blur?.();
       window.scrollTo(0, 0);
     });
-    await page.screenshot({ path: `${out}/${name}.png`, fullPage: true });
+    await page.screenshot({
+      path: `${out}/${name}.png`,
+      fullPage: !name.startsWith("run-"),
+    });
   }
 }
 try {
@@ -57,7 +64,9 @@ try {
           run.findings.length,
         );
         assert.equal(await p.locator("script").count(), 0);
+        assert.equal(await p.locator(".report-text").textContent(), run.text);
         const entry = run.findings[0];
+        if (!entry) continue;
         await p
           .locator(`.finding-card h2 a[href="/bai/${entry.slug}/"]`)
           .click();
@@ -125,16 +134,16 @@ try {
       `${label}: filters distinguish verified runs and unknown research; native Back/Forward restores both`,
       async () => {
         const filter = p.getByLabel("Lượt Radar", { exact: true });
-        const run = runs[0];
+        const run = runs.find((r) => r.findings.length);
         await filter.selectOption(run.id);
-        await p.getByRole("button", { name: "Tìm ghi chép" }).click();
+        await p.getByRole("button", { name: "Tìm tài liệu" }).click();
         assert.equal(
           await p.locator("[data-finding]:visible").count(),
           run.findings.length,
         );
         await screenshot(p, `filtered-${label}`);
         await filter.selectOption("unknown");
-        await p.getByRole("button", { name: "Tìm ghi chép" }).click();
+        await p.getByRole("button", { name: "Tìm tài liệu" }).click();
         assert.equal(
           await p.locator("[data-finding]:visible").count(),
           entries.filter((e) => !e.radarRuns?.length).length,
@@ -175,13 +184,17 @@ try {
             () => document.documentElement.scrollWidth <= innerWidth,
           ),
         );
-        await p.goto(`${base}${runPath(runs[0])}`);
+        await p.goto(`${base}${runPath(runs.find((r) => r.findings.length))}`);
         await screenshot(p, `run-${label}`);
         assert.ok(
           await p.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth,
           ),
         );
+        if (captures) {
+          await p.locator("#report-source").evaluate((el) => el.scrollIntoView({ block: "start" }));
+          await p.screenshot({ path: `${out}/source-${label}.png` });
+        }
         await p.locator(".finding-card h2 a").first().click();
         await p.locator(".update-history").scrollIntoViewIfNeeded();
         await screenshot(p, `history-${label}`);
@@ -190,6 +203,41 @@ try {
             () => document.documentElement.scrollWidth <= innerWidth,
           ),
         );
+      },
+    );
+    await check(
+      `${label}: full-report search includes an uncurated run and keeps both October runs distinct`,
+      async () => {
+        const oldest = runs.find(
+          (r) => r.title === "TOPGIT_2026-10-31_2203_ICT",
+        );
+        const second = runs.find(
+          (r) => r.title === "TOPGIT_2026-10-31_2213_ICT",
+        );
+        assert.notEqual(runPath(oldest), runPath(second));
+        await p.goto(`${base}/tra-cuu/?q=Hanzi%20Writer`);
+        await p.locator("#research-search").waitFor({ state: "visible" });
+        assert.ok((await p.locator("[data-report]:visible").count()) > 0);
+        assert.equal(await p.locator("[data-finding]:visible").count(), 0);
+        assert.ok(await p.locator("#findings-empty").isVisible());
+        assert.equal(await p.locator("#search-empty").isVisible(), false);
+        await p.goto(`${base}/tra-cuu/?run=${encodeURIComponent(second.id)}`);
+        await p.locator("#research-search").waitFor({ state: "visible" });
+        assert.equal(await p.locator("[data-report]:visible").count(), 1);
+        assert.equal(await p.locator("[data-finding]:visible").count(), 0);
+        await p.locator("[data-report]:visible h3 a").click();
+        assert.equal(
+          await p.locator(".report-text").textContent(),
+          second.text,
+        );
+        assert.ok(
+          await p.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        );
+        await p.goBack();
+        await p.locator("#research-search").waitFor({ state: "visible" });
+        assert.equal(await p.locator("[name=run]").inputValue(), second.id);
       },
     );
     await context.close();
@@ -207,10 +255,13 @@ try {
   );
   const sources = [
     "content/entries.json",
+    "content/radar-reports.json",
+    ...archive.reports.map((r) => r.file),
     "content/exploration.json",
     "scripts/pages.mjs",
     "scripts/editorial.mjs",
     "scripts/discovery.mjs",
+    "scripts/reports.mjs",
     "src/style.css",
     "src/research.ts",
     "src/discovery.ts",
@@ -238,7 +289,7 @@ try {
     results,
   };
   fs.writeFileSync(
-    "verification/captures/discovery-results.json",
+    "verification/captures/archive-results.json",
     JSON.stringify(report, null, 2) + "\n",
   );
 } finally {
