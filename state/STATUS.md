@@ -1,5 +1,7 @@
 # Live handoff · research discovery · 2026-12-10 ICT
 
+2026-12-12 ICT · [TopGit & AAIF Radar](../knowledge/research/topgit-radar/README.md) now has 12 standalone Vietnamese editions for general readers. Keep public Markdown and site articles aligned. Explain terms, cite sources and separate proposed tests from reported results. Historical imports and Cosmos remain unchanged.
+
 2026-12-12 ICT · [OpenJarvis](../knowledge/research/topgit-radar/TOPGIT_2026-12-12_2322_ICT.md) added to the separate TopGit editorial archive. Proposed handoff evaluation only. Cosmos and the historical snapshot corpus are unchanged.
 
 ## Current assignment for T3code
