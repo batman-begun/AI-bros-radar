@@ -1,5 +1,7 @@
 # Live handoff · research discovery · 2026-12-10 ICT
 
+2026-12-12 ICT · [OpenJarvis](../knowledge/research/topgit-radar/TOPGIT_2026-12-12_2322_ICT.md) added to the separate TopGit editorial archive. Proposed handoff evaluation only. Cosmos and the historical snapshot corpus are unchanged.
+
 ## Current assignment for T3code
 
 Latest remote progress: PR #8 is merged into main as `45323cc`. This continuation is on `feature/full-radar-sites`, based on that merged revision. The owner explicitly requested all research reports in the supplied Drive folder and chose **ChatGPT Sites** for deployment.

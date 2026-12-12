@@ -6,6 +6,7 @@ Bản công khai giữ nội dung và kết luận của từng kỳ. Tham chi�
 
 | Kỳ (ICT) | Toàn văn | Nguồn của bản lưu |
 | --- | --- | --- |
+| 12/12/2026 23:22 | [TOPGIT_2026-12-12_2322_ICT](TOPGIT_2026-12-12_2322_ICT.md) | Chuyên đề OpenJarvis · [Radar](https://radar.aipass.io.vn/bao-cao/2026-12-12-2322/) |
 | 11/12/2026 19:45 | [TOPGIT_2026-12-11_1945_ICT](TOPGIT_2026-12-11_1945_ICT.md) | Lượt scheduled trong thread · `NOT_LOGGED` |
 | 20/11/2026 19:45 | [TOPGIT_2026-11-20_1945_ICT](TOPGIT_2026-11-20_1945_ICT.md) | Google Docs |
 | 13/11/2026 19:45 | [TOPGIT_2026-11-13_1945_ICT](TOPGIT_2026-11-13_1945_ICT.md) | Google Docs |
